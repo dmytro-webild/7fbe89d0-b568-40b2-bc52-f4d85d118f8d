@@ -175,6 +175,7 @@ export default function HomePage() {
             {
               imageSrc: "https://millanacademy.com/assets/img/gallery/calentamiento.jpg?_wi=2",
               imageAlt: "Calentamiento de porteros del Club América",
+              imagePosition: "50% 88%",
               title: "Trabajo en Coapa",
               subtitle: "Técnica · Disciplina"
             },
