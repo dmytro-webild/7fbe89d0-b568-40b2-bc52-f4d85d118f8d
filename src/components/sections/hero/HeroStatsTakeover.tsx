@@ -21,7 +21,6 @@ const WIPE_DUR = 1.0;
 const REVEAL = WIPE + WIPE_DUR * 0.45;
 const TEXT_AT = 1.75;
 const DONE_AT = 2.2;
-const LINE_DELAYS = [0.18, 0.06, 0.3, 0, 0.24, 0.12];
 const FADE_MS = 800;
 
 type Button = { text: string; href: string };
@@ -195,19 +194,6 @@ const HeroStatsTakeover = ({
       />
       <div aria-hidden="true" className="glass-ring-3d right-[8%] top-[18%] hidden size-[clamp(11rem,20vw,20rem)] opacity-60 lg:block" />
       <div aria-hidden="true" className="glass-orb right-[16%] top-[28%] hidden size-[clamp(5.5rem,9vw,9rem)] opacity-75 lg:block" />
-
-      <div aria-hidden="true" className="pointer-events-none absolute inset-0">
-        {LINE_DELAYS.map((delay, i) => (
-          <motion.div
-            key={i}
-            initial={reduce ? false : { scaleY: 0 }}
-            animate={{ scaleY: 1 }}
-            transition={{ duration: 1.1, ease: power3InOut, delay: base + 0.05 + delay / 2 }}
-            style={{ left: `${((i + 1) * 100) / 7}%` }}
-            className={cn("absolute inset-y-0 w-px origin-top bg-white/15", (i === 1 || i === 4) && "hidden md:block")}
-          />
-        ))}
-      </div>
 
       <div className="relative mx-auto flex w-[var(--container)] flex-1 flex-col gap-[clamp(1.5rem,4vh,2.5rem)] pb-[clamp(1.5rem,5vh,3rem)] pt-[clamp(5.5rem,14vh,8rem)]">
         <div className="flex-1" />
