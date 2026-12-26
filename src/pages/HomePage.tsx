@@ -18,7 +18,7 @@ export default function HomePage() {
         <LaptopScroll
           brand="Tala Millán"
           title="Daniel «Tala» Millán"
-          description="Portero · Tricampeón Club América · Ex embajador Voit · Millán Academy"
+          description="Portero · Empresario · Atleta · Tricampeón Club América · Ex embajador Voit · Millán Academy"
           stats={[
             { value: "23", label: "Años" },
             { value: "1.87", label: "Estatura (m)" },
