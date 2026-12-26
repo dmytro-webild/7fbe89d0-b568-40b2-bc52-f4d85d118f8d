@@ -29,19 +29,19 @@ const FeaturesRideAlongRows = ({ title, items, viewText = "View", ariaLabel, cla
   const hasImages = items.some((item) => item.imageSrc);
 
   return (
-    <section ref={sectionRef} aria-label={ariaLabel ?? title} data-scene="" className={cn("relative overflow-clip bg-deep py-[var(--section-space)] text-deep-foreground", className)}>
+    <section ref={sectionRef} aria-label={ariaLabel ?? title} data-scene="" className={cn("relative overflow-clip bg-transparent py-[var(--section-space)] text-white", className)}>
       <div className="mx-auto w-[var(--container)]">
-        <MaskedLineReveal tag="h2" text={title} duration={0.6} stagger={0.04} ease={EXPO} className="mx-auto max-w-[16em] text-balance text-center text-[length:var(--text-h1)] leading-[1.1] [overflow-wrap:anywhere]" />
+        <MaskedLineReveal tag="h2" text={title} duration={0.6} stagger={0.04} ease={EXPO} className="mx-auto max-w-[16em] text-balance text-center text-[length:var(--text-h1)] leading-[1.1] text-white [overflow-wrap:anywhere]" />
         <div {...listProps} className="relative mt-[clamp(3rem,7vw,7.5rem)]">
-          <ul className="flex flex-col">
+          <ul className="flex flex-col gap-[0.875rem]">
             {items.map((item, index) => {
               const body = (
-                <div className="flex flex-col gap-[0.5rem] pb-[1rem] pt-[clamp(1.5rem,2.5vw,2rem)] lg:flex-row lg:items-end lg:justify-between lg:gap-[var(--gap)]">
+                <div className="flex flex-col gap-[0.5rem] px-[clamp(1.25rem,2.8vw,2.25rem)] py-[clamp(1.25rem,2.4vw,1.85rem)] lg:flex-row lg:items-end lg:justify-between lg:gap-[var(--gap)]">
                   <div className="flex min-w-0 flex-col gap-[0.375rem]">
-                    <h3 className="text-[length:var(--text-h3)] leading-[1] [overflow-wrap:anywhere]">{item.title}</h3>
-                    {item.description && <p className="text-[length:var(--text-small)] leading-[1.4]">{item.description}</p>}
+                    <h3 className="text-[length:var(--text-h3)] leading-[1.05] text-white transition-colors duration-200 group-hover:text-accent [overflow-wrap:anywhere]">{item.title}</h3>
+                    {item.description && <p className="text-[length:var(--text-small)] leading-[1.45] text-white/80">{item.description}</p>}
                   </div>
-                  {item.meta && <p className="shrink-0 whitespace-nowrap text-[length:var(--text-small)] leading-[1.4] tabular-nums">{item.meta}</p>}
+                  {item.meta && <p className="shrink-0 whitespace-nowrap rounded-full border border-accent/35 bg-accent/10 px-3 py-1 text-[length:var(--text-small)] leading-[1.2] text-accent tabular-nums backdrop-blur-md">{item.meta}</p>}
                 </div>
               );
               return (
@@ -52,7 +52,7 @@ const FeaturesRideAlongRows = ({ title, items, viewText = "View", ariaLabel, cla
                   viewport={{ once: true, margin: "0px 0px -10% 0px" }}
                   transition={{ duration: 0.8, ease: EXPO, delay: Math.min(index, 3) * 0.06 }}
                   onMouseEnter={() => enterRow(index)}
-                  className="border-b border-deep-foreground/20 text-deep-foreground transition-[color,border-color] duration-[600ms] ease-[cubic-bezier(0.45,0,0.55,1)] hover:border-accent hover:text-accent hover:duration-200 hover:ease-[cubic-bezier(0.25,0.46,0.45,0.94)]"
+                  className="glass-card group text-white"
                 >
                   {item.href ? (
                     <a href={item.href} className="block">
@@ -71,10 +71,11 @@ const FeaturesRideAlongRows = ({ title, items, viewText = "View", ariaLabel, cla
                 layers={layers}
                 count={items.length}
                 viewText={viewText}
-                frameClassName="w-[clamp(10rem,22vw,20rem)] rounded-[var(--radius-image)]"
+                frameClassName="w-[clamp(10rem,22vw,20rem)] rounded-[var(--radius-image)] border border-white/30 shadow-[0_24px_60px_rgba(0,0,0,0.9),0_0_32px_rgba(57,255,20,0.38)]"
+                circleClassName="shadow-[0_0_24px_rgba(57,255,20,0.85)]"
                 labelClassName="font-[family-name:var(--font-heading)] uppercase"
                 renderSlide={(index) => (
-                  <div key={index} className="relative aspect-square w-full bg-deep-foreground/10">
+                  <div key={index} className="relative aspect-square w-full bg-card">
                     {items[index].imageSrc && <Media src={items[index].imageSrc} alt="" loading="lazy" decoding="async" className="absolute inset-0 size-full object-cover" />}
                   </div>
                 )}

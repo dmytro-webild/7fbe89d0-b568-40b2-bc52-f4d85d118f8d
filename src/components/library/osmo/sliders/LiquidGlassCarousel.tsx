@@ -181,7 +181,7 @@ const backgroundOf = (element: HTMLElement) => {
     if (color && color !== "transparent" && color !== "rgba(0, 0, 0, 0)") return color;
     node = node.parentElement;
   }
-  return "#060408";
+  return "#000000";
 };
 
 const RollDigits = ({ value }: { value: string }) => (
@@ -264,7 +264,7 @@ const LiquidGlassCarousel = ({
       if (!renderer) return undefined;
       renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
       renderer.setSize(W, H, false);
-      renderer.setClearColor(toColor(backgroundOf(wrapper), "#060408"), 1);
+      renderer.setClearColor(toColor(backgroundOf(wrapper), "#000000"), 1);
       const scene = new THREE.Scene();
       const camera = new THREE.OrthographicCamera(-W / 2, W / 2, H / 2, -H / 2, -100, 100);
       camera.position.z = 10;
@@ -380,7 +380,7 @@ const LiquidGlassCarousel = ({
       const pool: { mesh: THREE.Mesh; mat: THREE.MeshBasicMaterial; srcIndex: number; bound: boolean }[] = [];
       for (let r = 0; r < repeats; r++) {
         for (let i = 0; i < total; i++) {
-          const mat = new THREE.MeshBasicMaterial({ color: 0x1f1823, transparent: true });
+          const mat = new THREE.MeshBasicMaterial({ color: 0x09120a, transparent: true });
           const mesh = new THREE.Mesh(panelGeometry, mat);
           mesh.visible = false;
           scene.add(mesh);
@@ -404,7 +404,7 @@ const LiquidGlassCarousel = ({
       widenCamera();
       const lensScene = new THREE.Scene();
       const lensCam = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1);
-      const resolvedRing = lensColor ?? resolveCssColor(wrapper, "var(--accent)", "#e8ff47");
+      const resolvedRing = lensColor ?? resolveCssColor(wrapper, "var(--accent)", "#39ff14");
       const lensUniforms = {
         uTex: { value: rt.texture },
         uInner: { value: bufferW() / wideW() },
@@ -413,29 +413,29 @@ const LiquidGlassCarousel = ({
         uSizeY: { value: (narrow ? lensHeightNarrow : lensHeight) * (W / H) },
         uRotation: { value: ((narrow ? lensRotationNarrow : lensRotation) * Math.PI) / 180 },
         uAspect: { value: W / H },
-        uZoom: { value: 0.4 },
-        uDispersion: { value: 11 },
-        uGlow: { value: 4 },
-        uWhiteGlow: { value: 0.1 },
-        uNovaSize: { value: 12 },
-        uBlueRing: { value: 1 },
+        uZoom: { value: 0.44 },
+        uDispersion: { value: 16 },
+        uGlow: { value: 7 },
+        uWhiteGlow: { value: 0.16 },
+        uNovaSize: { value: 14 },
+        uBlueRing: { value: 1.45 },
         uRingRadius: { value: 0.49 },
-        uRingWidth: { value: 0.01 },
+        uRingWidth: { value: 0.012 },
         uShimmer: { value: 1 },
         uShimmerFreq: { value: 12 },
         uShimmerSpeed: { value: 3.5 },
-        uShimmerDepth: { value: 0.12 },
+        uShimmerDepth: { value: 0.18 },
         uTime: { value: 0 },
-        uRimStart: { value: 0.578 },
-        uRimTangential: { value: 0.3 },
+        uRimStart: { value: 0.56 },
+        uRimTangential: { value: 0.34 },
         uRimFreq1: { value: 2 },
         uRimFreq2: { value: 1 },
-        uBlueColor: { value: toColor(resolvedRing, "#e8ff47") },
-        uRimLine: { value: 1 },
+        uBlueColor: { value: toColor(resolvedRing, "#39ff14") },
+        uRimLine: { value: 1.25 },
         uRimLinePos: { value: 0.488 },
-        uRimLineWidth: { value: 0.003 },
-        uVignette: { value: 0 },
-        uVignetteSize: { value: 0.3 },
+        uRimLineWidth: { value: 0.0035 },
+        uVignette: { value: 0.18 },
+        uVignetteSize: { value: 0.42 },
         uSamples: { value: 16 },
       };
       const lensMat = new THREE.ShaderMaterial({ uniforms: lensUniforms, vertexShader, fragmentShader });
@@ -443,7 +443,7 @@ const LiquidGlassCarousel = ({
       lensScene.add(lensQuad);
 
       const applyLook = () => {
-        renderer.setClearColor(toColor(backgroundOf(wrapper), "#060408"), 1);
+        renderer.setClearColor(toColor(backgroundOf(wrapper), "#000000"), 1);
         const current = sourceIndex(scroll);
         measurePanel();
         recomputeTotal();
@@ -768,7 +768,7 @@ const LiquidGlassCarousel = ({
       data-surface="deep"
       aria-label={ariaLabel ?? title ?? "Galería"}
       className={cn(
-        "relative flex w-full flex-col overflow-clip bg-deep py-[var(--section-space)] text-deep-foreground",
+        "relative flex w-full flex-col overflow-clip bg-black/50 py-[var(--section-space)] text-white",
         className,
       )}
     >
@@ -838,13 +838,13 @@ const LiquidGlassCarousel = ({
 
       {current && (
         <div className="mx-auto mt-[clamp(1.75rem,3.5vw,2.75rem)] w-[var(--container)]">
-          <div className="flex flex-wrap items-end justify-between gap-x-8 gap-y-6 border-t border-deep-foreground/15 pt-6">
+          <div className="glass-panel flex flex-wrap items-end justify-between gap-x-8 gap-y-6 px-[clamp(1.25rem,2.8vw,2.25rem)] py-[clamp(1.1rem,2.2vw,1.6rem)]">
             <div ref={captionRef} aria-live="polite" className="flex min-w-0 flex-col gap-1">
-              <h3 className="text-[length:var(--text-h3)] leading-[1.1] text-deep-foreground [overflow-wrap:anywhere]">
+              <h3 className="text-[length:var(--text-h3)] leading-[1.1] text-white [overflow-wrap:anywhere]">
                 {current.title}
               </h3>
               {current.subtitle && (
-                <p className="text-[length:var(--text-small)] leading-[1.4] text-deep-foreground/65 [overflow-wrap:anywhere]">
+                <p className="text-[length:var(--text-small)] leading-[1.4] text-white/75 [overflow-wrap:anywhere]">
                   {current.subtitle}
                 </p>
               )}
@@ -853,10 +853,10 @@ const LiquidGlassCarousel = ({
               <div className="flex items-center gap-[clamp(1rem,2.5vw,2rem)]">
                 <div className="flex items-center gap-3">
                   <div aria-hidden="true" className="grid size-[1.1rem] grid-cols-2 grid-rows-2">
-                    <div className="bg-accent" />
+                    <div className="bg-accent shadow-[0_0_12px_rgba(57,255,20,0.8)]" />
                     <div />
                     <div />
-                    <div className="bg-accent" />
+                    <div className="bg-accent shadow-[0_0_12px_rgba(57,255,20,0.8)]" />
                   </div>
                   <div
                     aria-hidden="true"

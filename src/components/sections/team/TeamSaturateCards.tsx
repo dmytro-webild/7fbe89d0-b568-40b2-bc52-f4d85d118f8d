@@ -51,23 +51,23 @@ const Portrait = ({ item, index, columns, canHover }: PortraitProps) => {
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: "0px 0px -10% 0px" }}
       transition={{ duration: 0.8, ease: EXPO_OUT, delay: (index % columns) * 0.08 }}
-      className="group flex min-w-0 flex-col gap-[clamp(0.75rem,1.4vw,1.25rem)]"
+      className="glass-card group flex min-w-0 flex-col gap-[clamp(0.75rem,1.4vw,1.1rem)] p-[clamp(0.65rem,1.2vw,1rem)]"
     >
-      <div className="relative aspect-square w-full overflow-hidden rounded-[var(--radius-image)]">
+      <div className="glass-image-frame relative aspect-square w-full">
         <Media
           src={item.imageSrc}
           alt={item.imageAlt ?? item.name}
           loading="lazy"
           decoding="async"
           className={cn(
-            "absolute inset-0 size-full object-cover transition-[filter] duration-[400ms] ease-[cubic-bezier(0.33,1,0.68,1)]",
+            "absolute inset-0 size-full object-cover transition-[filter,transform] duration-[500ms] ease-[cubic-bezier(0.33,1,0.68,1)]",
             lit ? "brightness-100 saturate-100" : "brightness-[0.92] saturate-0",
-            canHover && "group-hover:brightness-100 group-hover:saturate-100",
+            canHover && "group-hover:scale-[1.03] group-hover:brightness-100 group-hover:saturate-100",
           )}
         />
       </div>
-      <div className="flex flex-col gap-1">
-        <h3 className="text-[length:var(--text-h3)] leading-none [overflow-wrap:anywhere]">{item.name}</h3>
+      <div className="flex flex-col gap-1 px-1 pb-1">
+        <h3 className="text-[length:var(--text-h3)] leading-none text-white transition-colors duration-200 group-hover:text-accent [overflow-wrap:anywhere]">{item.name}</h3>
         <p className="text-[length:var(--text-small)] leading-[1.4] text-muted-foreground">{item.role}</p>
       </div>
     </motion.li>

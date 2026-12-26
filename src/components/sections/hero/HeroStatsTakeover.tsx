@@ -191,8 +191,10 @@ const HeroStatsTakeover = ({
 
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 bg-[linear-gradient(90deg,rgb(0_0_0/0.55)_0%,rgb(0_0_0/0.1)_45%,rgb(0_0_0/0.45)_100%),linear-gradient(0deg,rgb(0_0_0/0.55)_0%,transparent_45%)]"
+        className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_76%_24%,rgba(57,255,20,0.22)_0%,transparent_42%),linear-gradient(90deg,rgb(0_0_0/0.78)_0%,rgb(0_0_0/0.34)_48%,rgb(0_0_0/0.72)_100%),linear-gradient(0deg,rgb(0_0_0/0.92)_0%,rgb(0_0_0/0.25)_42%,rgb(0_0_0/0.45)_100%)]"
       />
+      <div aria-hidden="true" className="glass-ring-3d right-[8%] top-[18%] hidden size-[clamp(11rem,20vw,20rem)] opacity-60 lg:block" />
+      <div aria-hidden="true" className="glass-orb right-[16%] top-[28%] hidden size-[clamp(5.5rem,9vw,9rem)] opacity-75 lg:block" />
 
       <div aria-hidden="true" className="pointer-events-none absolute inset-0">
         {LINE_DELAYS.map((delay, i) => (
@@ -252,7 +254,7 @@ const HeroStatsTakeover = ({
           </div>
 
           {shown.length > 0 && (
-            <ul className="grid shrink-0 grid-cols-3 gap-[clamp(1rem,2.5vw,2.5rem)] lg:text-right">
+            <ul className="glass-panel grid shrink-0 grid-cols-3 gap-[clamp(1rem,2.5vw,2.5rem)] px-[clamp(1.25rem,2.4vw,2.25rem)] py-[clamp(1rem,2vw,1.5rem)] lg:text-right">
               {shown.map((stat, i) => (
                 <li key={`${i}-${stat.label}`} className="flex min-w-0 flex-col lg:items-end">
                   <NickhoOdometer
@@ -261,10 +263,10 @@ const HeroStatsTakeover = ({
                     duration={1.2}
                     ease={power3Out}
                     stagger={0.07}
-                    className="font-[family-name:var(--font-heading)] text-[clamp(2rem,1.2rem+2.6vw,4rem)] uppercase"
+                    className="neon-text-glow font-[family-name:var(--font-heading)] text-[clamp(2rem,1.2rem+2.6vw,4rem)] uppercase text-white"
                   />
                   <div className="overflow-hidden">
-                    <motion.p {...rise(textAt + 0.15 + i * 0.12)} className="text-[length:var(--text-small)] leading-[1.4] text-white/80">
+                    <motion.p {...rise(textAt + 0.15 + i * 0.12)} className="text-[length:var(--text-small)] leading-[1.4] text-white/85">
                       {stat.label}
                     </motion.p>
                   </div>
@@ -304,7 +306,7 @@ const HeroStatsTakeover = ({
           >
             <div className="flex gap-[clamp(0.75rem,2vw,1.25rem)]">
               {[0, 1, 2, 3, 4].map((i) => (
-                <div key={i} className="relative size-[clamp(1.75rem,4vw,3rem)] overflow-hidden rounded-[calc(var(--radius)/2)] bg-border">
+                <div key={i} className="relative size-[clamp(1.75rem,4vw,3rem)] overflow-hidden rounded-[calc(var(--radius)/2)] border border-white/15 bg-white/[0.04] backdrop-blur-md">
                   <motion.div
                     initial={{ opacity: 0, scale: 0.4 }}
                     animate={{ opacity: [0, 1, 1, 0], scale: [0.4, 1, 1, 1] }}
@@ -314,7 +316,7 @@ const HeroStatsTakeover = ({
                       ease: expoOut,
                       delay: 0.05 + i * LIGHT_STEP,
                     }}
-                    className="absolute inset-0 bg-accent"
+                    className="absolute inset-0 bg-accent shadow-[0_0_24px_rgba(57,255,20,0.75)]"
                   />
                 </div>
               ))}
