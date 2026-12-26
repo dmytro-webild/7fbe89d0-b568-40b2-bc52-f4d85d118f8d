@@ -191,7 +191,7 @@ export default function HomePage() {
             { stage: "Fuerzas básicas", club: "Deportivo Toluca · Sub-17", period: "13 a 17 años" },
             { stage: "Fuerzas básicas", club: "Club América", period: "17 a 22 años", href: "#galeria" },
             { stage: "Préstamos", club: "2.ª y 3.ª División", period: "Liga Premier" },
-            { stage: "Formación", club: "Deportivo Toluca y Club América", period: "13–22 años", href: "#galeria" },
+            { stage: "Formación", club: "Deportivo Toluca y Club América", period: "Desde los 3 años hasta la actualidad", href: "#galeria" },
             { stage: "Etapa tricampeona", club: "Club América · 3.er portero · Primera División de México", period: "Liga MX", href: "#galeria" },
             { stage: "Ex embajador oficial", club: "Voit México", period: "Etapa previa", href: "https://mx.voit.com/embajadores/daniel-millan" },
             { stage: "Fundador", club: "Millán Academy · 7 sedes", period: "3 países", href: "https://millanacademy.com" },
