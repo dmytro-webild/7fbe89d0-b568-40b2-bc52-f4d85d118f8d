@@ -15,10 +15,10 @@ export default function HomePage() {
       <div id="home" data-webild-section="HeroStatsTakeover" data-webild-section-id="HeroStatsTakeover-1" data-section="home">
         <HeroStatsTakeover
           title="Daniel «Tala» Millán"
-          description="Portero · Tricampeón Club América · Embajador Voit · Millán Academy"
+          description="Portero · Tricampeón Club América · Ex embajador Voit · Millán Academy"
           stats={[
             { value: "23", label: "Años" },
-            { value: "1.83", label: "Estatura (m)" },
+            { value: "1.87", label: "Estatura (m)" },
             { value: "6", label: "Sedes Globales" }
           ]}
           imageSrc="https://storage.googleapis.com/webild/users/user_3NzXlWDjuJWFRxKdQbyrXw9LhMH/uploaded-1798254845742-hvi508od.jpg"
@@ -32,7 +32,7 @@ export default function HomePage() {
 
       <div id="ticker" data-webild-section="SkewMarqueeCta" data-webild-section-id="SkewMarqueeCta-1" data-section="ticker">
         <SkewMarqueeCta
-          text="TRICAMPEÓN AMÉRICA · SUB-20 2023 · VOIT MÉXICO"
+          text="TRICAMPEÓN AMÉRICA · SUB-20 2023 · EX EMBAJADOR VOIT"
           secondaryText="TOLUCA · CDMX · MIAMI · LA · NY · PARÍS"
           speed={2.8}
           secondSpeed={0.85}
@@ -45,11 +45,11 @@ export default function HomePage() {
           ariaLabel="Datos concretos de Daniel Tala Millán"
           stats={[
             { value: "2003", label: "Nacimiento", detail: "11 Oct · Toluca de Lerdo" },
-            { value: "1.83 m", label: "Estatura", detail: "Portero · Perfil derecho" },
+            { value: "1.87 m", label: "Estatura", detail: "Portero · Perfil derecho" },
             { value: "3×", label: "Tricampeón", detail: "Club América · Liga MX" },
             { value: "2023", label: "Subcampeón", detail: "Clausura Sub-20" },
             { value: "6", label: "Sedes", detail: "México · EE. UU. · Francia" },
-            { value: "2025", label: "Nueva etapa", detail: "Entrenador · Embajador Voit" }
+            { value: "2025", label: "Nueva etapa", detail: "Entrenador · Ex embajador Voit" }
           ]}
           photos={[
             {
@@ -87,22 +87,22 @@ export default function HomePage() {
           headers={["Etapa", "Club / Proyecto", "Periodo"]}
           type="y"
           items={[
-            { stage: "Inicios en el arco", club: "Toluca · Formación familiar", period: "4 años", href: "#legado" },
+            { stage: "Inicios en el arco", club: "Toluca", period: "4 años" },
             { stage: "Fuerzas básicas", club: "Deportivo Toluca", period: "Sub-17" },
             { stage: "Préstamos", club: "2.ª y 3.ª División", period: "Liga Premier" },
             { stage: "Subcampeón nacional", club: "Club América", period: "Sub-20 · 2023", href: "#galeria" },
             { stage: "Etapa tricampeona", club: "Club América · 3.er portero", period: "Liga MX", href: "#galeria" },
-            { stage: "Embajador oficial", club: "Voit México", period: "Oficial", href: "https://mx.voit.com/embajadores/daniel-millan" },
+            { stage: "Ex embajador oficial", club: "Voit México", period: "Etapa previa", href: "https://mx.voit.com/embajadores/daniel-millan" },
             { stage: "Cofundador", club: "Millán Academy · 6 sedes", period: "3 países", href: "https://millanacademy.com" },
             { stage: "Entrenador y expansión", club: "Toluca · Visión Dubái", period: "2025–2026", href: "#sedes" }
           ]}
         />
       </div>
 
-      <div id="legado" data-webild-section="PerspectiveTiles" data-webild-section-id="PerspectiveTiles-1" data-section="legado">
+      <div id="referentes" data-webild-section="PerspectiveTiles" data-webild-section-id="PerspectiveTiles-1" data-section="referentes">
         <PerspectiveTiles
-          heading="Dinastía y Referentes"
-          ariaLabel="Familia de porteros y referentes de Daniel Tala Millán"
+          heading="Referentes y Élite"
+          ariaLabel="Referentes y etapa profesional de Daniel Tala Millán"
           moveDuration={1.5}
           pauseDuration={0.9}
           tilt={8}
@@ -112,18 +112,6 @@ export default function HomePage() {
               role: "Portero · Cofundador",
               imageSrc: "https://millanacademy.com/assets/img/gallery/daniel-perfil.jpg?_wi=3",
               imageAlt: "Retrato de Daniel Tala Millán"
-            },
-            {
-              title: "Eduardo Millán",
-              role: "Hermano · Entrenador Toluca",
-              imageSrc: "https://millanacademy.com/assets/img/gallery/eduardo-perfil.jpg",
-              imageAlt: "Retrato de Eduardo Millán, entrenador de porteros"
-            },
-            {
-              title: "Óscar Millán",
-              role: "Padre · Ex Potros UAEM",
-              imageSrc: "https://millanacademy.com/assets/img/gallery/familia.jpg?_wi=2",
-              imageAlt: "Dinastía familiar de porteros Millán"
             },
             {
               title: "Plantel Tricampeón",
@@ -245,7 +233,7 @@ export default function HomePage() {
               facts: [
                 "11 octubre 2003",
                 "Toluca de Lerdo, Méx.",
-                "1.83 m",
+                "1.87 m",
                 "Portero",
                 "23 años"
               ]
@@ -264,18 +252,7 @@ export default function HomePage() {
               ]
             },
             {
-              tag: "03 · Familia",
-              title: "Dinastía en el arco",
-              description: "Herencia Millán",
-              facts: [
-                "Óscar Millán (padre)",
-                "Eduardo Millán (hermano)",
-                "Potros UAEM",
-                "Juan Carlos · Erasmo · Héctor"
-              ]
-            },
-            {
-              tag: "04 · Proyecto",
+              tag: "03 · Proyecto",
               title: "Millán Academy",
               description: "6 sedes · 3 países",
               facts: [
@@ -283,7 +260,7 @@ export default function HomePage() {
                 "Miami · Los Ángeles · NY",
                 "París",
                 "Meta: Dubái",
-                "Embajador Voit México"
+                "Ex embajador Voit México"
               ]
             }
           ]}
@@ -405,16 +382,8 @@ export default function HomePage() {
               imageAlt: "Porteros del Club América"
             },
             {
-              imageSrc: "https://millanacademy.com/assets/img/gallery/eduardo-perfil.jpg?_wi=2",
-              imageAlt: "Eduardo Millán"
-            },
-            {
               imageSrc: "https://millanacademy.com/assets/img/gallery/seleccion.jpg?_wi=3",
               imageAlt: "Dominio aéreo"
-            },
-            {
-              imageSrc: "https://millanacademy.com/assets/img/gallery/familia.jpg?_wi=3",
-              imageAlt: "Familia Millán"
             }
           ]}
         />

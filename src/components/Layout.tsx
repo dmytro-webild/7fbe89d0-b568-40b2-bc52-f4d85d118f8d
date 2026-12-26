@@ -39,8 +39,8 @@ export default function Layout() {
               href: "#trayectoria"
             },
             {
-              name: "Legado",
-              href: "#legado"
+              name: "Referentes",
+              href: "#referentes"
             },
             {
               name: "Galería",
@@ -102,8 +102,8 @@ export default function Layout() {
                   href: "#trayectoria"
                 },
                 {
-                  text: "Legado",
-                  href: "#legado"
+                  text: "Referentes",
+                  href: "#referentes"
                 },
                 {
                   text: "Galería",
@@ -139,7 +139,7 @@ export default function Layout() {
                   href: "https://www.transfermarkt.mx/daniel-millan/profil/spieler/1132526"
                 },
                 {
-                  text: "Embajador Voit",
+                  text: "Ex embajador Voit",
                   href: "https://mx.voit.com/embajadores/daniel-millan"
                 }
               ]
