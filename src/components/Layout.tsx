@@ -53,6 +53,10 @@ export default function Layout() {
             {
               name: "Ficha",
               href: "#preguntas"
+            },
+            {
+              name: "Sedes",
+              href: "#sedes"
             }
           ]}
           cta={{
@@ -112,6 +116,10 @@ export default function Layout() {
                 {
                   text: "Ficha técnica",
                   href: "#preguntas"
+                },
+                {
+                  text: "Sedes",
+                  href: "#sedes"
                 }
               ]
             },

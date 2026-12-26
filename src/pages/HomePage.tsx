@@ -5,6 +5,7 @@ import TeamSaturateCards from "@/components/sections/team/TeamSaturateCards";
 import LiquidGlassCarousel from "@/components/library/osmo/sliders/LiquidGlassCarousel";
 import TestimonialHighlightSkip from "@/components/sections/testimonial/TestimonialHighlightSkip";
 import FaqHighlightRows from "@/components/sections/faq/FaqHighlightRows";
+import GlobeLocation from "@/components/showcase/GlobeLocation";
 import CtaCheckerFlag from "@/components/sections/statement/CtaCheckerFlag";
 
 export default function HomePage() {
@@ -307,6 +308,111 @@ export default function HomePage() {
             }
           ]}
           ariaLabel="Ficha técnica y preguntas frecuentes sobre Daniel Tala Millán"
+        />
+      </div>
+
+      <div id="sedes" data-webild-section="GlobeLocation" data-webild-section-id="GlobeLocation-1" data-section="sedes">
+        <GlobeLocation
+          title="Sedes Internacionales"
+          description="Seis sedes de Millán Academy en tres países, con expansión proyectada hacia Dubái."
+          ariaLabel="Sedes internacionales de Millán Academy"
+          linkLabel="Cómo llegar"
+          secondaryLink={{
+            text: "Millán Academy",
+            href: "https://millanacademy.com"
+          }}
+          locations={[
+            {
+              lat: 19.4336,
+              lng: -99.1904,
+              label: "México · Sede",
+              title: "Polanco",
+              lines: [
+                "Ciudad de México, México",
+                "Sede oficial de Millán Academy"
+              ],
+              rows: [
+                { label: "País", value: "México" },
+                { label: "Correo", value: "millanacademymx@gmail.com" },
+                { label: "Teléfono", value: "+52 722 240 4771" }
+              ]
+            },
+            {
+              lat: 19.2519,
+              lng: -99.6048,
+              label: "México · Sede",
+              title: "Metepec",
+              lines: [
+                "Estado de México, México",
+                "Sede oficial junto a Toluca"
+              ],
+              rows: [
+                { label: "País", value: "México" },
+                { label: "Correo", value: "millanacademymx@gmail.com" },
+                { label: "Teléfono", value: "+52 722 240 4771" }
+              ]
+            },
+            {
+              lat: 25.7617,
+              lng: -80.1918,
+              label: "Estados Unidos · Sede",
+              title: "Miami",
+              lines: [
+                "Florida, Estados Unidos",
+                "Sede internacional de Millán Academy"
+              ],
+              rows: [
+                { label: "País", value: "Estados Unidos" },
+                { label: "Correo", value: "millanacademymx@gmail.com" },
+                { label: "Sitio", value: "millanacademy.com" }
+              ]
+            },
+            {
+              lat: 34.0522,
+              lng: -118.2437,
+              label: "Estados Unidos · Sede",
+              title: "Los Ángeles",
+              lines: [
+                "California, Estados Unidos",
+                "Sede internacional de Millán Academy"
+              ],
+              rows: [
+                { label: "País", value: "Estados Unidos" },
+                { label: "Correo", value: "millanacademymx@gmail.com" },
+                { label: "Sitio", value: "millanacademy.com" }
+              ]
+            },
+            {
+              lat: 40.7128,
+              lng: -74.006,
+              label: "Estados Unidos · Sede",
+              title: "Nueva York",
+              lines: [
+                "Nueva York, Estados Unidos",
+                "Sede internacional de Millán Academy"
+              ],
+              rows: [
+                { label: "País", value: "Estados Unidos" },
+                { label: "Correo", value: "millanacademymx@gmail.com" },
+                { label: "Sitio", value: "millanacademy.com" }
+              ]
+            },
+            {
+              lat: 48.8566,
+              lng: 2.3522,
+              label: "Francia · Sede",
+              title: "París",
+              lines: [
+                "Île-de-France, Francia",
+                "Sede internacional de Millán Academy"
+              ],
+              rows: [
+                { label: "País", value: "Francia" },
+                { label: "Correo", value: "millanacademymx@gmail.com" },
+                { label: "Sitio", value: "millanacademy.com" }
+              ]
+            }
+          ]}
         />
       </div>
 
