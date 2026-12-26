@@ -46,7 +46,7 @@ export default function HomePage() {
           stats={[
             { value: "2003", label: "Nacimiento", detail: "11 Oct · Toluca de Lerdo" },
             { value: "1.87 m", label: "Estatura", detail: "Portero · Perfil derecho" },
-            { value: "3×", label: "Tricampeón", detail: "Club América · Liga MX" },
+            { value: "3×", label: "Tricampeón", detail: "Club América · Liga MX · Primera División de México" },
             { value: "2", label: "Formación", detail: "Deportivo Toluca y Club América" },
             { value: "6", label: "Sedes", detail: "México · EE. UU. · Francia" },
             { value: "2025", label: "Nueva etapa", detail: "Entrenador · Ex embajador Voit" }
@@ -92,7 +92,7 @@ export default function HomePage() {
             { stage: "Fuerzas básicas", club: "Club América", period: "17 a 22 años", href: "#galeria" },
             { stage: "Préstamos", club: "2.ª y 3.ª División", period: "Liga Premier" },
             { stage: "Formación", club: "Deportivo Toluca y Club América", period: "13–22 años", href: "#galeria" },
-            { stage: "Etapa tricampeona", club: "Club América · 3.er portero", period: "Liga MX", href: "#galeria" },
+            { stage: "Etapa tricampeona", club: "Club América · 3.er portero · Primera División de México", period: "Liga MX", href: "#galeria" },
             { stage: "Ex embajador oficial", club: "Voit México", period: "Etapa previa", href: "https://mx.voit.com/embajadores/daniel-millan" },
             { stage: "Fundador", club: "Millán Academy · 6 sedes", period: "3 países", href: "https://millanacademy.com" },
             { stage: "Entrenador y expansión", club: "Toluca · Visión Dubái", period: "2025–2026", href: "#sedes" }
@@ -249,7 +249,7 @@ export default function HomePage() {
                 "Club América (17–22 años)",
                 "Club América Sub-20",
                 "Club América Sub-23",
-                "Tricampeón (3.er portero)",
+                "Tricampeón · Primera División de México (3.er portero)",
                 "Hasta 1 jul 2025"
               ]
             },
