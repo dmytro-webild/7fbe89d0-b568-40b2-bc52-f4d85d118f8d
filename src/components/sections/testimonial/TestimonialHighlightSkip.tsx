@@ -62,7 +62,7 @@ const TestimonialHighlightSkip = ({ title, items, interval = 7, ariaLabel, class
       onMouseLeave={() => setPaused(false)}
       onFocus={() => setPaused(true)}
       onBlur={() => setPaused(false)}
-      className={cn("relative bg-background py-[var(--section-space)] text-foreground", className)}
+      className={cn("relative bg-transparent py-[var(--section-space)] text-white", className)}
     >
       <div className="mx-auto flex w-[var(--container)] flex-col gap-[clamp(2.5rem,5vw,4rem)]">
         <MaskedLineReveal
@@ -72,17 +72,17 @@ const TestimonialHighlightSkip = ({ title, items, interval = 7, ariaLabel, class
           duration={0.6}
           stagger={0.04}
           ease={[0.16, 1, 0.3, 1]}
-          className="max-w-[20ch] text-balance text-[length:var(--text-h1)] leading-[1.1] [overflow-wrap:anywhere]"
+          className="max-w-[20ch] text-balance text-[length:var(--text-h1)] leading-[1.1] text-white [overflow-wrap:anywhere]"
         />
         <motion.div
           initial={reduce ? false : { opacity: 0, y: kit.distance }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: "0px 0px -10% 0px" }}
           transition={{ duration: 0.8, ease: kit.ease }}
-          className="grid grid-cols-1 gap-x-[var(--gap)] gap-y-8 lg:grid-cols-12"
+          className="glass-panel grid grid-cols-1 gap-x-[var(--gap)] gap-y-8 p-[clamp(1.5rem,3.8vw,3.5rem)] lg:grid-cols-12"
         >
           {hasImages && (
-            <div className="relative aspect-square w-full max-w-[20rem] overflow-hidden rounded-[var(--radius-image)] lg:col-span-4 lg:max-w-none xl:col-span-3">
+            <div className="glass-image-frame relative aspect-square w-full max-w-[20rem] lg:col-span-4 lg:max-w-none xl:col-span-3">
               {items.map((item, index) =>
                 item.imageSrc ? (
                   <Media
@@ -101,7 +101,7 @@ const TestimonialHighlightSkip = ({ title, items, interval = 7, ariaLabel, class
               )}
             </div>
           )}
-          <div className={cn("flex min-w-0 flex-col gap-[clamp(2rem,4vw,3rem)]", hasImages ? "lg:col-span-8 lg:col-start-5 xl:col-span-8 xl:col-start-5" : "lg:col-span-10")}>
+          <div className={cn("flex min-w-0 flex-col gap-[clamp(2rem,4vw,3rem)]", hasImages ? "lg:col-span-8 lg:col-start-5 xl:col-span-8 xl:col-start-5" : "lg:col-span-12")}>
             <blockquote className="grid min-w-0 [container-type:inline-size]">
               {items.map((item, index) => (
                 <p
@@ -121,22 +121,22 @@ const TestimonialHighlightSkip = ({ title, items, interval = 7, ariaLabel, class
                 duration={0.6}
                 stagger={0.04}
                 ease={[0.16, 1, 0.3, 1]}
-                className="text-balance font-[family-name:var(--font-heading)] text-[length:clamp(var(--text-h2),5.2cqi,var(--text-h1))] uppercase leading-[1.1] tracking-[var(--heading-tracking)] [font-weight:var(--heading-weight)] [grid-area:1/1] [overflow-wrap:anywhere]"
+                className="text-balance font-[family-name:var(--font-heading)] text-[length:clamp(var(--text-h2),5.2cqi,var(--text-h1))] uppercase leading-[1.1] tracking-[var(--heading-tracking)] text-white [font-weight:var(--heading-weight)] [grid-area:1/1] [overflow-wrap:anywhere]"
               />
             </blockquote>
-            <div className="flex flex-wrap items-end justify-between gap-x-8 gap-y-6 border-t border-foreground/10 pt-6">
+            <div className="flex flex-wrap items-end justify-between gap-x-8 gap-y-6 border-t border-white/15 pt-6">
               <div className="flex min-w-0 flex-col gap-1">
-                <p className="font-[family-name:var(--font-heading)] text-[length:var(--text-h3)] uppercase leading-[1.1] [font-weight:var(--heading-weight)] [overflow-wrap:anywhere]">{current.name}</p>
+                <p className="font-[family-name:var(--font-heading)] text-[length:var(--text-h3)] uppercase leading-[1.1] text-white [font-weight:var(--heading-weight)] [overflow-wrap:anywhere]">{current.name}</p>
                 {current.role && <p className="text-[length:var(--text-small)] leading-[1.4] text-muted-foreground [overflow-wrap:anywhere]">{current.role}</p>}
               </div>
               {count > 1 && (
                 <div className="flex items-center gap-[clamp(1rem,2.5vw,2rem)]">
                   <div className="flex items-center gap-3">
                     <div aria-hidden="true" className="grid size-[1.1rem] grid-cols-2 grid-rows-2">
-                      <div className="bg-accent" />
+                      <div className="bg-accent shadow-[0_0_12px_rgba(57,255,20,0.8)]" />
                       <div />
                       <div />
-                      <div className="bg-accent" />
+                      <div className="bg-accent shadow-[0_0_12px_rgba(57,255,20,0.8)]" />
                     </div>
                     <div className="contents">
                       <div aria-hidden="true" className="flex font-[family-name:var(--font-heading)] text-[length:var(--text-h3)] uppercase tabular-nums [font-weight:var(--heading-weight)]">

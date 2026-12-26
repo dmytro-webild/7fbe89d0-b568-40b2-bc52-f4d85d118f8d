@@ -29,7 +29,7 @@ const FooterColumnLines = ({ brand, logoSrc, columns, credit, legalLinks = [], a
   const kit = useKitMotion();
 
   return (
-    <footer aria-label={ariaLabel ?? `${brand} footer`} className={cn("relative overflow-hidden bg-background text-foreground", className)}>
+    <footer aria-label={ariaLabel ?? `${brand} footer`} className={cn("relative overflow-hidden border-t border-white/15 bg-black/55 text-white backdrop-blur-2xl", className)}>
       <div aria-hidden="true" className="pointer-events-none absolute inset-0">
         {LINE_DELAYS.map((delay, i) => (
           <motion.div
@@ -39,7 +39,7 @@ const FooterColumnLines = ({ brand, logoSrc, columns, credit, legalLinks = [], a
             viewport={{ once: true, amount: 0.1 }}
             transition={{ duration: 1.6, ease: power3InOut, delay }}
             style={{ left: `${((i + 1) * 100) / 7}%` }}
-            className={cn("absolute inset-y-0 w-px origin-top bg-[color-mix(in_srgb,var(--foreground)_6%,transparent)]", (i === 1 || i === 4) && "hidden md:block")}
+            className={cn("absolute inset-y-0 w-px origin-top bg-white/[0.06]", (i === 1 || i === 4) && "hidden md:block")}
           />
         ))}
       </div>
@@ -56,18 +56,18 @@ const FooterColumnLines = ({ brand, logoSrc, columns, credit, legalLinks = [], a
             {logoSrc ? (
               <Media src={logoSrc} alt={brand} decoding="async" loading="lazy" className="h-[clamp(1.25rem,1.7vw,1.5rem)] w-auto object-contain" />
             ) : (
-              <p className="font-[family-name:var(--font-heading)] text-[length:var(--text-h3)] uppercase leading-none [overflow-wrap:anywhere]">{brand}</p>
+              <p className="font-[family-name:var(--font-heading)] text-[length:var(--text-h3)] uppercase leading-none text-white [overflow-wrap:anywhere]">{brand}</p>
             )}
           </a>
           {columns.length > 0 && (
             <nav aria-label="Footer" className="grid grid-cols-2 gap-x-[var(--gap)] gap-y-[2.5rem] sm:grid-cols-3 lg:flex lg:gap-x-[clamp(2.5rem,6vw,7rem)]">
               {columns.map((column, i) => (
                 <div key={`${i}-${column.title}`} className="min-w-0 lg:min-w-[9rem]">
-                  <p className="text-[length:var(--text-small)] font-bold leading-[1.4]">{column.title}</p>
+                  <p className="text-[length:var(--text-small)] font-bold leading-[1.4] text-white">{column.title}</p>
                   <ul className="mt-[clamp(1.25rem,2.5vw,1.75rem)] flex flex-col gap-[clamp(0.75rem,1.4vw,1rem)]">
                     {column.links.map((link, j) => (
                       <li key={`${j}-${link.text}`}>
-                        <a href={link.href} className="group inline-flex max-w-full text-[length:var(--text-small)] leading-[1.4] text-muted-foreground transition-colors duration-300 hover:text-foreground">
+                        <a href={link.href} className="group inline-flex max-w-full text-[length:var(--text-small)] leading-[1.4] text-muted-foreground transition-colors duration-300 hover:text-accent">
                           <NickhoRollLabel text={link.text} className="max-w-full" />
                         </a>
                       </li>
@@ -80,9 +80,9 @@ const FooterColumnLines = ({ brand, logoSrc, columns, credit, legalLinks = [], a
         </div>
 
         {(credit || legalLinks.length > 0) && (
-          <div className="flex flex-col gap-[0.75rem] sm:flex-row sm:items-end sm:justify-between">
+          <div className="flex flex-col gap-[0.75rem] border-t border-white/10 pt-6 sm:flex-row sm:items-end sm:justify-between">
             {credit ? (
-              <a href={credit.href} className="group inline-flex text-[length:var(--text-small)] leading-[1.4] text-muted-foreground transition-colors duration-300 hover:text-foreground">
+              <a href={credit.href} className="group inline-flex text-[length:var(--text-small)] leading-[1.4] text-muted-foreground transition-colors duration-300 hover:text-accent">
                 <NickhoRollLabel text={credit.text} />
               </a>
             ) : (
@@ -91,7 +91,7 @@ const FooterColumnLines = ({ brand, logoSrc, columns, credit, legalLinks = [], a
             {legalLinks.length > 0 && (
               <div className="flex flex-wrap gap-x-[1.5rem] gap-y-[0.5rem]">
                 {legalLinks.map((link, i) => (
-                  <a key={`${i}-${link.text}`} href={link.href} className="group inline-flex text-[length:var(--text-small)] leading-[1.4] text-muted-foreground transition-colors duration-300 hover:text-foreground">
+                  <a key={`${i}-${link.text}`} href={link.href} className="group inline-flex text-[length:var(--text-small)] leading-[1.4] text-muted-foreground transition-colors duration-300 hover:text-accent">
                     <NickhoRollLabel text={link.text} />
                   </a>
                 ))}
