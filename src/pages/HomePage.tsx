@@ -47,7 +47,7 @@ export default function HomePage() {
             { value: "2003", label: "Nacimiento", detail: "11 Oct · Toluca de Lerdo" },
             { value: "1.87 m", label: "Estatura", detail: "Portero · Perfil derecho" },
             { value: "3×", label: "Tricampeón", detail: "Club América · Liga MX" },
-            { value: "2023", label: "Subcampeón", detail: "Clausura Sub-20" },
+            { value: "2", label: "Formación", detail: "Deportivo Toluca y Club América" },
             { value: "6", label: "Sedes", detail: "México · EE. UU. · Francia" },
             { value: "2025", label: "Nueva etapa", detail: "Entrenador · Ex embajador Voit" }
           ]}
@@ -90,7 +90,7 @@ export default function HomePage() {
             { stage: "Inicios en el arco", club: "Toluca", period: "4 años" },
             { stage: "Fuerzas básicas", club: "Deportivo Toluca", period: "Sub-17" },
             { stage: "Préstamos", club: "2.ª y 3.ª División", period: "Liga Premier" },
-            { stage: "Subcampeón nacional", club: "Club América", period: "Sub-20 · 2023", href: "#galeria" },
+            { stage: "Formación", club: "Deportivo Toluca y Club América", period: "Fuerzas básicas", href: "#galeria" },
             { stage: "Etapa tricampeona", club: "Club América · 3.er portero", period: "Liga MX", href: "#galeria" },
             { stage: "Ex embajador oficial", club: "Voit México", period: "Etapa previa", href: "https://mx.voit.com/embajadores/daniel-millan" },
             { stage: "Cofundador", club: "Millán Academy · 6 sedes", period: "3 países", href: "https://millanacademy.com" },
