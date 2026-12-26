@@ -143,14 +143,14 @@ export default function HomePage() {
               role: "Toluca FC",
               imageSrc: "https://storage.googleapis.com/webild/users/user_3NzXlWDjuJWFRxKdQbyrXw9LhMH/uploaded-1798261250730-rheco21l.jpg?_wi=1",
               imageAlt: "Daniel Tala Millán en cancha como entrenador de porteros del Toluca FC",
-              imagePosition: "50% 18%"
+              imagePosition: "50% 28%"
             },
             {
               title: "Entrenador de Porteros Toluca FC",
               role: "Toluca FC · Cancha",
               imageSrc: "https://storage.googleapis.com/webild/users/user_3NzXlWDjuJWFRxKdQbyrXw9LhMH/uploaded-1798261250732-n1ymdhod.jpg?_wi=1",
               imageAlt: "Daniel Tala Millán junto a un guardameta del Toluca FC frente a la portería",
-              imagePosition: "50% 52%"
+              imagePosition: "50% 60%"
             }
           ]}
         />
@@ -164,6 +164,7 @@ export default function HomePage() {
             {
               imageSrc: "https://millanacademy.com/assets/img/gallery/hero-bg.jpg?_wi=2",
               imageAlt: "Daniel Tala Millán en posición de atajada con guantes",
+              imagePosition: "50% 45%",
               title: "Bajo los tres palos",
               subtitle: "Reflejos · Portería"
             },
@@ -208,14 +209,14 @@ export default function HomePage() {
             {
               imageSrc: "https://storage.googleapis.com/webild/users/user_3NzXlWDjuJWFRxKdQbyrXw9LhMH/uploaded-1798261250730-rheco21l.jpg?_wi=2",
               imageAlt: "Daniel Tala Millán en cancha como entrenador de porteros del Toluca FC",
-              imagePosition: "50% 18%",
+              imagePosition: "50% 28%",
               title: "Entrenador de Porteros Toluca FC",
               subtitle: "Trabajo en cancha · Toluca FC"
             },
             {
               imageSrc: "https://storage.googleapis.com/webild/users/user_3NzXlWDjuJWFRxKdQbyrXw9LhMH/uploaded-1798261250732-n1ymdhod.jpg?_wi=2",
               imageAlt: "Daniel Tala Millán junto a un guardameta del Toluca FC frente a la portería",
-              imagePosition: "50% 52%",
+              imagePosition: "50% 60%",
               title: "Entrenador de Porteros Toluca FC",
               subtitle: "Portería · Toluca FC"
             }
