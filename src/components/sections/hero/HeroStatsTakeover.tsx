@@ -1,5 +1,6 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type MouseEvent } from "react";
 import { useLenis } from "lenis/react";
+import { ArrowRight } from "lucide-react";
 import { animate, motion, useMotionValue, useReducedMotion, useScroll, useTransform, type MotionStyle } from "motion/react";
 import { clsx, type ClassValue } from "clsx";
 import { twMerge } from "tailwind-merge";
@@ -27,6 +28,8 @@ type Button = { text: string; href: string };
 
 type Stat = { value: string; label: string };
 
+type TrainingBanner = { text: string; ctaText: string; href: string };
+
 type HeroStatsTakeoverProps = {
   title: string;
   description?: string;
@@ -36,6 +39,7 @@ type HeroStatsTakeoverProps = {
   highlight?: { label: string; value?: string; date?: string };
   primaryButton?: Button;
   secondaryButton?: Button;
+  trainingBanner?: TrainingBanner;
   loader?: boolean;
   ariaLabel?: string;
   className?: string;
@@ -52,6 +56,7 @@ const HeroStatsTakeover = ({
   highlight,
   primaryButton,
   secondaryButton,
+  trainingBanner,
   loader = true,
   ariaLabel,
   className,
@@ -168,6 +173,19 @@ const HeroStatsTakeover = ({
   const hasButtons = Boolean(primaryButton || secondaryButton);
   const shown = stats.slice(0, 3);
 
+  const handleTrainingClick = (event: MouseEvent<HTMLAnchorElement>) => {
+    if (!trainingBanner || !trainingBanner.href.startsWith("#")) return;
+    const target = document.querySelector<HTMLElement>(trainingBanner.href);
+    if (!target) return;
+    event.preventDefault();
+    if (lenis) {
+      lenis.scrollTo(target, { offset: 0, duration: 1.1 });
+    } else {
+      target.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+    window.history.replaceState(null, "", trainingBanner.href);
+  };
+
   return (
     <section
       ref={sectionRef}
@@ -199,7 +217,7 @@ const HeroStatsTakeover = ({
         <div className="flex-1" />
 
         <div className="relative flex flex-col gap-[2rem] lg:flex-row lg:items-end lg:justify-between">
-          <div className="flex min-w-0 max-w-[36rem] flex-col gap-[1.5rem]">
+          <div className="flex min-w-0 max-w-[36rem] flex-col gap-[clamp(1rem,2.4vh,1.5rem)]">
             <h1 aria-label={title} className="text-balance text-[clamp(3rem,1.8rem+4vw,6.5rem)] leading-[1] [overflow-wrap:anywhere]">
               <div aria-hidden="true">
                 {words.map((word, i) => (
@@ -235,6 +253,47 @@ const HeroStatsTakeover = ({
                     <NickhoRollLabel text={secondaryButton.text} />
                   </a>
                 )}
+              </motion.div>
+            )}
+            {trainingBanner && (
+              <motion.div
+                initial={reduce ? false : { opacity: 0, y: "1rem" }}
+                animate={{ opacity: 1, y: "0rem" }}
+                transition={{ duration: 0.7, ease: expoOut, delay: textAt + 0.5 }}
+                className="w-full"
+              >
+                <a
+                  href={trainingBanner.href}
+                  onClick={handleTrainingClick}
+                  aria-label={`${trainingBanner.text} — ${trainingBanner.ctaText}`}
+                  className="glass-panel group relative flex w-full items-center justify-between gap-3 overflow-hidden rounded-[var(--radius-card)] border-accent/45 px-4 py-3 text-foreground shadow-[inset_0_1px_1px_rgba(255,255,255,0.48),inset_0_-1px_2px_rgba(57,255,20,0.4),0_26px_64px_-18px_rgba(0,0,0,0.95),0_0_38px_-12px_rgba(57,255,20,0.4)] transition-all duration-300 hover:-translate-y-0.5 hover:border-accent/80 hover:shadow-[inset_0_1px_1px_rgba(255,255,255,0.6),inset_0_-1px_2px_rgba(57,255,20,0.52),0_26px_64px_-14px_rgba(0,0,0,0.96),0_0_44px_-8px_rgba(57,255,20,0.58)] sm:px-5 sm:py-3.5"
+                >
+                  <span
+                    aria-hidden="true"
+                    className="pointer-events-none absolute inset-x-0 top-0 h-px bg-[linear-gradient(90deg,transparent_0%,rgba(255,255,255,0.72)_38%,rgba(57,255,20,0.85)_58%,transparent_100%)]"
+                  />
+                  <span
+                    aria-hidden="true"
+                    className="pointer-events-none absolute inset-0 bg-[linear-gradient(90deg,rgba(57,255,20,0.12)_0%,rgba(57,255,20,0.18)_48%,transparent_100%)] opacity-85 transition-opacity duration-300 group-hover:opacity-100"
+                  />
+                  <span className="relative flex min-w-0 items-center gap-2.5">
+                    <span
+                      aria-hidden="true"
+                      className="size-2.5 shrink-0 rounded-full bg-accent shadow-[0_0_12px_rgba(57,255,20,0.8)] animate-pulse"
+                    />
+                    <span className="truncate font-[family-name:var(--font-heading)] text-[length:var(--text-small)] uppercase leading-tight tracking-[0.04em] text-white">
+                      {trainingBanner.text}
+                    </span>
+                  </span>
+                  <span className="relative inline-flex shrink-0 items-center gap-1.5 rounded-full border border-accent/45 bg-accent/15 px-3 py-1.5 text-[length:var(--text-small)] font-semibold leading-none text-accent shadow-[inset_0_1px_1px_rgba(255,255,255,0.35)] transition-colors duration-300 group-hover:border-accent group-hover:bg-accent group-hover:text-black sm:px-3.5 sm:py-2">
+                    <span className="hidden sm:inline">{trainingBanner.ctaText}</span>
+                    <ArrowRight
+                      aria-hidden="true"
+                      className="size-3.5 shrink-0 transition-transform duration-300 group-hover:translate-x-0.5"
+                      strokeWidth={2.4}
+                    />
+                  </span>
+                </a>
               </motion.div>
             )}
           </div>
