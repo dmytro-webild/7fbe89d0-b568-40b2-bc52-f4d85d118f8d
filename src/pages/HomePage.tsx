@@ -87,6 +87,98 @@ export default function HomePage() {
         />
       </div>
 
+      <div id="sedes" data-webild-section="GlobeLocation" data-webild-section-id="GlobeLocation-1" data-section="sedes">
+        <GlobeLocation
+          title="Sedes Internacionales"
+          description="7 sedes · 3 países · Próximo destino: Dubái."
+          ariaLabel="Sedes internacionales de Millán Academy"
+          linkLabel="Cómo llegar"
+          secondaryLink={{
+            text: "Millán Academy",
+            href: "https://millanacademy.com"
+          }}
+          locations={[
+            {
+              lat: 19.4336,
+              lng: -99.1904,
+              label: "México",
+              title: "Polanco",
+              lines: ["Ciudad de México"],
+              rows: [
+                { label: "Correo", value: "millanacademymx@gmail.com" },
+                { label: "Tel.", value: "+52 722 240 4771" }
+              ]
+            },
+            {
+              lat: 19.2519,
+              lng: -99.6048,
+              label: "México",
+              title: "Metepec",
+              lines: ["Estado de México"],
+              rows: [
+                { label: "Correo", value: "millanacademymx@gmail.com" },
+                { label: "Tel.", value: "+52 722 240 4771" }
+              ]
+            },
+            {
+              lat: 25.7617,
+              lng: -80.1918,
+              label: "EE. UU.",
+              title: "Miami",
+              lines: ["Florida"],
+              rows: [
+                { label: "Correo", value: "millanacademymx@gmail.com" },
+                { label: "Web", value: "millanacademy.com" }
+              ]
+            },
+            {
+              lat: 32.7767,
+              lng: -96.797,
+              label: "EE. UU.",
+              title: "Dallas",
+              lines: ["Texas"],
+              rows: [
+                { label: "Correo", value: "millanacademymx@gmail.com" },
+                { label: "Web", value: "millanacademy.com" }
+              ]
+            },
+            {
+              lat: 34.0522,
+              lng: -118.2437,
+              label: "EE. UU.",
+              title: "Los Ángeles",
+              lines: ["California"],
+              rows: [
+                { label: "Correo", value: "millanacademymx@gmail.com" },
+                { label: "Web", value: "millanacademy.com" }
+              ]
+            },
+            {
+              lat: 40.7128,
+              lng: -74.006,
+              label: "EE. UU.",
+              title: "Nueva York",
+              lines: ["Nueva York"],
+              rows: [
+                { label: "Correo", value: "millanacademymx@gmail.com" },
+                { label: "Web", value: "millanacademy.com" }
+              ]
+            },
+            {
+              lat: 48.8566,
+              lng: 2.3522,
+              label: "Francia",
+              title: "París",
+              lines: ["Île-de-France"],
+              rows: [
+                { label: "Correo", value: "millanacademymx@gmail.com" },
+                { label: "Web", value: "millanacademy.com" }
+              ]
+            }
+          ]}
+        />
+      </div>
+
       <div id="trayectoria" data-webild-section="DirectionalListHover" data-webild-section-id="DirectionalListHover-1" data-section="trayectoria">
         <DirectionalListHover
           title="Trayectoria"
@@ -400,98 +492,6 @@ export default function HomePage() {
           whatsappHref="https://wa.me/527222404771?text=Hola%20Tala%2C%20quiero%20entrenar%20contigo%201a1."
           ctaLabel="Enviar WhatsApp"
           ariaLabel="Entrena conmigo 1a1 por WhatsApp"
-        />
-      </div>
-
-      <div id="sedes" data-webild-section="GlobeLocation" data-webild-section-id="GlobeLocation-1" data-section="sedes">
-        <GlobeLocation
-          title="Sedes Internacionales"
-          description="7 sedes · 3 países · Próximo destino: Dubái."
-          ariaLabel="Sedes internacionales de Millán Academy"
-          linkLabel="Cómo llegar"
-          secondaryLink={{
-            text: "Millán Academy",
-            href: "https://millanacademy.com"
-          }}
-          locations={[
-            {
-              lat: 19.4336,
-              lng: -99.1904,
-              label: "México",
-              title: "Polanco",
-              lines: ["Ciudad de México"],
-              rows: [
-                { label: "Correo", value: "millanacademymx@gmail.com" },
-                { label: "Tel.", value: "+52 722 240 4771" }
-              ]
-            },
-            {
-              lat: 19.2519,
-              lng: -99.6048,
-              label: "México",
-              title: "Metepec",
-              lines: ["Estado de México"],
-              rows: [
-                { label: "Correo", value: "millanacademymx@gmail.com" },
-                { label: "Tel.", value: "+52 722 240 4771" }
-              ]
-            },
-            {
-              lat: 25.7617,
-              lng: -80.1918,
-              label: "EE. UU.",
-              title: "Miami",
-              lines: ["Florida"],
-              rows: [
-                { label: "Correo", value: "millanacademymx@gmail.com" },
-                { label: "Web", value: "millanacademy.com" }
-              ]
-            },
-            {
-              lat: 32.7767,
-              lng: -96.797,
-              label: "EE. UU.",
-              title: "Dallas",
-              lines: ["Texas"],
-              rows: [
-                { label: "Correo", value: "millanacademymx@gmail.com" },
-                { label: "Web", value: "millanacademy.com" }
-              ]
-            },
-            {
-              lat: 34.0522,
-              lng: -118.2437,
-              label: "EE. UU.",
-              title: "Los Ángeles",
-              lines: ["California"],
-              rows: [
-                { label: "Correo", value: "millanacademymx@gmail.com" },
-                { label: "Web", value: "millanacademy.com" }
-              ]
-            },
-            {
-              lat: 40.7128,
-              lng: -74.006,
-              label: "EE. UU.",
-              title: "Nueva York",
-              lines: ["Nueva York"],
-              rows: [
-                { label: "Correo", value: "millanacademymx@gmail.com" },
-                { label: "Web", value: "millanacademy.com" }
-              ]
-            },
-            {
-              lat: 48.8566,
-              lng: 2.3522,
-              label: "Francia",
-              title: "París",
-              lines: ["Île-de-France"],
-              rows: [
-                { label: "Correo", value: "millanacademymx@gmail.com" },
-                { label: "Web", value: "millanacademy.com" }
-              ]
-            }
-          ]}
         />
       </div>
     </>
