@@ -1,4 +1,5 @@
-import HeroStatsTakeover from "@/components/sections/hero/HeroStatsTakeover";
+import MirrorStage from "@/components/showcase/MirrorStage";
+import { buildGoalkeeperBall } from "@/components/models/GoalkeeperBall";
 import StatementHighlightQuote from "@/components/sections/statement/StatementHighlightQuote";
 import FeaturesRideAlongRows from "@/components/sections/features/FeaturesRideAlongRows";
 import TeamSaturateCards from "@/components/sections/team/TeamSaturateCards";
@@ -11,8 +12,9 @@ import CtaCheckerFlag from "@/components/sections/statement/CtaCheckerFlag";
 export default function HomePage() {
   return (
     <>
-      <div id="home" data-webild-section="HeroStatsTakeover" data-webild-section-id="HeroStatsTakeover-1" data-section="home">
-        <HeroStatsTakeover
+      <div id="home" data-webild-section="MirrorStage" data-webild-section-id="MirrorStage-1" data-section="home">
+        <MirrorStage
+          buildModel={buildGoalkeeperBall}
           title="Daniel «Tala» Millán"
           description="Portero profesional mexicano, integrante de la etapa tricampeona del Club América, embajador Voit y cofundador de Millán Academy."
           stats={[
@@ -39,6 +41,10 @@ export default function HomePage() {
             text: "Su biografía",
             href: "#biografia"
           }}
+          glow="#39ff14"
+          tilt={8}
+          swing={58}
+          ariaLabel="Daniel Tala Millán con balón en tres dimensiones sobre superficie reflejante"
         />
       </div>
 
