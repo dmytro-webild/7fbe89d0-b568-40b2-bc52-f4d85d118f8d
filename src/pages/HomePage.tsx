@@ -350,6 +350,59 @@ export default function HomePage() {
         />
       </div>
 
+      <div id="contacto" data-webild-section="PhotoOrbitCta" data-webild-section-id="PhotoOrbitCta-1" data-section="contacto">
+        <PhotoOrbitCta
+          title="Daniel «Tala» Millán"
+          ariaLabel="Contacto y redes de Daniel Tala Millán"
+          cta={{
+            label: "Instagram @talamillans",
+            href: "https://www.instagram.com/talamillans/"
+          }}
+          secondaryCta={{
+            label: "Millán Academy",
+            href: "https://millanacademy.com"
+          }}
+          images={[
+            {
+              imageSrc: "https://millanacademy.com/assets/img/gallery/daniel-perfil.jpg?_wi=2",
+              imageAlt: "Daniel Tala Millán"
+            },
+            {
+              imageSrc: "https://millanacademy.com/assets/img/gallery/campeones.jpg?_wi=4",
+              imageAlt: "Club América Tricampeón"
+            },
+            {
+              imageSrc: "https://millanacademy.com/assets/img/gallery/hero-bg.jpg?_wi=4",
+              imageAlt: "Daniel Millán en portería"
+            },
+            {
+              imageSrc: "https://millanacademy.com/assets/img/gallery/retrato-grande.jpg?_wi=3",
+              imageAlt: "Retrato con uniforme azulcrema"
+            },
+            {
+              imageSrc: "https://millanacademy.com/assets/img/gallery/equipo-porteros.jpg?_wi=4",
+              imageAlt: "Porteros del Club América"
+            },
+            {
+              imageSrc: "https://millanacademy.com/assets/img/gallery/seleccion.jpg?_wi=3",
+              imageAlt: "Dominio aéreo"
+            }
+          ]}
+        />
+      </div>
+
+      <div id="entrena" data-webild-section="TrainingGlassCta" data-webild-section-id="TrainingGlassCta-1" data-section="entrena">
+        <TrainingGlassCta
+          eyebrow="Sesiones 1a1"
+          title="Entrena conmigo 1a1"
+          description="Escríbeme directo por WhatsApp para agendar tu entrenamiento personalizado."
+          phoneDisplay="+52 722 240 4771"
+          whatsappHref="https://wa.me/527222404771?text=Hola%20Tala%2C%20quiero%20entrenar%20contigo%201a1."
+          ctaLabel="Enviar WhatsApp"
+          ariaLabel="Entrena conmigo 1a1 por WhatsApp"
+        />
+      </div>
+
       <div id="sedes" data-webild-section="GlobeLocation" data-webild-section-id="GlobeLocation-1" data-section="sedes">
         <GlobeLocation
           title="Sedes Internacionales"
@@ -439,59 +492,6 @@ export default function HomePage() {
               ]
             }
           ]}
-        />
-      </div>
-
-      <div id="contacto" data-webild-section="PhotoOrbitCta" data-webild-section-id="PhotoOrbitCta-1" data-section="contacto">
-        <PhotoOrbitCta
-          title="Daniel «Tala» Millán"
-          ariaLabel="Contacto y redes de Daniel Tala Millán"
-          cta={{
-            label: "Instagram @talamillans",
-            href: "https://www.instagram.com/talamillans/"
-          }}
-          secondaryCta={{
-            label: "Millán Academy",
-            href: "https://millanacademy.com"
-          }}
-          images={[
-            {
-              imageSrc: "https://millanacademy.com/assets/img/gallery/daniel-perfil.jpg?_wi=2",
-              imageAlt: "Daniel Tala Millán"
-            },
-            {
-              imageSrc: "https://millanacademy.com/assets/img/gallery/campeones.jpg?_wi=4",
-              imageAlt: "Club América Tricampeón"
-            },
-            {
-              imageSrc: "https://millanacademy.com/assets/img/gallery/hero-bg.jpg?_wi=4",
-              imageAlt: "Daniel Millán en portería"
-            },
-            {
-              imageSrc: "https://millanacademy.com/assets/img/gallery/retrato-grande.jpg?_wi=3",
-              imageAlt: "Retrato con uniforme azulcrema"
-            },
-            {
-              imageSrc: "https://millanacademy.com/assets/img/gallery/equipo-porteros.jpg?_wi=4",
-              imageAlt: "Porteros del Club América"
-            },
-            {
-              imageSrc: "https://millanacademy.com/assets/img/gallery/seleccion.jpg?_wi=3",
-              imageAlt: "Dominio aéreo"
-            }
-          ]}
-        />
-      </div>
-
-      <div id="entrena" data-webild-section="TrainingGlassCta" data-webild-section-id="TrainingGlassCta-1" data-section="entrena">
-        <TrainingGlassCta
-          eyebrow="Sesiones 1a1"
-          title="Entrena conmigo 1a1"
-          description="Escríbeme directo por WhatsApp para agendar tu entrenamiento personalizado."
-          phoneDisplay="+52 722 240 4771"
-          whatsappHref="https://wa.me/527222404771?text=Hola%20Tala%2C%20quiero%20entrenar%20contigo%201a1."
-          ctaLabel="Enviar WhatsApp"
-          ariaLabel="Entrena conmigo 1a1 por WhatsApp"
         />
       </div>
     </>

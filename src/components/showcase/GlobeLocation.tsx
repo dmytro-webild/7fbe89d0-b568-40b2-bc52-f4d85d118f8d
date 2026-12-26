@@ -333,7 +333,7 @@ const GlobeLocation = ({
   );
 
   const count = locations.length;
-  const key = JSON.stringify(locations.map((l) => [l.lat, l.lng, l.title]));
+  const key = JSON.stringify(locations.map((l) => ({ lat: l.lat, lng: l.lng, title: l.title, label: l.label })));
 
   const selectLocation = useCallback((index: number) => {
     const clamped = Math.max(0, Math.min(locations.length - 1, index));
@@ -353,10 +353,23 @@ const GlobeLocation = ({
     const calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
     const readRgba = (value: string) => resolveColor(host, value);
-    const surfaceRgba = readRgba("color-mix(in srgb, var(--card) 78%, var(--accent) 22%)");
-    const shadeRgba = readRgba("color-mix(in srgb, var(--background) 88%, var(--card) 12%)");
-    const inkRgba = readRgba("color-mix(in srgb, var(--foreground) 90%, var(--accent) 10%)");
+    const mixRgba = (
+      a: readonly [number, number, number, number],
+      b: readonly [number, number, number, number],
+      t: number,
+    ): [number, number, number, number] => [
+      Math.round(a[0] + (b[0] - a[0]) * t),
+      Math.round(a[1] + (b[1] - a[1]) * t),
+      Math.round(a[2] + (b[2] - a[2]) * t),
+      1,
+    ];
+    const cardRgba = readRgba("var(--card)");
+    const bgRgba = readRgba("var(--background)");
+    const fgRgba = readRgba("var(--foreground)");
     const accentRgba = readRgba("var(--accent)");
+    const surfaceRgba = mixRgba(cardRgba, accentRgba, 0.22);
+    const shadeRgba = mixRgba(bgRgba, cardRgba, 0.12);
+    const inkRgba = mixRgba(fgRgba, accentRgba, 0.1);
 
     const placeVectors = places.map((loc) => new THREE.Vector3(...toPoint(loc.lat * RAD, loc.lng * RAD)));
     const projected = new THREE.Vector3();
