@@ -183,8 +183,8 @@ const HeroStatsTakeover = ({
           transition={{ duration: 1.3, ease: expoOut, delay: base }}
           className="relative size-full [--brush:clamp(9rem,15vw,15rem)]"
         >
-          <Media src={imageSrc} alt="" decoding="async" fetchPriority="high" className="absolute inset-0 size-full object-cover lg:brightness-[0.92] lg:grayscale" />
-          <Media ref={colourRef} src={imageSrc} alt="" decoding="async" className="absolute inset-0 hidden size-full object-cover lg:block" />
+          <Media src={imageSrc} alt="" decoding="async" fetchPriority="high" className="absolute inset-0 size-full object-cover object-[50%_28%] lg:brightness-[0.92] lg:grayscale" />
+          <Media ref={colourRef} src={imageSrc} alt="" decoding="async" className="absolute inset-0 hidden size-full object-cover object-[50%_28%] lg:block" />
         </motion.div>
       </motion.div>
       {imageAlt && <p className="sr-only">{imageAlt}</p>}
