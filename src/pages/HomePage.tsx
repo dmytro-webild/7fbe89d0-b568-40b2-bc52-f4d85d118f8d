@@ -162,6 +162,7 @@ export default function HomePage() {
             {
               imageSrc: "https://millanacademy.com/assets/img/gallery/retrato-grande.jpg?_wi=2",
               imageAlt: "Daniel Tala Millán caminando en cancha con uniforme azulcrema",
+              imagePosition: "50% 45%",
               title: "Escudo Azulcrema",
               subtitle: "Estadio · Primera división"
             },
