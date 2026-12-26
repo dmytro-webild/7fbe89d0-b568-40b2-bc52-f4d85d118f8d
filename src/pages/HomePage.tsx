@@ -10,6 +10,7 @@ import GlobeLocation from "@/components/showcase/GlobeLocation";
 import PhotoOrbitCta from "@/components/showcase/PhotoOrbitCta";
 import TrainingGlassCta from "@/components/showcase/TrainingGlassCta";
 import TopTrainingBanner from "@/components/navbars/TopTrainingBanner";
+import MorphingDockMenu from "@/components/showcase/MorphingDockMenu";
 
 export default function HomePage() {
   return (
@@ -492,6 +493,32 @@ export default function HomePage() {
           whatsappHref="https://wa.me/527222404771?text=Hola%20Tala%2C%20quiero%20entrenar%20contigo%201a1."
           ctaLabel="Enviar WhatsApp"
           ariaLabel="Entrena conmigo 1a1 por WhatsApp"
+        />
+      </div>
+
+      <div id="menu-inferior" data-webild-section="MorphingDockMenu" data-webild-section-id="MorphingDockMenu-1" data-section="menu-inferior">
+        <MorphingDockMenu
+          brandName="Tala Millán"
+          homeHref="#home"
+          openLabel="Menú"
+          closeLabel="Cerrar"
+          ariaLabel="Menú inferior de navegación"
+          pages={[
+            { label: "Inicio", href: "#home" },
+            { label: "Biografía", href: "#biografia" },
+            { label: "Sedes", href: "#sedes" },
+            { label: "Trayectoria", href: "#trayectoria" },
+            { label: "Referentes", href: "#referentes" },
+            { label: "Galería", href: "#galeria" },
+            { label: "Citas", href: "#citas" },
+            { label: "Ficha", href: "#preguntas" },
+            { label: "Entrena 1a1", href: "#entrena" }
+          ]}
+          socials={[
+            { label: "Instagram", href: "https://www.instagram.com/talamillans/" },
+            { label: "Millán Academy", href: "https://millanacademy.com" },
+            { label: "AS México", href: "https://mexico.as.com/futbol/futbol-mexicano/tala-millan-el-portero-tricampeon-con-america-que-dejo-el-futbol-para-convertirse-en-empresario-internacional-f202605-n/" }
+          ]}
         />
       </div>
     </>
