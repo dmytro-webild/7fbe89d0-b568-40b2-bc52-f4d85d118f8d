@@ -1,5 +1,6 @@
 import { Outlet } from "react-router-dom";
 import NavbarYellowTile from "@/components/navbars/NavbarYellowTile";
+import TopTrainingBanner from "@/components/navbars/TopTrainingBanner";
 import FooterColumnLines from "@/components/sections/footer/FooterColumnLines";
 
 export default function Layout() {
@@ -23,6 +24,11 @@ export default function Layout() {
         <div className="glass-ring-3d -right-[4rem] top-[14%] size-[clamp(14rem,28vw,28rem)] opacity-45" />
       </div>
       <header data-webild-section="Header">
+        <TopTrainingBanner
+          text="Entrena conmigo 1 a 1"
+          ctaText="Ir a sesiones"
+          href="#entrena"
+        />
         <NavbarYellowTile
           brand="Tala Millán"
           navItems={[

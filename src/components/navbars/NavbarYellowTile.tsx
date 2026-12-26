@@ -34,7 +34,7 @@ const NavbarYellowTile = ({ brand, logoSrc, navItems, cta, socials = [], menuTex
       <a
         href="#"
         aria-label={brand}
-        className="fixed left-[var(--gutter)] top-[clamp(1.25rem,2.1vw,1.875rem)] z-[62] flex min-h-[44px] max-w-[45vw] items-center rounded-[var(--radius-button)] border border-white/15 bg-black/40 px-3.5 text-white backdrop-blur-xl shadow-[inset_0_1px_1px_rgba(255,255,255,0.28),0_10px_28px_-10px_rgba(0,0,0,0.85)] transition-all duration-300 hover:border-accent/55 hover:shadow-[inset_0_1px_1px_rgba(255,255,255,0.4),0_0_24px_-6px_rgba(57,255,20,0.45)]"
+        className="fixed left-[var(--gutter)] top-[calc(2.5rem+clamp(0.75rem,1.4vw,1.25rem))] z-[62] flex min-h-[44px] max-w-[45vw] items-center rounded-[var(--radius-button)] border border-white/15 bg-black/40 px-3.5 text-white backdrop-blur-xl shadow-[inset_0_1px_1px_rgba(255,255,255,0.28),0_10px_28px_-10px_rgba(0,0,0,0.85)] transition-all duration-300 hover:border-accent/55 hover:shadow-[inset_0_1px_1px_rgba(255,255,255,0.4),0_0_24px_-6px_rgba(57,255,20,0.45)]"
       >
         {logoSrc ? (
           <img src={logoSrc} alt={brand} decoding="async" className="h-[clamp(1.25rem,1.7vw,1.5rem)] w-auto object-contain" />
@@ -48,7 +48,7 @@ const NavbarYellowTile = ({ brand, logoSrc, navItems, cta, socials = [], menuTex
         onClick={() => setOpen((value) => !value)}
         aria-expanded={open}
         aria-label={open ? closeText : menuText}
-        className="group fixed right-[var(--gutter)] top-[clamp(1.25rem,2.1vw,1.875rem)] z-[62] flex size-[44px] cursor-pointer items-center justify-end"
+        className="group fixed right-[var(--gutter)] top-[calc(2.5rem+clamp(0.75rem,1.4vw,1.25rem))] z-[62] flex size-[44px] cursor-pointer items-center justify-end"
       >
         <div
           aria-hidden="true"

@@ -468,7 +468,7 @@ export default function HomePage() {
         />
       </div>
 
-      <div id="entrena" data-webild-section="TrainingGlassCta" data-webild-section-id="TrainingGlassCta-1" data-section="entrena">
+      <div id="entrena" className="scroll-mt-10" data-webild-section="TrainingGlassCta" data-webild-section-id="TrainingGlassCta-1" data-section="entrena">
         <TrainingGlassCta
           eyebrow="Sesiones 1a1"
           title="Entrena conmigo 1a1"
