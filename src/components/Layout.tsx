@@ -1,6 +1,7 @@
 import { Outlet } from "react-router-dom";
 import NavbarYellowTile from "@/components/navbars/NavbarYellowTile";
 import FooterColumnLines from "@/components/sections/footer/FooterColumnLines";
+import WindGrassBackground from "@/components/showcase/WindGrassBackground";
 
 export default function Layout() {
   return (
@@ -19,6 +20,13 @@ export default function Layout() {
           style={{ background: "radial-gradient(circle, rgba(57, 255, 20, 0.26) 0%, rgba(12, 70, 8, 0.12) 50%, transparent 74%)" }}
         />
         <div className="glass-ring-3d -right-[4rem] top-[14%] size-[clamp(14rem,28vw,28rem)] opacity-45" />
+        <WindGrassBackground
+          colors={["#061007", "#1b441b", "#4d9132"]}
+          haze="#000000"
+          className="absolute inset-0 h-full w-full bg-transparent"
+          ariaLabel="Campo de hierba oscura en el viento"
+        />
+        <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(0,0,0,0.45)_0%,rgba(0,0,0,0.16)_45%,rgba(0,0,0,0.42)_100%)]" />
       </div>
       <header data-webild-section="Header">
         <NavbarYellowTile
