@@ -137,6 +137,20 @@ export default function HomePage() {
               imageSrc: "https://storage.googleapis.com/webild/users/user_3NzXlWDjuJWFRxKdQbyrXw9LhMH/uploaded-1798260348264-tczbyzna.jpg",
               imageAlt: "Daniel Tala Millán estrechando la mano en una entrevista con un presidente municipal",
               imagePosition: "50% 42%"
+            },
+            {
+              title: "Entrenador de Porteros Toluca FC",
+              role: "Toluca FC",
+              imageSrc: "https://storage.googleapis.com/webild/users/user_3NzXlWDjuJWFRxKdQbyrXw9LhMH/uploaded-1798261250730-rheco21l.jpg",
+              imageAlt: "Daniel Tala Millán en cancha como entrenador de porteros del Toluca FC",
+              imagePosition: "50% 18%"
+            },
+            {
+              title: "Entrenador de Porteros Toluca FC",
+              role: "Toluca FC · Cancha",
+              imageSrc: "https://storage.googleapis.com/webild/users/user_3NzXlWDjuJWFRxKdQbyrXw9LhMH/uploaded-1798261250732-n1ymdhod.jpg",
+              imageAlt: "Daniel Tala Millán junto a un guardameta del Toluca FC frente a la portería",
+              imagePosition: "50% 52%"
             }
           ]}
         />
@@ -190,6 +204,20 @@ export default function HomePage() {
               imageAlt: "Portero dominando un balón aéreo frente a la afición",
               title: "Dominio aéreo",
               subtitle: "Área · Presencia"
+            },
+            {
+              imageSrc: "https://storage.googleapis.com/webild/users/user_3NzXlWDjuJWFRxKdQbyrXw9LhMH/uploaded-1798261250730-rheco21l.jpg",
+              imageAlt: "Daniel Tala Millán en cancha como entrenador de porteros del Toluca FC",
+              imagePosition: "50% 18%",
+              title: "Entrenador de Porteros Toluca FC",
+              subtitle: "Trabajo en cancha · Toluca FC"
+            },
+            {
+              imageSrc: "https://storage.googleapis.com/webild/users/user_3NzXlWDjuJWFRxKdQbyrXw9LhMH/uploaded-1798261250732-n1ymdhod.jpg",
+              imageAlt: "Daniel Tala Millán junto a un guardameta del Toluca FC frente a la portería",
+              imagePosition: "50% 52%",
+              title: "Entrenador de Porteros Toluca FC",
+              subtitle: "Portería · Toluca FC"
             }
           ]}
         />
