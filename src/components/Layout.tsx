@@ -94,6 +94,7 @@ export default function Layout() {
       </main>
       <footer data-webild-section="Footer" data-section="footer">
         <FooterColumnLines
+          className="pb-[5.5rem] min-[880px]:pb-[6.5rem]"
           brand="Daniel «Tala» Millán"
           columns={[
             {
