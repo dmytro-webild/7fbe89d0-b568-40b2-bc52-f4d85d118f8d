@@ -211,7 +211,6 @@ const HeroStatsTakeover = ({
         className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_76%_24%,rgba(57,255,20,0.22)_0%,transparent_42%),linear-gradient(90deg,rgb(0_0_0/0.78)_0%,rgb(0_0_0/0.34)_48%,rgb(0_0_0/0.72)_100%),linear-gradient(0deg,rgb(0_0_0/0.92)_0%,rgb(0_0_0/0.25)_42%,rgb(0_0_0/0.45)_100%)]"
       />
       <div aria-hidden="true" className="glass-ring-3d right-[8%] top-[18%] hidden size-[clamp(11rem,20vw,20rem)] opacity-60 lg:block" />
-      <div aria-hidden="true" className="glass-orb right-[16%] top-[28%] hidden size-[clamp(5.5rem,9vw,9rem)] opacity-75 lg:block" />
 
       <div className="relative mx-auto flex w-[var(--container)] flex-1 flex-col gap-[clamp(1.5rem,4vh,2.5rem)] pb-[clamp(1.5rem,5vh,3rem)] pt-[clamp(5rem,12vh,7rem)]">
         <div className="flex-1" />

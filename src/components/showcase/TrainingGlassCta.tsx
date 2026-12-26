@@ -92,8 +92,6 @@ const TrainingGlassCta = ({
             "radial-gradient(ellipse 68% 58% at 50% 50%, rgba(57,255,20,0.16) 0%, rgba(16,80,10,0.08) 44%, transparent 74%)",
         }}
       />
-      <div aria-hidden="true" className="glass-orb left-[8%] top-[18%] hidden size-[clamp(7rem,12vw,12rem)] opacity-65 lg:block" />
-      <div aria-hidden="true" className="glass-orb bottom-[12%] right-[8%] hidden size-[clamp(6rem,10vw,10rem)] opacity-55 [animation-delay:-5s] lg:block" />
 
       <div className="relative mx-auto w-[var(--container)]">
         <motion.div

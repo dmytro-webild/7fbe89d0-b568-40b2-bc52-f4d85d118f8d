@@ -18,8 +18,6 @@ export default function Layout() {
           className="absolute bottom-[-12%] left-[22%] size-[40vw] min-w-[18rem] max-w-[42rem] rounded-full opacity-45 blur-[110px]"
           style={{ background: "radial-gradient(circle, rgba(57, 255, 20, 0.26) 0%, rgba(12, 70, 8, 0.12) 50%, transparent 74%)" }}
         />
-        <div className="glass-orb left-[6%] top-[24%] size-[clamp(7rem,13vw,13rem)] opacity-70" />
-        <div className="glass-orb right-[7%] top-[62%] size-[clamp(9rem,16vw,17rem)] opacity-60 [animation-delay:-4s]" />
         <div className="glass-ring-3d -right-[4rem] top-[14%] size-[clamp(14rem,28vw,28rem)] opacity-45" />
       </div>
       <header data-webild-section="Header">
