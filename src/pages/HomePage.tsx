@@ -21,8 +21,8 @@ export default function HomePage() {
             { value: "1.83", label: "Estatura (m)" },
             { value: "6", label: "Sedes Globales" }
           ]}
-          imageSrc="https://millanacademy.com/assets/img/gallery/hero-bg.jpg?_wi=1"
-          imageAlt="Daniel Tala Millán en acción defendiendo la portería"
+          imageSrc="https://storage.googleapis.com/webild/users/user_3NzXlWDjuJWFRxKdQbyrXw9LhMH/uploaded-1798254845742-hvi508od.jpg"
+          imageAlt="Daniel Tala Millán sosteniendo la medalla de campeón de la Liga MX"
           primaryButton={{ text: "Trayectoria", href: "#trayectoria" }}
           secondaryButton={{ text: "Sedes", href: "#sedes" }}
           loader={false}
