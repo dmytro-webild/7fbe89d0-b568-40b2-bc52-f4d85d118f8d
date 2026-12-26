@@ -400,6 +400,7 @@ const LaptopScroll = ({
 
   const shownStats = stats.slice(0, 3);
   const hasButtons = Boolean(primaryButton || secondaryButton);
+  const descriptionLines = description ? description.split("\n").map((line) => line.trim()).filter(Boolean) : [];
 
   return (
     <section
@@ -434,9 +435,13 @@ const LaptopScroll = ({
             <h1 className="neon-text-glow text-balance font-[family-name:var(--font-heading)] text-[clamp(2rem,1.25rem+3.2vw,4.75rem)] uppercase leading-[1.02] text-white [overflow-wrap:anywhere]">
               {title}
             </h1>
-            {description && (
-              <p className="mt-[clamp(0.65rem,1.4svh,1rem)] max-w-[42rem] text-pretty text-[length:var(--text-body)] leading-[1.45] text-white/85">
-                {description}
+            {descriptionLines.length > 0 && (
+              <p className="mt-[clamp(0.65rem,1.4svh,1rem)] max-w-[52rem] text-pretty text-[length:var(--text-body)] leading-[1.5] text-white/85">
+                {descriptionLines.map((line, i) => (
+                  <span key={`${i}-${line}`} className="block md:whitespace-nowrap">
+                    {line}
+                  </span>
+                ))}
               </p>
             )}
             {hasButtons && (
@@ -512,9 +517,13 @@ const LaptopScroll = ({
                   <p className="neon-text-glow text-balance font-[family-name:var(--font-heading)] text-[5.1cqw] uppercase leading-[0.98] text-white">
                     {title}
                   </p>
-                  {description && (
-                    <p className="text-pretty text-[1.85cqw] leading-[1.3] text-white/85">
-                      {description}
+                  {descriptionLines.length > 0 && (
+                    <p className="text-[1.4cqw] leading-[1.38] text-white/85">
+                      {descriptionLines.map((line, i) => (
+                        <span key={`${i}-${line}`} className="block whitespace-nowrap">
+                          {line}
+                        </span>
+                      ))}
                     </p>
                   )}
                   {hasButtons && (
