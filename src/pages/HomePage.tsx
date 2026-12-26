@@ -9,6 +9,7 @@ import ExpandingQuoteCards from "@/components/showcase/ExpandingQuoteCards";
 import GlobeLocation from "@/components/showcase/GlobeLocation";
 import PhotoOrbitCta from "@/components/showcase/PhotoOrbitCta";
 import TrainingGlassCta from "@/components/showcase/TrainingGlassCta";
+import TopTrainingBanner from "@/components/navbars/TopTrainingBanner";
 
 export default function HomePage() {
   return (
@@ -87,6 +88,7 @@ export default function HomePage() {
           ariaLabel="Trayectoria deportiva y empresarial de Daniel Tala Millán"
           headers={["Etapa", "Club / Proyecto", "Periodo"]}
           type="y"
+          className="pb-[clamp(1.5rem,3vw,2.5rem)]"
           items={[
             { stage: "Inicios en el arco", club: "Toluca", period: "4 años" },
             { stage: "Fuerzas básicas", club: "Deportivo Toluca · Sub-17", period: "13 a 17 años" },
@@ -98,6 +100,14 @@ export default function HomePage() {
             { stage: "Fundador", club: "Millán Academy · 7 sedes", period: "3 países", href: "https://millanacademy.com" },
             { stage: "Entrenador y expansión", club: "Toluca · Visión Dubái", period: "2025–2026", href: "#sedes" }
           ]}
+        />
+      </div>
+
+      <div id="entrena-banner" data-webild-section="TopTrainingBanner" data-webild-section-id="TopTrainingBanner-1" data-section="entrena-banner">
+        <TopTrainingBanner
+          text="Entrena conmigo 1 a 1"
+          ctaText="Ir a sesiones"
+          href="#entrena"
         />
       </div>
 
@@ -468,7 +478,7 @@ export default function HomePage() {
         />
       </div>
 
-      <div id="entrena" className="scroll-mt-10" data-webild-section="TrainingGlassCta" data-webild-section-id="TrainingGlassCta-1" data-section="entrena">
+      <div id="entrena" data-webild-section="TrainingGlassCta" data-webild-section-id="TrainingGlassCta-1" data-section="entrena">
         <TrainingGlassCta
           eyebrow="Sesiones 1a1"
           title="Entrena conmigo 1a1"
