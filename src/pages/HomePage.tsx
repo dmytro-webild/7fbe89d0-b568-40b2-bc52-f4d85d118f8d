@@ -28,7 +28,7 @@ export default function HomePage() {
               label: "Sedes Globales"
             }
           ]}
-          imageSrc="https://millanacademy.com/assets/img/gallery/hero-bg.jpg"
+          imageSrc="https://millanacademy.com/assets/img/gallery/hero-bg.jpg?_wi=1"
           imageAlt="Daniel Tala Millán en acción defendiendo la portería"
           primaryButton={{
             text: "Ver trayectoria",
@@ -68,11 +68,11 @@ export default function HomePage() {
           }}
           photos={[
             {
-              imageSrc: "https://millanacademy.com/assets/img/gallery/daniel-perfil.jpg",
+              imageSrc: "https://millanacademy.com/assets/img/gallery/daniel-perfil.jpg?_wi=1",
               imageAlt: "Retrato de Daniel Tala Millán"
             },
             {
-              imageSrc: "https://millanacademy.com/assets/img/gallery/retrato-grande.jpg",
+              imageSrc: "https://millanacademy.com/assets/img/gallery/retrato-grande.jpg?_wi=1",
               imageAlt: "Daniel Tala Millán con uniforme del Club América en el estadio"
             }
           ]}
@@ -88,7 +88,7 @@ export default function HomePage() {
               description: "Comenzó a atajar desde los 4 años en Toluca de Lerdo, formado por su padre Óscar Millán, ex portero profesional de Potros UAEM.",
               meta: "Desde los 4 años",
               href: "#legado",
-              imageSrc: "https://millanacademy.com/assets/img/gallery/familia.jpg",
+              imageSrc: "https://millanacademy.com/assets/img/gallery/familia.jpg?_wi=1",
               imageAlt: "Familia de porteros Millán"
             },
             {
@@ -96,7 +96,7 @@ export default function HomePage() {
               description: "Paso formativo por las categorías juveniles de los Diablos Rojos hasta Sub-17; ser cortado convirtió la frustración en combustible.",
               meta: "Sub-17",
               href: "#trayectoria",
-              imageSrc: "https://millanacademy.com/assets/img/gallery/concentracion.jpg",
+              imageSrc: "https://millanacademy.com/assets/img/gallery/concentracion.jpg?_wi=1",
               imageAlt: "Daniel Millán concentrado previo a partido"
             },
             {
@@ -104,7 +104,7 @@ export default function HomePage() {
               description: "Etapa a préstamo en divisiones inferiores donde conoció de cerca la exigencia y la realidad económica del fútbol mexicano.",
               meta: "Liga Premier",
               href: "#trayectoria",
-              imageSrc: "https://millanacademy.com/assets/img/gallery/seleccion.jpg",
+              imageSrc: "https://millanacademy.com/assets/img/gallery/seleccion.jpg?_wi=1",
               imageAlt: "Guardameta atrapando el balón en estadio lleno"
             },
             {
@@ -112,7 +112,7 @@ export default function HomePage() {
               description: "Portero del Club América en categorías Sub-20 y Sub-23, conquistando el subcampeonato del Torneo Clausura 2023 Sub-20.",
               meta: "Sub-20 · 2023",
               href: "#galeria",
-              imageSrc: "https://millanacademy.com/assets/img/gallery/calentamiento.jpg",
+              imageSrc: "https://millanacademy.com/assets/img/gallery/calentamiento.jpg?_wi=1",
               imageAlt: "Porteros del Club América durante el calentamiento"
             },
             {
@@ -120,7 +120,7 @@ export default function HomePage() {
               description: "Tercer portero del plantel azulcrema; compartió vestidor con Guillermo Ochoa, Luis Malagón, Rodolfo Cota, Óscar Jiménez y Jorge Campos.",
               meta: "Tricampeón",
               href: "#galeria",
-              imageSrc: "https://millanacademy.com/assets/img/gallery/campeones.jpg",
+              imageSrc: "https://millanacademy.com/assets/img/gallery/campeones.jpg?_wi=1",
               imageAlt: "Celebración de la generación campeona del Club América"
             },
             {
@@ -128,7 +128,7 @@ export default function HomePage() {
               description: "Destacado por Voit como uno de los guardametas jóvenes mexicanos con mayor carácter, reflejos y proyección dentro del fútbol nacional.",
               meta: "Embajador Oficial",
               href: "https://mx.voit.com/embajadores/daniel-millan",
-              imageSrc: "https://millanacademy.com/assets/img/gallery/equipo-porteros.jpg",
+              imageSrc: "https://millanacademy.com/assets/img/gallery/equipo-porteros.jpg?_wi=1",
               imageAlt: "Daniel Millán junto a porteros del Club América"
             },
             {
@@ -136,7 +136,7 @@ export default function HomePage() {
               description: "De impartir clases particulares a consolidar 6 sedes en Polanco, Metepec, Miami, Los Ángeles, Nueva York y París.",
               meta: "3 Países · 6 Sedes",
               href: "https://millanacademy.com",
-              imageSrc: "https://img.asmedia.epimg.net/resizer/v2/BO3QX4YEDBBW3L2USEGKD5ZDXI.jpeg?auth=1bd175efd8a46cd0ce68ae98e6d75e5bfd80cf0fd54a13c121531a09220c64dd&width=1472&height=828&focal=1001%2C302",
+              imageSrc: "https://img.asmedia.epimg.net/resizer/v2/BO3QX4YEDBBW3L2USEGKD5ZDXI.jpeg?auth=1bd175efd8a46cd0ce68ae98e6d75e5bfd80cf0fd54a13c121531a09220c64dd&width=1472&height=828&focal=1001%2C302&_wi=1",
               imageAlt: "Daniel Tala Millán en perfil de empresario internacional"
             },
             {
@@ -144,7 +144,7 @@ export default function HomePage() {
               description: "Tras dejar el profesionalismo en 2025, entrena porteros en Toluca mientras proyecta expandir su academia a Dubái (tercer continente).",
               meta: "2025 – 2026",
               href: "#contacto",
-              imageSrc: "https://millanacademy.com/assets/img/gallery/daniel-perfil.jpg",
+              imageSrc: "https://millanacademy.com/assets/img/gallery/daniel-perfil.jpg?_wi=2",
               imageAlt: "Retrato profesional de Daniel Tala Millán"
             }
           ]}
@@ -160,7 +160,7 @@ export default function HomePage() {
             {
               name: "Daniel «Tala» Millán",
               role: "Portero · Cofundador Millán Academy",
-              imageSrc: "https://millanacademy.com/assets/img/gallery/daniel-perfil.jpg",
+              imageSrc: "https://millanacademy.com/assets/img/gallery/daniel-perfil.jpg?_wi=3",
               imageAlt: "Retrato de Daniel Tala Millán"
             },
             {
@@ -172,25 +172,25 @@ export default function HomePage() {
             {
               name: "Óscar Millán y Familia",
               role: "Padre ex Potros UAEM · Herencia en el arco",
-              imageSrc: "https://millanacademy.com/assets/img/gallery/familia.jpg",
+              imageSrc: "https://millanacademy.com/assets/img/gallery/familia.jpg?_wi=2",
               imageAlt: "Dinastía familiar de porteros Millán"
             },
             {
               name: "Plantel Tricampeón",
               role: "Club América · Liga MX",
-              imageSrc: "https://millanacademy.com/assets/img/gallery/campeones.jpg",
+              imageSrc: "https://millanacademy.com/assets/img/gallery/campeones.jpg?_wi=2",
               imageAlt: "Generación tricampeona del Club América celebrando"
             },
             {
               name: "Vestidor de Élite",
               role: "Junto a Ochoa, Malagón, Cota y Jiménez",
-              imageSrc: "https://millanacademy.com/assets/img/gallery/equipo-porteros.jpg",
+              imageSrc: "https://millanacademy.com/assets/img/gallery/equipo-porteros.jpg?_wi=2",
               imageAlt: "Equipo de porteros del Club América"
             },
             {
               name: "Visión Empresarial",
               role: "Inspirado en Miguel Layún · AS México",
-              imageSrc: "https://img.asmedia.epimg.net/resizer/v2/BO3QX4YEDBBW3L2USEGKD5ZDXI.jpeg?auth=1bd175efd8a46cd0ce68ae98e6d75e5bfd80cf0fd54a13c121531a09220c64dd&width=1472&height=828&focal=1001%2C302",
+              imageSrc: "https://img.asmedia.epimg.net/resizer/v2/BO3QX4YEDBBW3L2USEGKD5ZDXI.jpeg?auth=1bd175efd8a46cd0ce68ae98e6d75e5bfd80cf0fd54a13c121531a09220c64dd&width=1472&height=828&focal=1001%2C302&_wi=2",
               imageAlt: "Daniel Tala Millán en entrevista sobre su transición empresarial"
             }
           ]}
@@ -203,43 +203,43 @@ export default function HomePage() {
           ariaLabel="Galería de fotos de Daniel Tala Millán"
           items={[
             {
-              imageSrc: "https://millanacademy.com/assets/img/gallery/hero-bg.jpg",
+              imageSrc: "https://millanacademy.com/assets/img/gallery/hero-bg.jpg?_wi=2",
               imageAlt: "Daniel Tala Millán en posición de atajada con guantes",
               title: "Bajo los Tres Palos",
               subtitle: "Reflejos y presencia en el arco"
             },
             {
-              imageSrc: "https://millanacademy.com/assets/img/gallery/campeones.jpg",
+              imageSrc: "https://millanacademy.com/assets/img/gallery/campeones.jpg?_wi=3",
               imageAlt: "Celebración de campeonato con el Club América",
               title: "Generación Tricampeona",
               subtitle: "Club América · Liga MX"
             },
             {
-              imageSrc: "https://millanacademy.com/assets/img/gallery/retrato-grande.jpg",
+              imageSrc: "https://millanacademy.com/assets/img/gallery/retrato-grande.jpg?_wi=2",
               imageAlt: "Daniel Tala Millán caminando en cancha con uniforme azulcrema",
               title: "Con el Escudo Azulcrema",
               subtitle: "Estadio y competencia de alto nivel"
             },
             {
-              imageSrc: "https://millanacademy.com/assets/img/gallery/equipo-porteros.jpg",
+              imageSrc: "https://millanacademy.com/assets/img/gallery/equipo-porteros.jpg?_wi=3",
               imageAlt: "Grupo de porteros sonriendo durante entrenamiento en América",
               title: "Vestidor de Gigantes",
               subtitle: "Entrenando junto a referentes de México"
             },
             {
-              imageSrc: "https://millanacademy.com/assets/img/gallery/calentamiento.jpg",
+              imageSrc: "https://millanacademy.com/assets/img/gallery/calentamiento.jpg?_wi=2",
               imageAlt: "Calentamiento de porteros del Club América",
               title: "Trabajo Diario en Coapa",
               subtitle: "Técnica específica y disciplina"
             },
             {
-              imageSrc: "https://millanacademy.com/assets/img/gallery/concentracion.jpg",
+              imageSrc: "https://millanacademy.com/assets/img/gallery/concentracion.jpg?_wi=2",
               imageAlt: "Concentración del equipo en sesión de entrenamiento",
               title: "Foco Total",
               subtitle: "Preparación previa a la competencia"
             },
             {
-              imageSrc: "https://millanacademy.com/assets/img/gallery/seleccion.jpg",
+              imageSrc: "https://millanacademy.com/assets/img/gallery/seleccion.jpg?_wi=2",
               imageAlt: "Portero dominando un balón aéreo frente a la afición",
               title: "Dominio Aéreo",
               subtitle: "Autoridad en el área con estadio lleno"
