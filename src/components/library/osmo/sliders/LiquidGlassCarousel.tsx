@@ -19,6 +19,7 @@ const SLIDE_EASE = CustomEase.create("liquid-glass-3d", "M0,0 C0.22,0.08 0,1 1,1
 export type LiquidGlassItem = {
   imageSrc: string;
   imageAlt?: string;
+  imagePosition?: string;
   title: string;
   subtitle?: string;
   href?: string;
@@ -457,6 +458,7 @@ const LiquidGlassCarousel = ({
                     className="pointer-events-none block h-full w-full object-cover object-[50%_24%] transition-transform duration-700 ease-out"
                     style={{
                       filter: "blur(var(--glass-blur, 0px))",
+                      ...(item.imagePosition ? { objectPosition: item.imagePosition } : {}),
                     }}
                   />
 
