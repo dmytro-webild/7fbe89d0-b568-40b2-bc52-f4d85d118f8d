@@ -88,9 +88,10 @@ export default function HomePage() {
           type="y"
           items={[
             { stage: "Inicios en el arco", club: "Toluca", period: "4 años" },
-            { stage: "Fuerzas básicas", club: "Deportivo Toluca", period: "Sub-17" },
+            { stage: "Fuerzas básicas", club: "Deportivo Toluca · Sub-17", period: "13 a 17 años" },
+            { stage: "Fuerzas básicas", club: "Club América", period: "17 a 22 años", href: "#galeria" },
             { stage: "Préstamos", club: "2.ª y 3.ª División", period: "Liga Premier" },
-            { stage: "Formación", club: "Deportivo Toluca y Club América", period: "Fuerzas básicas", href: "#galeria" },
+            { stage: "Formación", club: "Deportivo Toluca y Club América", period: "13–22 años", href: "#galeria" },
             { stage: "Etapa tricampeona", club: "Club América · 3.er portero", period: "Liga MX", href: "#galeria" },
             { stage: "Ex embajador oficial", club: "Voit México", period: "Etapa previa", href: "https://mx.voit.com/embajadores/daniel-millan" },
             { stage: "Cofundador", club: "Millán Academy · 6 sedes", period: "3 países", href: "https://millanacademy.com" },
@@ -243,8 +244,9 @@ export default function HomePage() {
               title: "De Toluca a Coapa",
               description: "Liga MX · Sub-20",
               facts: [
-                "Deportivo Toluca Sub-17",
+                "Deportivo Toluca Sub-17 (13–17 años)",
                 "2.ª y 3.ª División",
+                "Club América (17–22 años)",
                 "Club América Sub-20",
                 "Club América Sub-23",
                 "Tricampeón (3.er portero)",
