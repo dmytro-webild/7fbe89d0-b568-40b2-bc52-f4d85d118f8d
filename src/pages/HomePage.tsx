@@ -131,6 +131,12 @@ export default function HomePage() {
               role: "Referente: Miguel Layún",
               imageSrc: "https://storage.googleapis.com/webild/users/user_3NzXlWDjuJWFRxKdQbyrXw9LhMH/uploaded-1798260160952-oe7tcowy.jpg",
               imageAlt: "Daniel Tala Millán junto a Miguel Layún en visión empresarial"
+            },
+            {
+              title: "Entrevistas con Presidentes Municipales",
+              imageSrc: "https://storage.googleapis.com/webild/users/user_3NzXlWDjuJWFRxKdQbyrXw9LhMH/uploaded-1798260348264-tczbyzna.jpg",
+              imageAlt: "Daniel Tala Millán estrechando la mano en una entrevista con un presidente municipal",
+              imagePosition: "50% 42%"
             }
           ]}
         />
