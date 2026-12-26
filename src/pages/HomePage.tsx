@@ -162,7 +162,7 @@ export default function HomePage() {
             {
               title: "Vivencias con la élite",
               role: "Memo Ochoa",
-              imageSrc: "https://storage.googleapis.com/webild/users/user_3NzXlWDjuJWFRxKdQbyrXw9LhMH/uploaded-1798262305314-vjdz7kra.jpg",
+              imageSrc: "https://storage.googleapis.com/webild/users/user_3NzXlWDjuJWFRxKdQbyrXw9LhMH/uploaded-1798262305314-vjdz7kra.jpg?_wi=1",
               imageAlt: "Daniel Tala Millán en entrenamiento junto a Memo Ochoa en Club América",
               imagePosition: "50% 18%"
             }
@@ -242,7 +242,7 @@ export default function HomePage() {
               subtitle: "Como Jorge Campos y Ochoa"
             },
             {
-              imageSrc: "https://storage.googleapis.com/webild/users/user_3NzXlWDjuJWFRxKdQbyrXw9LhMH/uploaded-1798262305314-vjdz7kra.jpg",
+              imageSrc: "https://storage.googleapis.com/webild/users/user_3NzXlWDjuJWFRxKdQbyrXw9LhMH/uploaded-1798262305314-vjdz7kra.jpg?_wi=2",
               imageAlt: "Daniel Tala Millán en entrenamiento junto a Memo Ochoa en Club América",
               imagePosition: "50% 18%",
               title: "Vivencias con la élite",
