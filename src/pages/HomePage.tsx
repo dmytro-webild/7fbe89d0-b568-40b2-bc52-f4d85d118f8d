@@ -94,7 +94,7 @@ export default function HomePage() {
             { stage: "Formación", club: "Deportivo Toluca y Club América", period: "13–22 años", href: "#galeria" },
             { stage: "Etapa tricampeona", club: "Club América · 3.er portero", period: "Liga MX", href: "#galeria" },
             { stage: "Ex embajador oficial", club: "Voit México", period: "Etapa previa", href: "https://mx.voit.com/embajadores/daniel-millan" },
-            { stage: "Cofundador", club: "Millán Academy · 6 sedes", period: "3 países", href: "https://millanacademy.com" },
+            { stage: "Fundador", club: "Millán Academy · 6 sedes", period: "3 países", href: "https://millanacademy.com" },
             { stage: "Entrenador y expansión", club: "Toluca · Visión Dubái", period: "2025–2026", href: "#sedes" }
           ]}
         />
@@ -110,7 +110,7 @@ export default function HomePage() {
           items={[
             {
               title: "Daniel «Tala» Millán",
-              role: "Portero · Cofundador",
+              role: "Portero · Fundador",
               imageSrc: "https://millanacademy.com/assets/img/gallery/daniel-perfil.jpg?_wi=3",
               imageAlt: "Retrato de Daniel Tala Millán"
             },
