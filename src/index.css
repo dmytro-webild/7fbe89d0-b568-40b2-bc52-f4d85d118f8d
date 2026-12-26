@@ -1,4 +1,4 @@
-@import url("https://fonts.googleapis.com/css2?family=Anton&family=Arimo:wght@400;700&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Anton&family=Arimo:wght@400;700&family=Dela+Gothic+One&family=Manrope:wght@400;500;600;700&display=swap");
 @import "tailwindcss";
 @import "./styles/animations.css";
 @import "./styles/masks.css";
@@ -9,15 +9,15 @@
 
 /* webild:theme-ai */
 :root {
-  --primary-cta: #c4f230;
-  --primary-cta-text: #0b0c0a;
-  --secondary-cta: #f0f1ec;
-  --secondary-cta-text: #2f312c;
-  --background-accent: #c4f230;
+  --primary-cta: #e8ff47;
+  --primary-cta-text: #0d0a0f;
+  --secondary-cta: #261e2a;
+  --secondary-cta-text: #e9e3ec;
+  --background-accent: #e8ff47;
 
-  --background: #fbfbf8;
-  --foreground: #2f312c;
-  --card: #ffffff;
+  --background: #150f18;
+  --foreground: #e9e3ec;
+  --card: #1f1823;
   --card-foreground: var(--foreground);
   --popover: var(--card);
   --popover-foreground: var(--foreground);
@@ -25,20 +25,20 @@
   --primary-foreground: var(--primary-cta-text);
   --secondary: var(--secondary-cta);
   --secondary-foreground: var(--secondary-cta-text);
-  --muted: #f0f1ec;
-  --muted-foreground: #5f625a;
+  --muted: #261e2a;
+  --muted-foreground: #aba2b0;
   --accent: var(--background-accent);
-  --accent-foreground: #0b0c0a;
-  --deep: #0b0c0a;
+  --accent-foreground: #0d0a0f;
+  --deep: #060408;
   --deep-foreground: #ffffff;
   --destructive: #d92d20;
   --destructive-foreground: #ffffff;
-  --border: #e3e4de;
+  --border: #302735;
   --input: #f2f2f2;
   --ring: var(--primary-cta);
 
-  --font-heading: "Anton", Impact, "Arial Narrow", sans-serif;
-  --font-body: "Arimo", Helvetica, Arial, sans-serif;
+  --font-heading: "Dela Gothic One", Impact, "Arial Narrow", sans-serif;
+  --font-body: "Manrope", Helvetica, Arial, sans-serif;
   --heading-weight: 400;
   --heading-tracking: 0em;
   --heading-leading: 1.1;
@@ -126,14 +126,14 @@
     margin: 0;
     background-color: var(--background);
     color: var(--foreground);
-    font-family: "Arimo", Helvetica, Arial, sans-serif;
+    font-family: "Manrope", Helvetica, Arial, sans-serif;
     font-weight: 400;
     line-height: 1.4;
     min-height: 100vh;
   }
 
   h1, h2, h3, h4, h5, h6 {
-    font-family: "Anton", Impact, "Arial Narrow", sans-serif;
+    font-family: "Dela Gothic One", Impact, "Arial Narrow", sans-serif;
     font-weight: var(--heading-weight);
     letter-spacing: var(--heading-tracking);
     line-height: var(--heading-leading);
