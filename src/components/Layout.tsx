@@ -57,6 +57,10 @@ export default function Layout() {
             {
               name: "Sedes",
               href: "#sedes"
+            },
+            {
+              name: "Entrena 1a1",
+              href: "#entrena"
             }
           ]}
           cta={{
@@ -120,6 +124,10 @@ export default function Layout() {
                 {
                   text: "Sedes",
                   href: "#sedes"
+                },
+                {
+                  text: "Entrena 1a1",
+                  href: "#entrena"
                 }
               ]
             },
@@ -154,6 +162,10 @@ export default function Layout() {
                 {
                   text: "+52 722 240 4771",
                   href: "tel:+527222404771"
+                },
+                {
+                  text: "WhatsApp 1a1",
+                  href: "https://wa.me/527222404771?text=Hola%20Tala%2C%20quiero%20entrenar%20contigo%201a1."
                 },
                 {
                   text: "Toluca, Edo. Méx.",

@@ -8,6 +8,7 @@ import TiltedQuoteDrift from "@/components/showcase/TiltedQuoteDrift";
 import ExpandingQuoteCards from "@/components/showcase/ExpandingQuoteCards";
 import GlobeLocation from "@/components/showcase/GlobeLocation";
 import PhotoOrbitCta from "@/components/showcase/PhotoOrbitCta";
+import TrainingGlassCta from "@/components/showcase/TrainingGlassCta";
 
 export default function HomePage() {
   return (
@@ -19,7 +20,7 @@ export default function HomePage() {
           stats={[
             { value: "23", label: "Años" },
             { value: "1.87", label: "Estatura (m)" },
-            { value: "6", label: "Sedes Globales" }
+            { value: "7", label: "Sedes Globales" }
           ]}
           imageSrc="https://storage.googleapis.com/webild/users/user_3NzXlWDjuJWFRxKdQbyrXw9LhMH/uploaded-1798254845742-hvi508od.jpg"
           imageAlt="Daniel Tala Millán sosteniendo la medalla de campeón de la Liga MX"
@@ -33,7 +34,7 @@ export default function HomePage() {
       <div id="ticker" data-webild-section="SkewMarqueeCta" data-webild-section-id="SkewMarqueeCta-1" data-section="ticker">
         <SkewMarqueeCta
           text="TRICAMPEÓN AMÉRICA · SUB-20 2023 · EX EMBAJADOR VOIT"
-          secondaryText="TOLUCA · CDMX · MIAMI · LA · NY · PARÍS"
+          secondaryText="TOLUCA · CDMX · MIAMI · DALLAS · LA · NY · PARÍS"
           speed={2.8}
           secondSpeed={0.85}
           scrollBoost={1.35}
@@ -48,7 +49,7 @@ export default function HomePage() {
             { value: "1.87 m", label: "Estatura", detail: "Portero · Perfil derecho" },
             { value: "3×", label: "Tricampeón", detail: "Club América · Liga MX · Primera División de México" },
             { value: "2", label: "Formación", detail: "Deportivo Toluca y Club América" },
-            { value: "6", label: "Sedes", detail: "México · EE. UU. · Francia" },
+            { value: "7", label: "Sedes", detail: "México · EE. UU. · Francia" },
             { value: "2025", label: "Nueva etapa", detail: "Entrenador · Ex embajador Voit" }
           ]}
           photos={[
@@ -94,7 +95,7 @@ export default function HomePage() {
             { stage: "Formación", club: "Deportivo Toluca y Club América", period: "13–22 años", href: "#galeria" },
             { stage: "Etapa tricampeona", club: "Club América · 3.er portero · Primera División de México", period: "Liga MX", href: "#galeria" },
             { stage: "Ex embajador oficial", club: "Voit México", period: "Etapa previa", href: "https://mx.voit.com/embajadores/daniel-millan" },
-            { stage: "Fundador", club: "Millán Academy · 6 sedes", period: "3 países", href: "https://millanacademy.com" },
+            { stage: "Fundador", club: "Millán Academy · 7 sedes", period: "3 países", href: "https://millanacademy.com" },
             { stage: "Entrenador y expansión", club: "Toluca · Visión Dubái", period: "2025–2026", href: "#sedes" }
           ]}
         />
@@ -321,10 +322,10 @@ export default function HomePage() {
             {
               tag: "03 · Proyecto",
               title: "Millán Academy",
-              description: "6 sedes · 3 países",
+              description: "7 sedes · 3 países",
               facts: [
                 "Polanco · Metepec",
-                "Miami · Los Ángeles · NY",
+                "Miami · Dallas · Los Ángeles · NY",
                 "París",
                 "Meta: Dubái",
                 "Ex embajador Voit México"
@@ -337,7 +338,7 @@ export default function HomePage() {
       <div id="sedes" data-webild-section="GlobeLocation" data-webild-section-id="GlobeLocation-1" data-section="sedes">
         <GlobeLocation
           title="Sedes Internacionales"
-          description="6 sedes · 3 países · Próximo destino: Dubái."
+          description="7 sedes · 3 países · Próximo destino: Dubái."
           ariaLabel="Sedes internacionales de Millán Academy"
           linkLabel="Cómo llegar"
           secondaryLink={{
@@ -373,6 +374,17 @@ export default function HomePage() {
               label: "EE. UU.",
               title: "Miami",
               lines: ["Florida"],
+              rows: [
+                { label: "Correo", value: "millanacademymx@gmail.com" },
+                { label: "Web", value: "millanacademy.com" }
+              ]
+            },
+            {
+              lat: 32.7767,
+              lng: -96.797,
+              label: "EE. UU.",
+              title: "Dallas",
+              lines: ["Texas"],
               rows: [
                 { label: "Correo", value: "millanacademymx@gmail.com" },
                 { label: "Web", value: "millanacademy.com" }
@@ -453,6 +465,18 @@ export default function HomePage() {
               imageAlt: "Dominio aéreo"
             }
           ]}
+        />
+      </div>
+
+      <div id="entrena" data-webild-section="TrainingGlassCta" data-webild-section-id="TrainingGlassCta-1" data-section="entrena">
+        <TrainingGlassCta
+          eyebrow="Sesiones 1a1"
+          title="Entrena conmigo 1a1"
+          description="Escríbeme directo por WhatsApp para agendar tu entrenamiento personalizado."
+          phoneDisplay="+52 722 240 4771"
+          whatsappHref="https://wa.me/527222404771?text=Hola%20Tala%2C%20quiero%20entrenar%20contigo%201a1."
+          ctaLabel="Enviar WhatsApp"
+          ariaLabel="Entrena conmigo 1a1 por WhatsApp"
         />
       </div>
     </>

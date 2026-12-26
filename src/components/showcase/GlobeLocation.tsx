@@ -77,16 +77,17 @@ void main() {
   vec3 normal = vec3(vAt, z);
   float lit = dot(normal, normalize(vec3(light * 0.7, 0.85)));
   vec3 color = mix(uShade, uSurface, smoothstep(-0.35, 0.82, lit));
-  float fresnel = pow(1.0 - z, 2.8);
-  color = mix(color, uAccent, fresnel * (0.28 + 0.5 * side));
-  color += vec3(1.0) * pow(max(0.0, lit), 18.0) * 0.08;
-  float rimLine = exp(-pow((r - 0.996) * 90.0, 2.0)) * 0.55;
+  float fresnel = pow(max(0.0001, 1.0 - z), 2.8);
+  color = mix(color, uAccent, fresnel * (0.34 + 0.52 * side));
+  color += vec3(1.0) * pow(max(0.0001, lit), 18.0) * 0.1;
+  float rimDist = (r - 0.996) * 90.0;
+  float rimLine = exp(-(rimDist * rimDist)) * 0.62;
   float air = 1.0 - smoothstep(1.0, 1.24, r);
-  float halo = air * air * (0.12 + 0.32 * side);
+  float halo = air * air * (0.14 + 0.34 * side);
   float grain = (fract(sin(dot(gl_FragCoord.xy, vec2(12.9898, 78.233))) * 43758.5453) - 0.5) / 180.0;
-  float alpha = max(mix(halo, 1.0, ball), rimLine);
+  float alpha = clamp(max(mix(halo, 1.0, ball), rimLine), 0.0, 1.0);
   vec3 haloColor = mix(uAccent * 0.65, uAccent, side);
-  color = mix(haloColor, color, ball) + uAccent * rimLine * 0.65 + grain;
+  color = max(mix(haloColor, color, ball) + uAccent * rimLine * 0.65 + grain, vec3(0.0));
   gl_FragColor = vec4(color * alpha, alpha);
 }`;
 
@@ -101,7 +102,7 @@ varying float vDot, vSize;
 void main() {
   vNormal = uTurn * position;
   vMark = aMark;
-  vDot = aMark.x > 0.0 ? uRadius * 0.022 * aMark.x : uDot;
+  vDot = aMark.x > 0.0 ? uRadius * 0.015 * aMark.x : uDot;
   vSize = 2.0 * (vDot * (aMark.x > 0.0 ? ${PULSE.toFixed(1)} : 1.0) + 1.0);
   gl_PointSize = vSize;
   gl_Position = vNormal.z > 0.0 ? vec4((vNormal.xy * ${GLOBE.toFixed(3)}) / uAspect, 0.0, 1.0) : vec4(2.0, 2.0, 2.0, 1.0);
@@ -121,15 +122,17 @@ float disc(vec2 at, float size) {
   return clamp(0.5 - (f - 1.0) / slope, 0.0, 1.0) * (size * size * vNormal.z) / (wide * thin);
 }
 void main() {
+  if (vNormal.z <= 0.0) discard;
   vec2 p = (gl_PointCoord - 0.5) * vec2(vSize, -vSize);
-  vec2 dir = normalize(vNormal.xy + vec2(0.00001, 0.0));
+  float lenXY = length(vNormal.xy);
+  vec2 dir = lenXY > 0.0001 ? vNormal.xy / lenXY : vec2(1.0, 0.0);
   vec2 at = vec2(dot(p, dir), dot(p, vec2(-dir.y, dir.x)));
   float edge = smoothstep(0.0, 0.24, vNormal.z);
   float alpha;
   vec3 color;
   if (vMark.x > 0.0) {
     float wave = fract(uTime * 0.42 + vMark.y);
-    float ring = disc(at, vDot * mix(1.0, ${PULSE.toFixed(1)}, 1.0 - (1.0 - wave) * (1.0 - wave))) * (1.0 - wave) * 0.52;
+    float ring = disc(at, vDot * mix(1.0, ${PULSE.toFixed(1)}, 1.0 - (1.0 - wave) * (1.0 - wave))) * (1.0 - wave) * 0.58;
     color = uMarker;
     alpha = max(disc(at, vDot * 0.9), ring) * edge;
   } else {
@@ -166,7 +169,7 @@ void main() {
 }`;
 
 const isLand = (lat: number, lng: number) => {
-  const row = Math.min(landMask.length - 1, Math.floor((90 - lat) / CELL));
+  const row = Math.min(landMask.length - 1, Math.max(0, Math.floor((90 - lat) / CELL)));
   const column = Math.floor((((lng + 180) % 360) + 360) % 360 / CELL);
   return (parseInt(landMask[row][column >> 2], 16) & (8 >> (column & 3))) > 0;
 };
@@ -273,9 +276,9 @@ const GlobeLocation = ({
       return new THREE.Color(r / 255, g / 255, b / 255);
     };
 
-    const surface = read("color-mix(in srgb, var(--background) 82%, var(--card))");
-    const shade = read("color-mix(in srgb, var(--background) 96%, black)");
-    const ink = read("color-mix(in srgb, var(--foreground) 88%, var(--accent))");
+    const surface = read("color-mix(in srgb, var(--card) 78%, var(--accent) 22%)");
+    const shade = read("color-mix(in srgb, var(--background) 88%, var(--card) 12%)");
+    const ink = read("color-mix(in srgb, var(--foreground) 90%, var(--accent) 10%)");
     const accent = read("var(--accent)");
 
     const radius = { value: 1 };
@@ -408,7 +411,11 @@ const GlobeLocation = ({
       if (drag.id >= 0 || event.button !== 0) return;
       if ((event.target as HTMLElement | null)?.closest("button")) return;
       Object.assign(drag, { id: event.pointerId, x: event.clientX, y: event.clientY, at: event.timeStamp });
-      host.setPointerCapture(event.pointerId);
+      try {
+        host.setPointerCapture(event.pointerId);
+      } catch {
+        // Ignore synthetic or canceled pointer capture attempts
+      }
       fly.active = false;
       spinSpeed = 0;
       tiltSpeed = 0;
@@ -433,14 +440,19 @@ const GlobeLocation = ({
         tiltSpeed = 0;
       }
     };
+    const lost = () => {
+      drag.id = -1;
+    };
 
     host.addEventListener("pointerdown", down);
     host.addEventListener("pointermove", move);
     host.addEventListener("pointerup", up);
     host.addEventListener("pointercancel", up);
+    host.addEventListener("lostpointercapture", lost);
 
     const maxRatio = Math.min(2, Math.max(1, 2200 / Math.max(1, host.clientWidth)));
     const stop = mountShaderStage(host, globe, maxRatio, ({ delta, width, height, ratio }) => {
+      if (width < 2 || height < 2) return;
       if (fly.active) {
         const progress = Math.min(1, (performance.now() - fly.start) / FLY_MS);
         const eased = easeInOutCubic(progress);
@@ -485,6 +497,7 @@ const GlobeLocation = ({
       host.removeEventListener("pointermove", move);
       host.removeEventListener("pointerup", up);
       host.removeEventListener("pointercancel", up);
+      host.removeEventListener("lostpointercapture", lost);
       ballGeometry.dispose();
       ballMaterial.dispose();
       dotGeometry.dispose();
@@ -664,7 +677,7 @@ const GlobeLocation = ({
                     data-active={String(isSelected)}
                     onClick={() => setActive(i)}
                     className={cn(
-                      "absolute left-0 top-0 grid cursor-pointer place-items-center rounded-full border transition-[width,height,background-color,color,box-shadow,border-color,opacity] duration-300",
+                      "absolute left-0 top-0 grid cursor-pointer place-items-center rounded-full border transition-[width,height,background-color,color,box-shadow,border-color] duration-300",
                       isSelected
                         ? "size-10 border-white/75 bg-accent text-accent-foreground shadow-[0_0_26px_rgba(57,255,20,0.95),0_0_0_6px_rgba(57,255,20,0.22)]"
                         : "size-6 border-accent/65 bg-black/70 text-accent/90 shadow-[0_0_12px_rgba(57,255,20,0.45)] backdrop-blur-md hover:border-white/70 hover:bg-accent hover:text-accent-foreground",
