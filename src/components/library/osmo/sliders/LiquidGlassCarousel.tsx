@@ -374,14 +374,6 @@ const LiquidGlassCarousel = ({
         aria-hidden="true"
         className="glass-ring-3d left-1/2 top-[52%] h-[clamp(14rem,30vw,28rem)] w-[clamp(22rem,58vw,54rem)] -translate-x-1/2 -translate-y-1/2 opacity-30"
       />
-      <div
-        aria-hidden="true"
-        className="glass-orb left-[10%] top-[24%] hidden size-[clamp(4.5rem,7vw,7rem)] opacity-55 lg:block"
-      />
-      <div
-        aria-hidden="true"
-        className="glass-orb right-[11%] top-[62%] hidden size-[clamp(5rem,8vw,8.5rem)] opacity-45 lg:block"
-      />
 
       {title && (
         <div className="relative z-10 mx-auto w-[var(--container)] pb-[clamp(2rem,4vw,3.5rem)]">
