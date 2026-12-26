@@ -1,4 +1,4 @@
-import HeroStatsTakeover from "@/components/sections/hero/HeroStatsTakeover";
+import LaptopScroll from "@/components/showcase/LaptopScroll";
 import SkewMarqueeCta from "@/components/library/scenes/cta/SkewMarqueeCta";
 import PhotoArcStats from "@/components/showcase/PhotoArcStats";
 import DirectionalListHover from "@/components/library/osmo/hover/DirectionalListHover";
@@ -14,8 +14,9 @@ import TopTrainingBanner from "@/components/navbars/TopTrainingBanner";
 export default function HomePage() {
   return (
     <>
-      <div id="home" data-webild-section="HeroStatsTakeover" data-webild-section-id="HeroStatsTakeover-1" data-section="home">
-        <HeroStatsTakeover
+      <div id="home" data-webild-section="LaptopScroll" data-webild-section-id="LaptopScroll-1" data-section="home">
+        <LaptopScroll
+          brand="Tala Millán"
           title="Daniel «Tala» Millán"
           description="Portero · Tricampeón Club América · Ex embajador Voit · Millán Academy"
           stats={[
@@ -32,7 +33,6 @@ export default function HomePage() {
             ctaText: "Ir a sesiones",
             href: "#entrena"
           }}
-          loader={false}
           ariaLabel="Daniel Tala Millán, portero profesional"
         />
       </div>
