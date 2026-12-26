@@ -13,7 +13,13 @@ gsap.registerPlugin(CustomEase);
 
 const cn = (...inputs: ClassValue[]) => twMerge(clsx(inputs));
 
-export type PerspectiveTile = { title: string; role?: string; imageSrc: string; imageAlt?: string };
+export type PerspectiveTile = {
+  title: string;
+  role?: string;
+  imageSrc: string;
+  imageAlt?: string;
+  imagePosition?: string;
+};
 
 export type PerspectiveTilesProps = {
   heading?: string;
@@ -154,7 +160,14 @@ const PerspectiveTiles = ({
               className="group flex w-[min(74vw,56svh)] flex-col gap-4 will-change-transform [grid-area:1/1] md:w-[min(34vw,62svh)]"
             >
               <div className="glass-image-frame relative aspect-[4/3] w-full bg-card">
-                <Media src={item.imageSrc} alt={item.imageAlt ?? item.title} draggable={false} decoding="async" className="absolute inset-0 h-full w-full object-cover object-top" />
+                <Media
+                  src={item.imageSrc}
+                  alt={item.imageAlt ?? item.title}
+                  draggable={false}
+                  decoding="async"
+                  style={item.imagePosition ? { objectPosition: item.imagePosition } : undefined}
+                  className="absolute inset-0 h-full w-full object-cover object-top"
+                />
                 <div aria-hidden="true" className="absolute inset-0 bg-black opacity-[var(--shade,0)]" />
               </div>
               <div className="flex flex-col items-center gap-1 text-center opacity-0 transition-opacity duration-500 group-aria-[hidden=false]:opacity-100">
