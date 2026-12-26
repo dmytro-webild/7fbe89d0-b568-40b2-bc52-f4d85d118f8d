@@ -41,6 +41,10 @@ export default function Layout() {
               href: "#biografia"
             },
             {
+              name: "Sedes",
+              href: "#sedes"
+            },
+            {
               name: "Trayectoria",
               href: "#trayectoria"
             },
@@ -59,10 +63,6 @@ export default function Layout() {
             {
               name: "Ficha",
               href: "#preguntas"
-            },
-            {
-              name: "Sedes",
-              href: "#sedes"
             },
             {
               name: "Entrena 1a1",
@@ -108,6 +108,10 @@ export default function Layout() {
                   href: "#biografia"
                 },
                 {
+                  text: "Sedes",
+                  href: "#sedes"
+                },
+                {
                   text: "Trayectoria",
                   href: "#trayectoria"
                 },
@@ -126,10 +130,6 @@ export default function Layout() {
                 {
                   text: "Ficha técnica",
                   href: "#preguntas"
-                },
-                {
-                  text: "Sedes",
-                  href: "#sedes"
                 },
                 {
                   text: "Entrena 1a1",
