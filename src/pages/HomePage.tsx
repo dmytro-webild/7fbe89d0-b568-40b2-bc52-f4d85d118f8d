@@ -65,11 +65,11 @@ export default function HomePage() {
           }}
           photos={[
             {
-              imageSrc: "https://img.b2bpic.net/free-photo/soccer-players-action-professional-stadium_654080-1261.jpg",
+              imageSrc: "https://img.b2bpic.net/free-photo/soccer-players-action-professional-stadium_654080-1261.jpg?_wi=1",
               imageAlt: "Soccer players in action on professional stadium"
             },
             {
-              imageSrc: "https://img.b2bpic.net/free-photo/soccer-players-action-professional-stadium_654080-1255.jpg",
+              imageSrc: "https://img.b2bpic.net/free-photo/soccer-players-action-professional-stadium_654080-1255.jpg?_wi=1",
               imageAlt: "Soccer players in action on professional stadium"
             }
           ]}
@@ -85,7 +85,7 @@ export default function HomePage() {
               description: "Dominio absoluto del juego aéreo, blocajes y posicionamiento.",
               meta: "Alto Rendimiento",
               href: "#services",
-              imageSrc: "https://img.b2bpic.net/free-photo/full-shot-women-playing-football_23-2150629653.jpg",
+              imageSrc: "https://img.b2bpic.net/free-photo/full-shot-women-playing-football_23-2150629653.jpg?_wi=1",
               imageAlt: "Full shot women playing football"
             },
             {
@@ -93,7 +93,7 @@ export default function HomePage() {
               description: "Entrenamiento funcional enfocado en la explosividad y velocidad de reacción.",
               meta: "Alto Rendimiento",
               href: "#services",
-              imageSrc: "https://img.b2bpic.net/free-photo/football-player-training_23-2147813188.jpg",
+              imageSrc: "https://img.b2bpic.net/free-photo/football-player-training_23-2147813188.jpg?_wi=1",
               imageAlt: "Football player training"
             },
             {
@@ -101,7 +101,7 @@ export default function HomePage() {
               description: "Gestión de presión y resiliencia en situaciones de alto impacto.",
               meta: "Formación Élite",
               href: "#services",
-              imageSrc: "https://img.b2bpic.net/free-photo/football-trainer-teaching-his-pupils_23-2149708033.jpg",
+              imageSrc: "https://img.b2bpic.net/free-photo/football-trainer-teaching-his-pupils_23-2149708033.jpg?_wi=1",
               imageAlt: "Football trainer teaching his pupils"
             },
             {
@@ -109,7 +109,7 @@ export default function HomePage() {
               description: "Ejercicios específicos para mejorar la respuesta ante remates cercanos.",
               meta: "Formación Élite",
               href: "#services",
-              imageSrc: "https://img.b2bpic.net/free-photo/football-player-doing-bicycle-kick_23-2147813172.jpg",
+              imageSrc: "https://img.b2bpic.net/free-photo/football-player-doing-bicycle-kick_23-2147813172.jpg?_wi=1",
               imageAlt: "Football player doing bicycle kick"
             },
             {
@@ -125,7 +125,7 @@ export default function HomePage() {
               description: "Entornos de entrenamiento reales para preparar el debut profesional.",
               meta: "Nivel Pro",
               href: "#services",
-              imageSrc: "https://img.b2bpic.net/free-photo/sporty-girl-scores-goal-into-goal-football-concept-girl-football-field_169016-67786.jpg",
+              imageSrc: "https://img.b2bpic.net/free-photo/sporty-girl-scores-goal-into-goal-football-concept-girl-football-field_169016-67786.jpg?_wi=1",
               imageAlt: "Sporty girl scores a goal into the goal football concept girl on the football field"
             }
           ]}
@@ -184,43 +184,43 @@ export default function HomePage() {
           ariaLabel="Galería de entrenamientos de la academia Elite Keepers"
           items={[
             {
-              imageSrc: "https://img.b2bpic.net/free-photo/soccer-players-action-professional-stadium_654080-1261.jpg",
+              imageSrc: "https://img.b2bpic.net/free-photo/soccer-players-action-professional-stadium_654080-1261.jpg?_wi=2",
               imageAlt: "Jugadores de fútbol en acción en un estadio profesional",
               title: "Estadio Profesional",
               subtitle: "Sesiones de partido real"
             },
             {
-              imageSrc: "https://img.b2bpic.net/free-photo/football-player-training_23-2147813188.jpg",
+              imageSrc: "https://img.b2bpic.net/free-photo/football-player-training_23-2147813188.jpg?_wi=2",
               imageAlt: "Jugador de fútbol realizando entrenamiento físico en campo",
               title: "Preparación Física",
               subtitle: "Explosividad y velocidad de reacción"
             },
             {
-              imageSrc: "https://img.b2bpic.net/free-photo/football-trainer-teaching-his-pupils_23-2149708033.jpg",
+              imageSrc: "https://img.b2bpic.net/free-photo/football-trainer-teaching-his-pupils_23-2149708033.jpg?_wi=2",
               imageAlt: "Entrenador de fútbol guiando a sus alumnos durante una sesión",
               title: "Dirección Técnica",
               subtitle: "Corrección táctica en campo"
             },
             {
-              imageSrc: "https://img.b2bpic.net/free-photo/football-player-doing-bicycle-kick_23-2147813172.jpg",
+              imageSrc: "https://img.b2bpic.net/free-photo/football-player-doing-bicycle-kick_23-2147813172.jpg?_wi=2",
               imageAlt: "Acción aérea de remate en sesión de entrenamiento",
               title: "Reacción y Agilidad",
               subtitle: "Respuesta ante remates cercanos"
             },
             {
-              imageSrc: "https://img.b2bpic.net/free-photo/soccer-players-action-professional-stadium_654080-1255.jpg",
+              imageSrc: "https://img.b2bpic.net/free-photo/soccer-players-action-professional-stadium_654080-1255.jpg?_wi=2",
               imageAlt: "Entrenamiento de alta competencia en estadio profesional",
               title: "Alta Competencia",
               subtitle: "Ritmo de juego internacional"
             },
             {
-              imageSrc: "https://img.b2bpic.net/free-photo/full-shot-women-playing-football_23-2150629653.jpg",
+              imageSrc: "https://img.b2bpic.net/free-photo/full-shot-women-playing-football_23-2150629653.jpg?_wi=2",
               imageAlt: "Jugadoras practicando técnica y posicionamiento en el campo",
               title: "Técnica Profesional",
               subtitle: "Juego aéreo y posicionamiento"
             },
             {
-              imageSrc: "https://img.b2bpic.net/free-photo/sporty-girl-scores-goal-into-goal-football-concept-girl-football-field_169016-67786.jpg",
+              imageSrc: "https://img.b2bpic.net/free-photo/sporty-girl-scores-goal-into-goal-football-concept-girl-football-field_169016-67786.jpg?_wi=2",
               imageAlt: "Simulación de partido frente a portería en campo de fútbol",
               title: "Simulación de Match",
               subtitle: "Escenarios reales bajo presión"
