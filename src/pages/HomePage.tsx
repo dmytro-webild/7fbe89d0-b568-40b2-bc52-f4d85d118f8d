@@ -129,8 +129,8 @@ export default function HomePage() {
             {
               title: "Visión Empresarial",
               role: "Referente: Miguel Layún",
-              imageSrc: "https://img.asmedia.epimg.net/resizer/v2/BO3QX4YEDBBW3L2USEGKD5ZDXI.jpeg?auth=1bd175efd8a46cd0ce68ae98e6d75e5bfd80cf0fd54a13c121531a09220c64dd&width=1472&height=828&focal=1001%2C302&_wi=2",
-              imageAlt: "Daniel Tala Millán en perfil empresarial"
+              imageSrc: "https://storage.googleapis.com/webild/users/user_3NzXlWDjuJWFRxKdQbyrXw9LhMH/uploaded-1798260160952-oe7tcowy.jpg",
+              imageAlt: "Daniel Tala Millán junto a Miguel Layún en visión empresarial"
             }
           ]}
         />
