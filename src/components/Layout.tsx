@@ -143,10 +143,6 @@ export default function Layout() {
                   href: "https://millanacademy.com"
                 },
                 {
-                  text: "Transfermarkt",
-                  href: "https://www.transfermarkt.mx/daniel-millan/profil/spieler/1132526"
-                },
-                {
                   text: "Ex embajador Voit",
                   href: "https://mx.voit.com/embajadores/daniel-millan"
                 }

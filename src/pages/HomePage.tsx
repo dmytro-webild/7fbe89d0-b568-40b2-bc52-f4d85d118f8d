@@ -52,7 +52,7 @@ export default function HomePage() {
           ariaLabel="Datos concretos de Daniel Tala Millán"
           stats={[
             { value: "2003", label: "Nacimiento", detail: "11 Oct · Toluca de Lerdo" },
-            { value: "1.87 m", label: "Estatura", detail: "Portero · Perfil derecho" },
+            { value: "1.87 m", label: "Estatura", detail: "Portero · Perfil ambidiestro" },
             { value: "3×", label: "Tricampeón", detail: "Club América · Liga MX · Primera División de México" },
             { value: "2", label: "Formación", detail: "Deportivo Toluca y Club América" },
             { value: "7", label: "Sedes", detail: "México · EE. UU. · Francia" },
