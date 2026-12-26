@@ -2,16 +2,19 @@
 
 import { useEffect, useRef, useState } from "react";
 import gsap from "gsap";
-import * as THREE from "three";
-import { motion } from "motion/react";
+import { CustomEase } from "gsap/CustomEase";
+import { motion, useReducedMotion } from "motion/react";
 import { clsx, type ClassValue } from "clsx";
 import { twMerge } from "tailwind-merge";
-import { createRenderer, releaseRenderer } from "@/components/kit/webgl";
 import MaskedLineReveal from "@/components/animation/MaskedLineReveal";
+import Media from "@/components/kit/Media";
+
+gsap.registerPlugin(CustomEase);
 
 const cn = (...inputs: ClassValue[]) => twMerge(clsx(inputs));
 
 const EXPO_OUT: [number, number, number, number] = [0.16, 1, 0.3, 1];
+const SLIDE_EASE = CustomEase.create("liquid-glass-3d", "M0,0 C0.22,0.08 0,1 1,1");
 
 export type LiquidGlassItem = {
   imageSrc: string;
@@ -30,159 +33,7 @@ type LiquidGlassCarouselProps = {
   className?: string;
 };
 
-const vertexShader = `
-  varying vec2 vUv;
-  void main(){ vUv = uv; gl_Position = vec4(position.xy, 0.0, 1.0); }
-`;
-
-const fragmentShader = `
-  #define PI 3.14159265
-  precision highp float;
-  varying vec2 vUv;
-  uniform sampler2D uTex;
-  uniform vec2  uCenter;
-  uniform float uSizeX;
-  uniform float uSizeY;
-  uniform float uAspect;
-  uniform float uZoom;
-  uniform float uDispersion;
-  uniform float uGlow;
-  uniform float uWhiteGlow;
-  uniform float uNovaSize;
-  uniform float uBlueRing;
-  uniform float uRingRadius;
-  uniform float uRingWidth;
-  uniform float uShimmer;
-  uniform float uShimmerFreq;
-  uniform float uShimmerSpeed;
-  uniform float uShimmerDepth;
-  uniform float uTime;
-  uniform float uRimStart;
-  uniform float uRimTangential;
-  uniform float uRimFreq1;
-  uniform float uRimFreq2;
-  uniform vec3  uBlueColor;
-  uniform float uRimLine;
-  uniform float uRimLinePos;
-  uniform float uRimLineWidth;
-  uniform float uVignette;
-  uniform float uVignetteSize;
-  uniform float uRotation;
-  uniform int   uSamples;
-  uniform float uInner;
-  const int MAX_SAMPLES = 16;
-  vec3 scene(vec2 at) { return texture2D(uTex, vec2((at.x - 0.5) * uInner + 0.5, at.y)).rgb; }
-  vec3 discLens(vec2 center, float aspectCorrect, out float outA) {
-    vec2 p = (vUv - center);
-    p.x *= aspectCorrect;
-    float ca = cos(uRotation), sa = sin(uRotation);
-    p = mat2(ca, -sa, sa, ca) * p;
-    vec2 halfSize = vec2(uSizeX, uSizeY);
-    float dist = length(p / halfSize);
-    outA = 0.0;
-    float maskND = dist;
-    if (maskND > 1.0) return vec3(0.0);
-    float shapeND = clamp(maskND, 0.0, 1.0);
-    float nd = clamp(dist, 0.0, 1.0);
-    vec2  offset = vUv - center;
-    vec2  radialDir = normalize(offset + 1e-6);
-    vec2  tangentDir = vec2(-radialDir.y, radialDir.x);
-    float angle = atan(p.y, p.x);
-    float pull = uZoom * 0.30 * (nd * nd);
-    float rimStrength = smoothstep(uRimStart, 1.0, nd);
-    float fluidWave = sin(angle * uRimFreq1) * 0.55 + sin(angle * uRimFreq2) * 0.25;
-    float rScreen = (uSizeX + uSizeY) * 0.5;
-    vec2  rimOff = tangentDir * fluidWave * rimStrength * rScreen * uRimTangential;
-    vec2 baseUV = center + offset * (1.0 - pull) + rimOff;
-    float rimMask = smoothstep(0.55, 1.0, nd);
-    vec2  dispDir = offset * uDispersion * 0.004 * rimMask;
-    int N = uSamples;
-    if (N < 2) N = 2;
-    if (N > MAX_SAMPLES) N = MAX_SAMPLES;
-    vec3 col = vec3(0.0);
-    vec3 caW = vec3(0.0);
-    for (int i = 0; i < MAX_SAMPLES; i++) {
-      if (i >= N) break;
-      float t = float(i) / float(N - 1);
-      vec2 sUV = baseUV + dispDir * (t - 0.5);
-      vec3 s = scene(sUV);
-      vec3 w = vec3(
-        exp(-pow((t - 0.00) / 0.38, 2.0)),
-        exp(-pow((t - 0.50) / 0.38, 2.0)),
-        exp(-pow((t - 1.00) / 0.38, 2.0))
-      );
-      col += s * w;
-      caW += w;
-    }
-    col /= max(caW, vec3(0.001));
-    col *= mix(0.91, 1.0, smoothstep(0.0, 0.38, shapeND));
-    float r2 = shapeND * shapeND * 0.25;
-    float gs = max(uNovaSize * uGlow * 0.003, 0.004);
-    float nova = exp(-r2 / gs) + exp(-r2 / (gs * 7.0)) * 0.18;
-    nova *= uWhiteGlow * (uGlow / 17.0) * 1.15;
-    col += vec3(nova);
-    float dC = shapeND * 0.5;
-    float tR = clamp(uRingRadius, 0.1, 0.49);
-    float rW = max(uRingWidth, 0.003);
-    float ring = exp(-pow((dC - tR) / rW, 2.0));
-    ring *= uBlueRing * (uGlow / 17.0) * 1.8;
-    if (uShimmer > 0.5) ring *= sin(angle * uShimmerFreq + uTime * uShimmerSpeed) * uShimmerDepth + (1.0 - uShimmerDepth);
-    float ringAura = exp(-pow((dC - tR) / (rW * 6.0), 2.0)) * 0.28 * uBlueRing * (uGlow / 17.0);
-    col += uBlueColor * (ring + ringAura);
-    col += vec3(exp(-pow((dC - uRimLinePos) / max(uRimLineWidth, 0.0001), 2.0)) * uRimLine);
-    outA = smoothstep(1.0, 0.93, maskND);
-    return col;
-  }
-  void main(){
-    vec3 base = scene(vUv);
-    vec3 outc = base;
-    float a = 0.0;
-    vec3 c = discLens(uCenter, uAspect, a);
-    outc = mix(outc, c, a);
-    if (uVignette > 0.001) {
-      vec2 vc = vUv - 0.5;
-      vc.x *= uAspect;
-      float d = length(vc) / max(uVignetteSize, 0.0001);
-      float vig = 1.0 - uVignette * smoothstep(0.5, 1.0, d);
-      outc *= clamp(vig, 0.0, 1.0);
-    }
-    gl_FragColor = vec4(outc, 1.0);
-    #include <colorspace_fragment>
-  }
-`;
-
-const resolveCssColor = (element: HTMLElement, value: string, fallback: string) => {
-  const probe = document.createElement("div");
-  probe.style.color = value;
-  probe.style.display = "none";
-  element.appendChild(probe);
-  const resolved = getComputedStyle(probe).color;
-  probe.remove();
-  return resolved || fallback;
-};
-
-const toColor = (css: string, fallback: string) => {
-  const c = document.createElement("canvas");
-  c.width = 1;
-  c.height = 1;
-  const ctx = c.getContext("2d");
-  if (!ctx) return new THREE.Color(fallback);
-  ctx.fillStyle = fallback;
-  ctx.fillStyle = css;
-  ctx.fillRect(0, 0, 1, 1);
-  const [r, g, b] = ctx.getImageData(0, 0, 1, 1).data;
-  return new THREE.Color().setRGB(r / 255, g / 255, b / 255, THREE.SRGBColorSpace);
-};
-
-const backgroundOf = (element: HTMLElement) => {
-  let node: HTMLElement | null = element;
-  while (node && node !== document.documentElement) {
-    const color = getComputedStyle(node).backgroundColor;
-    if (color && color !== "transparent" && color !== "rgba(0, 0, 0, 0)") return color;
-    node = node.parentElement;
-  }
-  return "#000000";
-};
+const wrap = (value: number, size: number) => ((value % size) + size) % size;
 
 const RollDigits = ({ value }: { value: string }) => (
   <div aria-hidden="true" className="flex leading-none">
@@ -212,568 +63,327 @@ const LiquidGlassCarousel = ({
   ariaLabel,
   className,
 }: LiquidGlassCarouselProps) => {
-  const wrapperRef = useRef<HTMLElement>(null);
-  const canvasRef = useRef<HTMLCanvasElement>(null);
-  const fallbackRef = useRef<HTMLDivElement>(null);
+  const sectionRef = useRef<HTMLElement>(null);
+  const stageRef = useRef<HTMLDivElement>(null);
+  const cardRefs = useRef<(HTMLDivElement | null)[]>([]);
+  const glareRefs = useRef<(HTMLDivElement | null)[]>([]);
   const captionRef = useRef<HTMLDivElement>(null);
-  const itemRefs = useRef<(HTMLElement | null)[]>([]);
   const goRef = useRef<(step: number) => void>(() => {});
-  const [canvasOn, setCanvasOn] = useState(false);
+  const goToRef = useRef<(index: number) => void>(() => {});
   const [active, setActive] = useState(0);
+  const reduce = Boolean(useReducedMotion());
+
+  const total = items.length;
+  const accentTone = lensColor ?? "var(--accent)";
 
   useEffect(() => {
-    const wrapper = wrapperRef.current;
-    const mount = canvasRef.current;
-    if (!wrapper || !mount || !items.length) return;
+    const stage = stageRef.current;
+    const els = cardRefs.current.slice(0, total).filter((el): el is HTMLDivElement => Boolean(el));
+    if (!stage || !els.length) return;
 
-    const sideRoom = 0.25;
-    const panelHeight = 0.62;
-    const panelGap = 36;
-    const lensWidth = 0.52;
-    const lensHeight = 0.48;
-    const lensRotation = 90;
-    const lensWidthNarrow = 1;
-    const lensHeightNarrow = 0.7;
-    const lensRotationNarrow = 90;
-    const textureDetail = 1.5;
-    const panelWidthMax = 0.78;
-    const narrowBreakpoint = 768;
-    const repeats = 4;
-    const ease = 0.09;
-    const wheelSpeed = 1.4;
-    const dragSpeed = 1.6;
-    const touchSpeed = 1;
-    const touchEase = 0.22;
-    const friction = 0.865;
-    const snapIdle = 120;
-    const snapEase = 0.05;
-    const shrinkMax = 60;
-    const shrinkAttack = 0.25;
-    const shrinkDecay = 0.06;
-    const clickSlop = 6;
-    const touchClickSlop = 12;
-    const flickIdle = 90;
+    const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const state = { pos: 0 };
+    const tilt = { rx: 0, ry: 0, gx: 50, gy: 30 };
+    let target = 0;
+    let shown = 0;
+    let stageW = stage.clientWidth || 1000;
+    let cardW = els[0].offsetWidth || 420;
+    let mobile = stageW < 768;
 
-    const setup = () => {
-      const total = items.length;
-      let W = Math.max(1, mount.clientWidth);
-      let H = Math.max(1, mount.clientHeight);
-      let narrow = W < narrowBreakpoint;
-      let panelH = 0;
-      const renderer = createRenderer({ antialias: true, alpha: false, canvas: mount });
-      if (!renderer) return undefined;
-      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
-      renderer.setSize(W, H, false);
-      renderer.setClearColor(toColor(backgroundOf(wrapper), "#000000"), 1);
-      const scene = new THREE.Scene();
-      const camera = new THREE.OrthographicCamera(-W / 2, W / 2, H / 2, -H / 2, -100, 100);
-      camera.position.z = 10;
-      const maxAnisotropy = renderer.capabilities.getMaxAnisotropy();
-      const sources: { tex: THREE.Texture | null; aspect: number }[] = items.map(() => ({ tex: null, aspect: 1.5 }));
-      const loader = new THREE.TextureLoader();
-      loader.setCrossOrigin("anonymous");
-      let disposed = false;
+    const drag = {
+      on: false,
+      pointerId: -1,
+      x: 0,
+      lx: 0,
+      start: 0,
+      lt: 0,
+      v: 0,
+      dist: 0,
+    };
 
-      const measurePanel = () => {
-        let widest = 1;
-        for (let i = 0; i < sources.length; i++) widest = Math.max(widest, sources[i].aspect);
-        panelH = Math.min(H * panelHeight, (W * panelWidthMax) / widest);
-      };
-      measurePanel();
+    const measure = () => {
+      stageW = stage.clientWidth || 1000;
+      cardW = els[0].offsetWidth || 420;
+      mobile = stageW < 768;
+    };
 
-      const fitToPanel = (image: HTMLImageElement) => {
-        const cap = Math.round(panelH * Math.min(window.devicePixelRatio || 1, 2) * textureDetail);
-        const height = image.naturalHeight || image.height;
-        const width = image.naturalWidth || image.width;
-        if (!height || height <= cap) return image;
-        const scaled = document.createElement("canvas");
-        scaled.width = Math.max(1, Math.round(width * (cap / height)));
-        scaled.height = cap;
-        scaled.getContext("2d")?.drawImage(image, 0, 0, scaled.width, scaled.height);
-        return scaled;
-      };
+    const render = () => {
+      const half = total / 2;
+      const spreadX = mobile ? cardW * 0.72 : cardW * 0.78;
+      const depthStep = mobile ? 115 : 155;
+      const angleStep = mobile ? 26 : 30;
+      const maxVisible = mobile ? 2.15 : 2.95;
 
-      const slotWidth = (index: number) => sources[index].aspect * panelH + panelGap;
-      let offsets: number[] = [];
-      let totalWidth = 0;
-      const recomputeTotal = () => {
-        offsets = [];
-        let acc = 0;
-        for (let i = 0; i < sources.length; i++) {
-          offsets.push(acc);
-          acc += slotWidth(i);
+      els.forEach((el, i) => {
+        let offset = wrap(i - state.pos, total);
+        if (offset > half) offset -= total;
+        const abs = Math.abs(offset);
+        const sign = offset === 0 ? 0 : offset > 0 ? 1 : -1;
+
+        const isCenter = abs < 0.5;
+        const curveX =
+          sign * (Math.sin(Math.min(abs, 3) * 0.72) * spreadX * 1.18 + Math.max(0, abs - 1) * spreadX * 0.24);
+        const z = (isCenter ? 32 * (1 - abs * 2) : 0) - Math.pow(abs, 1.18) * depthStep;
+        const rotateY = -sign * Math.min(abs * angleStep, 58) + (isCenter && !prefersReduced ? tilt.ry * (1 - abs * 2) : 0);
+        const rotateX = isCenter && !prefersReduced ? tilt.rx * (1 - abs * 2) : 0;
+        const y = Math.pow(abs, 1.25) * (mobile ? 10 : 16);
+        const scale = Math.max(0.68, 1 - abs * (mobile ? 0.14 : 0.12));
+        const visibilityFade = Math.min(Math.max((maxVisible - abs) / 0.85, 0), 1);
+
+        el.style.transform = `translate3d(${curveX.toFixed(2)}px, ${y.toFixed(2)}px, ${z.toFixed(2)}px) rotateY(${rotateY.toFixed(2)}deg) rotateX(${rotateX.toFixed(2)}deg) scale(${scale.toFixed(3)})`;
+        el.style.opacity = visibilityFade.toFixed(3);
+        el.style.visibility = visibilityFade > 0.01 ? "visible" : "hidden";
+        el.style.zIndex = String(100 - Math.round(abs * 15));
+        el.style.setProperty("--glass-focus", Math.max(0, 1 - abs).toFixed(3));
+        el.style.setProperty("--glass-dim", Math.min(0.62, abs * 0.28).toFixed(3));
+        el.style.setProperty("--glass-blur", `${Math.min(2.6, Math.max(0, (abs - 0.55) * 1.35)).toFixed(2)}px`);
+
+        const glare = glareRefs.current[i];
+        if (glare) {
+          const gx = isCenter ? tilt.gx : 50 - sign * 28;
+          const gy = isCenter ? tilt.gy : 24;
+          glare.style.background = `radial-gradient(ellipse 72% 58% at ${gx.toFixed(1)}% ${gy.toFixed(1)}%, rgba(255,255,255,${(isCenter ? 0.34 : 0.16).toFixed(2)}) 0%, rgba(255,255,255,0.06) 36%, transparent 72%)`;
         }
-        totalWidth = acc;
-      };
-      recomputeTotal();
-      const slotCenter = (index: number) => offsets[index] + slotWidth(index) / 2 - panelGap / 2;
-      const centerForIndex = (index: number) => {
-        const loop = Math.floor(index / total);
-        const s = ((index % total) + total) % total;
-        return slotCenter(s) + loop * totalWidth;
-      };
-      const nearestIndex = (value: number) => {
-        if (!totalWidth) return 0;
-        let best = 0;
-        let bestDist = Infinity;
-        for (let i = 0; i < total; i++) {
-          const center = slotCenter(i);
-          const k = Math.round((value - center) / totalWidth);
-          const dist = Math.abs(center + k * totalWidth - value);
-          if (dist < bestDist) {
-            bestDist = dist;
-            best = i + k * total;
-          }
-        }
-        return best;
-      };
-      const sourceIndex = (value: number) => ((nearestIndex(value) % total) + total) % total;
-
-      let scroll = centerForIndex(0);
-      let target = scroll;
-      let userInteracted = false;
-      let velocity = 0;
-      let prevScroll = 0;
-      let scrollEnergy = 0;
-      let lastInput = performance.now();
-      let snapped = false;
-      let lastCenter = -1;
-      let failed = 0;
-
-      items.forEach((item, i) => {
-        loader.load(
-          item.imageSrc,
-          (tex) => {
-            if (disposed) {
-              tex.dispose();
-              return;
-            }
-            const img = tex.image as HTMLImageElement;
-            if (!img.naturalWidth || !img.naturalHeight) return;
-            sources[i].aspect = img.naturalWidth / img.naturalHeight;
-            measurePanel();
-            tex.image = fitToPanel(img) as HTMLImageElement;
-            tex.minFilter = THREE.LinearMipmapLinearFilter;
-            tex.magFilter = THREE.LinearFilter;
-            tex.generateMipmaps = true;
-            tex.anisotropy = maxAnisotropy;
-            tex.colorSpace = THREE.SRGBColorSpace;
-            tex.needsUpdate = true;
-            sources[i].tex = tex;
-            recomputeTotal();
-            if (!userInteracted) {
-              scroll = centerForIndex(0);
-              target = scroll;
-            }
-          },
-          undefined,
-          () => {
-            failed += 1;
-            if (failed === total && !disposed) {
-              setCanvasOn(false);
-            }
-          },
-        );
       });
 
-      const panelGeometry = new THREE.PlaneGeometry(1, 1);
-      const pool: { mesh: THREE.Mesh; mat: THREE.MeshBasicMaterial; srcIndex: number; bound: boolean }[] = [];
-      for (let r = 0; r < repeats; r++) {
-        for (let i = 0; i < total; i++) {
-          const mat = new THREE.MeshBasicMaterial({ color: 0x09120a, transparent: true });
-          const mesh = new THREE.Mesh(panelGeometry, mat);
-          mesh.visible = false;
-          scene.add(mesh);
-          pool.push({ mesh, mat, srcIndex: i, bound: false });
+      const current = wrap(Math.round(state.pos), total);
+      if (current !== shown) {
+        shown = current;
+        setActive(current);
+      }
+    };
+
+    const tweenTo = (next: number, duration: number) => {
+      target = next;
+      gsap.killTweensOf(state);
+      gsap.to(state, {
+        pos: next,
+        duration: prefersReduced ? 0 : duration,
+        ease: SLIDE_EASE,
+        onUpdate: render,
+      });
+    };
+
+    goRef.current = (step) => {
+      const base = drag.on ? Math.round(state.pos) : target;
+      tweenTo(base + step, 0.92);
+    };
+
+    goToRef.current = (index) => {
+      const base = drag.on ? Math.round(state.pos) : target;
+      let delta = wrap(index - base, total);
+      if (delta > total / 2) delta -= total;
+      tweenTo(base + delta, 0.95);
+    };
+
+    const onPointerDown = (e: PointerEvent) => {
+      if (e.button !== 0 && e.pointerType === "mouse") return;
+      gsap.killTweensOf(state);
+      gsap.to(tilt, { rx: 0, ry: 0, gx: 50, gy: 30, duration: 0.25, ease: "power2.out", overwrite: "auto" });
+      drag.on = true;
+      drag.pointerId = e.pointerId;
+      drag.x = e.clientX;
+      drag.lx = e.clientX;
+      drag.start = state.pos;
+      drag.lt = performance.now();
+      drag.v = 0;
+      drag.dist = 0;
+      stage.dataset.dragging = "true";
+      try {
+        stage.setPointerCapture(e.pointerId);
+      } catch {
+        drag.pointerId = -1;
+      }
+    };
+
+    const onPointerMove = (e: PointerEvent) => {
+      const rect = stage.getBoundingClientRect();
+      if (!drag.on && !prefersReduced && e.pointerType === "mouse") {
+        const nx = (e.clientX - rect.left) / Math.max(rect.width, 1);
+        const ny = (e.clientY - rect.top) / Math.max(rect.height, 1);
+        gsap.to(tilt, {
+          ry: (nx - 0.5) * 14,
+          rx: -(ny - 0.5) * 9,
+          gx: nx * 100,
+          gy: ny * 100,
+          duration: 0.45,
+          ease: "power3.out",
+          overwrite: "auto",
+          onUpdate: render,
+        });
+      }
+
+      if (!drag.on || (drag.pointerId !== -1 && e.pointerId !== drag.pointerId)) return;
+      const now = performance.now();
+      const dt = Math.max(now - drag.lt, 1);
+      const dx = e.clientX - drag.lx;
+      drag.dist += Math.abs(dx);
+      drag.v = drag.v * 0.55 + (dx / dt) * 0.45;
+      drag.lx = e.clientX;
+      drag.lt = now;
+      state.pos = drag.start - (e.clientX - drag.x) / Math.max(cardW * 0.9, 220);
+      render();
+    };
+
+    const onPointerUp = (e: PointerEvent) => {
+      if (!drag.on) return;
+      if (drag.pointerId !== -1 && e.pointerId !== drag.pointerId) return;
+      if (drag.pointerId !== -1 && stage.hasPointerCapture(drag.pointerId)) {
+        stage.releasePointerCapture(drag.pointerId);
+      }
+      drag.on = false;
+      drag.pointerId = -1;
+      stage.dataset.dragging = "false";
+
+      if (drag.dist <= 8) {
+        const clickedCard = (e.target as HTMLElement | null)?.closest<HTMLElement>("[data-glass-index]");
+        if (clickedCard) {
+          const idx = Number(clickedCard.dataset.glassIndex);
+          if (Number.isFinite(idx)) {
+            if (idx !== shown) {
+              goToRef.current(idx);
+            } else {
+              const link = items[idx]?.href;
+              if (link) {
+                if (/^https?:/i.test(link)) {
+                  window.open(link, "_blank", "noopener,noreferrer");
+                } else {
+                  window.location.href = link;
+                }
+              }
+            }
+            return;
+          }
         }
       }
 
-      const dpr = renderer.getPixelRatio() || 1;
-      const bufferW = () => Math.max(1, Math.round(W * dpr));
-      const bufferH = () => Math.max(1, Math.round(H * dpr));
-      const wideW = () => bufferW() + 2 * Math.ceil(bufferW() * sideRoom);
-      const rt = new THREE.WebGLRenderTarget(wideW(), bufferH());
-      const widenCamera = () => {
-        const reach = (W / 2) * (wideW() / bufferW());
-        camera.left = -reach;
-        camera.right = reach;
-        camera.top = H / 2;
-        camera.bottom = -H / 2;
-        camera.updateProjectionMatrix();
-      };
-      widenCamera();
-      const lensScene = new THREE.Scene();
-      const lensCam = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1);
-      const resolvedRing = lensColor ?? resolveCssColor(wrapper, "var(--accent)", "#39ff14");
-      const lensUniforms = {
-        uTex: { value: rt.texture },
-        uInner: { value: bufferW() / wideW() },
-        uCenter: { value: new THREE.Vector2(0.5, 0.5) },
-        uSizeX: { value: (narrow ? lensWidthNarrow : lensWidth) * (W / H) },
-        uSizeY: { value: (narrow ? lensHeightNarrow : lensHeight) * (W / H) },
-        uRotation: { value: ((narrow ? lensRotationNarrow : lensRotation) * Math.PI) / 180 },
-        uAspect: { value: W / H },
-        uZoom: { value: 0.44 },
-        uDispersion: { value: 16 },
-        uGlow: { value: 7 },
-        uWhiteGlow: { value: 0.16 },
-        uNovaSize: { value: 14 },
-        uBlueRing: { value: 1.45 },
-        uRingRadius: { value: 0.49 },
-        uRingWidth: { value: 0.012 },
-        uShimmer: { value: 1 },
-        uShimmerFreq: { value: 12 },
-        uShimmerSpeed: { value: 3.5 },
-        uShimmerDepth: { value: 0.18 },
-        uTime: { value: 0 },
-        uRimStart: { value: 0.56 },
-        uRimTangential: { value: 0.34 },
-        uRimFreq1: { value: 2 },
-        uRimFreq2: { value: 1 },
-        uBlueColor: { value: toColor(resolvedRing, "#39ff14") },
-        uRimLine: { value: 1.25 },
-        uRimLinePos: { value: 0.488 },
-        uRimLineWidth: { value: 0.0035 },
-        uVignette: { value: 0.18 },
-        uVignetteSize: { value: 0.42 },
-        uSamples: { value: 16 },
-      };
-      const lensMat = new THREE.ShaderMaterial({ uniforms: lensUniforms, vertexShader, fragmentShader });
-      const lensQuad = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), lensMat);
-      lensScene.add(lensQuad);
-
-      const applyLook = () => {
-        renderer.setClearColor(toColor(backgroundOf(wrapper), "#000000"), 1);
-        const current = sourceIndex(scroll);
-        measurePanel();
-        recomputeTotal();
-        scroll = centerForIndex(current);
-        target = scroll;
-        lensUniforms.uAspect.value = W / H;
-        lensUniforms.uSizeX.value = (narrow ? lensWidthNarrow : lensWidth) * (W / H);
-        lensUniforms.uSizeY.value = (narrow ? lensHeightNarrow : lensHeight) * (W / H);
-        lensUniforms.uRotation.value = ((narrow ? lensRotationNarrow : lensRotation) * Math.PI) / 180;
-      };
-
-      type PanelRect = { left: number; right: number; top: number; bottom: number; poolIdx: number; srcIndex: number; centerX: number };
-      let panelRects: PanelRect[] = [];
-      let centeredPanel: { srcIndex: number; poolIdx: number } | null = null;
-      const layout = () => {
-        panelRects = [];
-        centeredPanel = null;
-        let centeredDist = Infinity;
-        const half = W * (0.5 + sideRoom);
-        pool.forEach((p, poolIdx) => {
-          const rep = Math.floor(poolIdx / total);
-          const i = p.srcIndex;
-          const src = sources[i];
-          let x = slotCenter(i) - scroll;
-          x = ((x % totalWidth) + totalWidth) % totalWidth;
-          x += (rep - Math.floor(repeats / 2)) * totalWidth;
-          if (x > half + totalWidth) x -= totalWidth * repeats;
-          const centerX = x;
-          if (Math.abs(centerX) > half + slotWidth(i)) {
-            p.mesh.visible = false;
-            return;
-          }
-          const shrink = 1 - 0.25 * scrollEnergy;
-          const h = panelH * shrink;
-          const w = src.aspect * panelH * shrink;
-          if (src.tex && !p.bound) {
-            p.mat.map = src.tex;
-            p.mat.color.set(0xffffff);
-            p.mat.needsUpdate = true;
-            p.bound = true;
-          }
-          p.mesh.visible = true;
-          p.mesh.position.set(centerX, 0, 0);
-          p.mesh.scale.set(w, h, 1);
-          const sx = centerX + W / 2;
-          const sy = H / 2;
-          panelRects.push({ left: sx - w / 2, right: sx + w / 2, top: sy - h / 2, bottom: sy + h / 2, poolIdx, srcIndex: i, centerX });
-          if (Math.abs(centerX) < centeredDist) {
-            centeredDist = Math.abs(centerX);
-            centeredPanel = { srcIndex: i, poolIdx };
-          }
-        });
-      };
-
-      const el = mount;
-      el.style.touchAction = wheel === "all" ? "none" : "pan-y";
-      const rectOf = (px: number, py: number) => {
-        const bounds = el.getBoundingClientRect();
-        const x = px - bounds.left;
-        const y = py - bounds.top;
-        for (let i = 0; i < panelRects.length; i++) {
-          const r = panelRects[i];
-          if (x >= r.left && x <= r.right && y >= r.top && y <= r.bottom) return r;
-        }
-        return null;
-      };
-
-      let dragging = false;
-      let dragPointerId: number | null = null;
-      let dragLastX = 0;
-      let dragDist = 0;
-      let dragVel = 0;
-      let dragMoveT = 0;
-      let suppressClick = false;
-      let dragPointerType = "mouse";
-      let lastPointerX = NaN;
-      let lastPointerY = NaN;
-      let pointerInside = false;
-      let lastPointerType = "mouse";
-      const setHover = (on: boolean) => {
-        el.style.cursor = dragging ? "grabbing" : on ? "grab" : "";
-      };
-      const refreshHover = () => {
-        if (!pointerInside || lastPointerType !== "mouse") return;
-        if (!Number.isFinite(lastPointerX)) return;
-        setHover(rectOf(lastPointerX, lastPointerY) !== null);
-      };
-      const onWheel = (e: WheelEvent) => {
-        if (wheel === "off") return;
-        const sideways = Math.abs(e.deltaX) > Math.abs(e.deltaY);
-        if (wheel === "horizontal" && !sideways) return;
-        e.preventDefault();
-        userInteracted = true;
-        target += (sideways ? e.deltaX : e.deltaY) * wheelSpeed;
-        lastInput = performance.now();
-        snapped = false;
-      };
-      const onPointerDown = (e: PointerEvent) => {
-        suppressClick = false;
-        if (dragging) return;
-        if (e.button !== 0 && e.pointerType === "mouse") return;
-        dragging = true;
-        dragPointerId = e.pointerId;
-        dragPointerType = e.pointerType || "mouse";
-        try {
-          el.setPointerCapture(e.pointerId);
-        } catch {
-          dragPointerId = e.pointerId;
-        }
-        dragLastX = e.clientX;
-        lastPointerX = e.clientX;
-        lastPointerY = e.clientY;
-        dragDist = 0;
-        dragVel = 0;
-        dragMoveT = performance.now();
-        setHover(false);
-        velocity = 0;
-        userInteracted = true;
-        snapped = false;
-        lastInput = dragMoveT;
-      };
-      const onPointerMove = (e: PointerEvent) => {
-        if (dragging && e.pointerId === dragPointerId) {
-          const sens = dragPointerType === "mouse" ? dragSpeed : touchSpeed;
-          const dx = e.clientX - dragLastX;
-          dragLastX = e.clientX;
-          dragDist += Math.abs(dx);
-          target -= dx * sens;
-          dragVel = dragVel * 0.6 + -dx * sens * 0.4;
-          dragMoveT = performance.now();
-          lastInput = dragMoveT;
-          snapped = false;
-        }
-        lastPointerX = e.clientX;
-        lastPointerY = e.clientY;
-        lastPointerType = e.pointerType || "mouse";
-        pointerInside = true;
-        if (e.pointerType !== "mouse") return;
-        setHover(rectOf(e.clientX, e.clientY) !== null);
-      };
-      const onPointerUp = (e: PointerEvent) => {
-        if (!dragging) return;
-        if (dragPointerId !== null && e.pointerId !== dragPointerId) return;
-        dragging = false;
-        if (dragPointerId !== null) {
-          if (el.hasPointerCapture(dragPointerId)) el.releasePointerCapture(dragPointerId);
-          dragPointerId = null;
-        }
-        velocity = performance.now() - dragMoveT > flickIdle ? 0 : dragVel;
-        dragVel = 0;
-        lastInput = performance.now();
-        snapped = false;
-        suppressClick = dragDist > (dragPointerType === "mouse" ? clickSlop : touchClickSlop);
-        if (dragPointerType === "mouse") setHover(rectOf(lastPointerX, lastPointerY) !== null);
-        else setHover(false);
-      };
-      const onEnter = (e: PointerEvent) => {
-        pointerInside = true;
-        lastPointerType = e.pointerType || "mouse";
-      };
-      const onLeave = () => {
-        pointerInside = false;
-        setHover(false);
-      };
-      const followLink = (srcIndex: number, e: MouseEvent) => {
-        const node = itemRefs.current[srcIndex];
-        if (!(node instanceof HTMLAnchorElement) || !node.href) return;
-        if (e.metaKey || e.ctrlKey || e.shiftKey || node.target === "_blank") {
-          window.open(node.href, node.target || "_blank", "noopener");
-          return;
-        }
-        node.click();
-      };
-      const onClick = (e: MouseEvent) => {
-        if (suppressClick) {
-          suppressClick = false;
-          return;
-        }
-        const hit = rectOf(e.clientX, e.clientY);
-        if (!hit) return;
-        if (centeredPanel && hit.poolIdx === centeredPanel.poolIdx) {
-          followLink(hit.srcIndex, e);
-          return;
-        }
-        userInteracted = true;
-        velocity = 0;
-        target = centerForIndex(nearestIndex(scroll + hit.centerX));
-        snapped = true;
-        setHover(false);
-      };
-
-      goRef.current = (step) => {
-        userInteracted = true;
-        velocity = 0;
-        target = centerForIndex(nearestIndex(target) + step);
-        snapped = true;
-      };
-
-      el.addEventListener("wheel", onWheel, { passive: false });
-      el.addEventListener("pointerdown", onPointerDown);
-      el.addEventListener("pointermove", onPointerMove);
-      el.addEventListener("pointerup", onPointerUp);
-      el.addEventListener("pointercancel", onPointerUp);
-      el.addEventListener("pointerenter", onEnter);
-      el.addEventListener("pointerleave", onLeave);
-      el.addEventListener("click", onClick);
-
-      let raf = 0;
-      let visible = true;
-      const tick = () => {
-        if (!dragging) {
-          target += velocity;
-          velocity *= friction;
-          if (Math.abs(velocity) < 0.05) velocity = 0;
-          if (!snapped && performance.now() - lastInput > snapIdle) {
-            target = centerForIndex(nearestIndex(scroll));
-            snapped = true;
-          }
-        }
-        const follow = dragging && dragPointerType !== "mouse" ? touchEase : snapped ? snapEase : ease;
-        scroll += (target - scroll) * follow;
-        const ci = sourceIndex(scroll);
-        if (ci !== lastCenter) {
-          lastCenter = ci;
-          setActive(ci);
-        }
-        const rawSpeed = scroll - prevScroll;
-        prevScroll = scroll;
-        const norm = Math.min(1, Math.abs(rawSpeed) / Math.max(1, shrinkMax));
-        const k = norm > scrollEnergy ? shrinkAttack : shrinkDecay;
-        scrollEnergy += (norm - scrollEnergy) * k;
-        layout();
-        refreshHover();
-        lensUniforms.uTime.value = performance.now() * 0.001;
-        renderer.setRenderTarget(rt);
-        renderer.render(scene, camera);
-        renderer.setRenderTarget(null);
-        renderer.render(lensScene, lensCam);
-        raf = visible ? requestAnimationFrame(tick) : 0;
-      };
-
-      const viewObserver = new IntersectionObserver(([entry]) => {
-        visible = entry.isIntersecting;
-        if (visible && !raf) tick();
-      });
-      viewObserver.observe(mount);
-
-      const onResize = () => {
-        const nextW = mount.clientWidth;
-        const nextH = mount.clientHeight;
-        if (!nextW || !nextH) return;
-        W = nextW;
-        H = nextH;
-        renderer.setSize(W, H, false);
-        widenCamera();
-        rt.setSize(wideW(), bufferH());
-        lensUniforms.uInner.value = bufferW() / wideW();
-        narrow = W < narrowBreakpoint;
-        applyLook();
-      };
-      const resizeObserver = new ResizeObserver(onResize);
-      resizeObserver.observe(mount);
-      setCanvasOn(true);
-      tick();
-
-      return () => {
-        disposed = true;
-        cancelAnimationFrame(raf);
-        resizeObserver.disconnect();
-        viewObserver.disconnect();
-        el.removeEventListener("wheel", onWheel);
-        el.removeEventListener("pointerdown", onPointerDown);
-        el.removeEventListener("pointermove", onPointerMove);
-        el.removeEventListener("pointerup", onPointerUp);
-        el.removeEventListener("pointercancel", onPointerUp);
-        el.removeEventListener("pointerenter", onEnter);
-        el.removeEventListener("pointerleave", onLeave);
-        el.removeEventListener("click", onClick);
-        el.style.cursor = "";
-        releaseRenderer(renderer);
-        rt.dispose();
-        lensQuad.geometry.dispose();
-        lensMat.dispose();
-        panelGeometry.dispose();
-        pool.forEach((p) => p.mat.dispose());
-        sources.forEach((s) => s.tex?.dispose());
-        setCanvasOn(false);
-      };
+      const fling = performance.now() - drag.lt < 110 ? (-drag.v * 250) / Math.max(cardW * 0.9, 220) : 0;
+      const next = Math.round(state.pos + Math.max(Math.min(fling, 2.5), -2.5));
+      tweenTo(next, 0.85);
     };
 
-    const mm = gsap.matchMedia();
-    mm.add("(prefers-reduced-motion: no-preference)", () => setup());
-    return () => mm.revert();
-  }, [items, wheel, lensColor]);
+    const onPointerLeave = () => {
+      if (prefersReduced) return;
+      gsap.to(tilt, {
+        rx: 0,
+        ry: 0,
+        gx: 50,
+        gy: 30,
+        duration: 0.7,
+        ease: "power3.out",
+        overwrite: "auto",
+        onUpdate: render,
+      });
+    };
+
+    const onWheel = (e: WheelEvent) => {
+      if (wheel === "off") return;
+      const sideways = Math.abs(e.deltaX) > Math.abs(e.deltaY);
+      if (wheel === "horizontal" && !sideways) return;
+      e.preventDefault();
+      const delta = (sideways ? e.deltaX : e.deltaY) / 420;
+      state.pos += delta;
+      target = Math.round(state.pos);
+      render();
+      gsap.killTweensOf(state);
+      gsap.to(state, {
+        pos: target,
+        duration: prefersReduced ? 0 : 0.7,
+        delay: 0.14,
+        ease: SLIDE_EASE,
+        onUpdate: render,
+      });
+    };
+
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "ArrowLeft") {
+        e.preventDefault();
+        goRef.current(-1);
+      } else if (e.key === "ArrowRight") {
+        e.preventDefault();
+        goRef.current(1);
+      }
+    };
+
+    const resizeObserver = new ResizeObserver(() => {
+      measure();
+      render();
+    });
+
+    measure();
+    render();
+    resizeObserver.observe(stage);
+    stage.addEventListener("pointerdown", onPointerDown);
+    stage.addEventListener("pointermove", onPointerMove);
+    stage.addEventListener("pointerup", onPointerUp);
+    stage.addEventListener("pointercancel", onPointerUp);
+    stage.addEventListener("pointerleave", onPointerLeave);
+    stage.addEventListener("wheel", onWheel, { passive: false });
+    stage.addEventListener("keydown", onKeyDown);
+
+    return () => {
+      resizeObserver.disconnect();
+      gsap.killTweensOf(state);
+      gsap.killTweensOf(tilt);
+      stage.removeEventListener("pointerdown", onPointerDown);
+      stage.removeEventListener("pointermove", onPointerMove);
+      stage.removeEventListener("pointerup", onPointerUp);
+      stage.removeEventListener("pointercancel", onPointerUp);
+      stage.removeEventListener("pointerleave", onPointerLeave);
+      stage.removeEventListener("wheel", onWheel);
+      stage.removeEventListener("keydown", onKeyDown);
+    };
+  }, [total, wheel, items]);
 
   useEffect(() => {
     const el = captionRef.current;
-    if (!el || !canvasOn) return;
-    const tween = gsap.fromTo(el, { yPercent: 25, autoAlpha: 0 }, { yPercent: 0, autoAlpha: 1, duration: 0.4, ease: "power3.out" });
+    if (!el || reduce) return;
+    const tween = gsap.fromTo(
+      el,
+      { yPercent: 22, autoAlpha: 0 },
+      { yPercent: 0, autoAlpha: 1, duration: 0.42, ease: "power3.out" },
+    );
     return () => {
       tween.kill();
     };
-  }, [active, canvasOn]);
-
-  const goFallback = (step: number) => {
-    const count = items.length;
-    if (!count) return;
-    const next = (active + step + count) % count;
-    setActive(next);
-    const target = itemRefs.current[next];
-    if (target && fallbackRef.current) {
-      target.scrollIntoView({ behavior: "smooth", inline: "center", block: "nearest" });
-    }
-  };
+  }, [active, reduce]);
 
   const current = items[active] ?? items[0];
   const width = Math.max(2, String(items.length).length);
 
   return (
     <section
-      ref={wrapperRef}
+      ref={sectionRef}
       data-surface="deep"
+      aria-roledescription="carousel"
       aria-label={ariaLabel ?? title ?? "Galería"}
       className={cn(
-        "relative flex w-full flex-col overflow-clip bg-black/50 py-[var(--section-space)] text-white",
+        "relative flex w-full flex-col overflow-x-clip bg-black/50 py-[var(--section-space)] text-white",
         className,
       )}
     >
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 overflow-hidden"
+        style={{
+          background: `radial-gradient(ellipse 68% 48% at 50% 52%, color-mix(in srgb, ${accentTone} 16%, transparent) 0%, transparent 72%)`,
+        }}
+      />
+      <div
+        aria-hidden="true"
+        className="glass-ring-3d left-1/2 top-[52%] h-[clamp(14rem,30vw,28rem)] w-[clamp(22rem,58vw,54rem)] -translate-x-1/2 -translate-y-1/2 opacity-30"
+      />
+      <div
+        aria-hidden="true"
+        className="glass-orb left-[10%] top-[24%] hidden size-[clamp(4.5rem,7vw,7rem)] opacity-55 lg:block"
+      />
+      <div
+        aria-hidden="true"
+        className="glass-orb right-[11%] top-[62%] hidden size-[clamp(5rem,8vw,8.5rem)] opacity-45 lg:block"
+      />
+
       {title && (
-        <div className="mx-auto w-[var(--container)] pb-[clamp(2rem,4vw,3.5rem)]">
+        <div className="relative z-10 mx-auto w-[var(--container)] pb-[clamp(2rem,4vw,3.5rem)]">
           <MaskedLineReveal
             tag="h2"
             text={title}
@@ -785,62 +395,176 @@ const LiquidGlassCarousel = ({
         </div>
       )}
 
-      <div className="relative h-[clamp(22rem,54svh,38rem)] w-full overflow-clip">
-        <canvas
-          ref={canvasRef}
-          aria-hidden="true"
-          className={cn(
-            "absolute inset-0 block size-full select-none [-webkit-tap-highlight-color:transparent] [-webkit-touch-callout:none]",
-            !canvasOn && "invisible",
-          )}
-        />
+      <div
+        ref={stageRef}
+        tabIndex={0}
+        data-dragging="false"
+        aria-label="Carrusel de fotos en 3D"
+        className="relative z-10 grid h-[clamp(22rem,50svh,34rem)] w-full cursor-grab touch-pan-y select-none place-items-center outline-none focus-visible:ring-1 focus-visible:ring-accent/60 data-[dragging=true]:cursor-grabbing [perspective:1400px] [transform-style:preserve-3d]"
+      >
         <div
-          ref={fallbackRef}
-          className={cn(
-            "absolute inset-0 flex snap-x snap-mandatory items-center justify-start gap-6 overflow-x-auto px-[var(--gutter)]",
-            canvasOn && "sr-only",
-          )}
+          aria-hidden="true"
+          className="pointer-events-none absolute bottom-[3%] left-1/2 h-[clamp(2.25rem,5vw,4rem)] w-[min(86vw,52rem)] -translate-x-1/2 rounded-full blur-2xl"
+          style={{
+            background: `radial-gradient(ellipse at center, color-mix(in srgb, ${accentTone} 36%, transparent) 0%, color-mix(in srgb, white 12%, transparent) 38%, transparent 74%)`,
+          }}
+        />
+
+        {items.map((item, i) => {
+          const isActive = i === active;
+          return (
+            <div
+              key={`${item.title}-${item.imageSrc}`}
+              ref={(node) => {
+                cardRefs.current[i] = node;
+              }}
+              data-glass-index={i}
+              aria-hidden={!isActive}
+              className="group relative w-[min(76vw,21rem)] cursor-pointer will-change-transform [grid-area:1/1] [transform-style:preserve-3d] md:w-[clamp(22rem,36vw,32rem)]"
+            >
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-0 rounded-[var(--radius-card)] border border-white/25 bg-white/[0.04]"
+                style={{
+                  transform: "translateZ(-18px)",
+                  boxShadow: `0 28px 65px -16px rgba(0, 0, 0, 0.92), 0 0 36px -14px color-mix(in srgb, ${accentTone} calc(var(--glass-focus, 0) * 58%), transparent)`,
+                }}
+              />
+
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-[2px] rounded-[calc(var(--radius-card)-2px)] border border-white/18 bg-white/[0.03]"
+                style={{
+                  transform: "translateZ(-9px)",
+                }}
+              />
+
+              <div
+                className="relative overflow-hidden rounded-[var(--radius-card)] p-[clamp(0.55rem,1vw,0.85rem)] backdrop-blur-2xl"
+                style={{
+                  background: `linear-gradient(148deg, rgba(255,255,255,0.24) 0%, color-mix(in srgb, ${accentTone} 11%, rgba(255,255,255,0.06)) 34%, rgba(8,16,10,0.48) 72%, color-mix(in srgb, ${accentTone} 16%, rgba(0,0,0,0.62)) 100%)`,
+                  border: `1px solid color-mix(in srgb, ${accentTone} calc(var(--glass-focus, 0) * 55% + 14%), rgba(255,255,255,0.38))`,
+                  boxShadow: `inset 0 1px 1px rgba(255,255,255,0.66), inset 1px 0 0 rgba(255,255,255,0.28), inset 0 -1px 2px color-mix(in srgb, ${accentTone} 52%, transparent), inset 0 0 28px rgba(255,255,255,0.09), 0 26px 64px -18px rgba(0,0,0,0.95), 0 0 42px -10px color-mix(in srgb, ${accentTone} calc(var(--glass-focus, 0) * 52%), transparent)`,
+                }}
+              >
+                <div className="relative aspect-[4/3] w-full overflow-hidden rounded-[var(--radius-image)] border border-white/25 bg-black/50">
+                  <Media
+                    src={item.imageSrc}
+                    alt={item.imageAlt ?? item.title}
+                    draggable={false}
+                    decoding="async"
+                    loading={i < 3 ? "eager" : "lazy"}
+                    className="pointer-events-none block h-full w-full object-cover object-[50%_24%] transition-transform duration-700 ease-out"
+                    style={{
+                      filter: "blur(var(--glass-blur, 0px))",
+                    }}
+                  />
+
+                  <div
+                    aria-hidden="true"
+                    className="pointer-events-none absolute inset-0 bg-black"
+                    style={{ opacity: "var(--glass-dim, 0)" }}
+                  />
+
+                  <div
+                    aria-hidden="true"
+                    className="pointer-events-none absolute inset-0"
+                    style={{
+                      background:
+                        "linear-gradient(128deg, rgba(255,255,255,0.26) 0%, rgba(255,255,255,0.06) 22%, transparent 46%, transparent 72%, rgba(255,255,255,0.14) 100%)",
+                      boxShadow: "inset 0 1px 1px rgba(255,255,255,0.5), inset 0 -1px 1px rgba(255,255,255,0.16)",
+                    }}
+                  />
+
+                  <div
+                    ref={(node) => {
+                      glareRefs.current[i] = node;
+                    }}
+                    aria-hidden="true"
+                    className="pointer-events-none absolute inset-0 mix-blend-screen"
+                  />
+                </div>
+
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-x-0 top-0 h-px"
+                  style={{
+                    background:
+                      "linear-gradient(90deg, transparent 8%, rgba(255,255,255,0.78) 50%, transparent 92%)",
+                  }}
+                />
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-x-0 bottom-0 h-px"
+                  style={{
+                    background: `linear-gradient(90deg, transparent 10%, color-mix(in srgb, ${accentTone} 75%, white 15%) 50%, transparent 90%)`,
+                    opacity: "calc(0.35 + var(--glass-focus, 0) * 0.65)",
+                  }}
+                />
+              </div>
+
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute left-[5%] right-[5%] top-[calc(100%+0.45rem)] h-[18%] overflow-hidden rounded-[var(--radius-image)]"
+                style={{
+                  opacity: "calc(var(--glass-focus, 0) * 0.28 + 0.06)",
+                  transform: "scaleY(-1)",
+                  WebkitMaskImage: "linear-gradient(to top, rgba(0,0,0,0.6) 0%, transparent 82%)",
+                  maskImage: "linear-gradient(to top, rgba(0,0,0,0.6) 0%, transparent 82%)",
+                }}
+              >
+                <Media
+                  src={item.imageSrc}
+                  alt=""
+                  draggable={false}
+                  decoding="async"
+                  className="h-full w-full object-cover object-bottom blur-[2px]"
+                />
+              </div>
+            </div>
+          );
+        })}
+      </div>
+
+      {items.length > 1 && (
+        <div
+          aria-label="Seleccionar foto"
+          className="relative z-10 mx-auto mt-[clamp(2.5rem,4.5vw,3.5rem)] flex items-center justify-center gap-2"
         >
           {items.map((item, i) => {
-            const body = (
-              <img
-                src={item.imageSrc}
-                alt={item.imageAlt ?? item.title}
-                draggable={false}
-                className="block h-[clamp(16rem,36svh,24rem)] w-auto rounded-[var(--radius-image)] object-cover"
+            const selected = i === active;
+            return (
+              <button
+                key={`${item.title}-dot-${i}`}
+                type="button"
+                aria-label={`${i + 1}. ${item.title}`}
+                aria-current={selected ? true : undefined}
+                onClick={() => goToRef.current(i)}
+                className={cn(
+                  "h-2 cursor-pointer rounded-full border transition-all duration-300 backdrop-blur-md",
+                  selected
+                    ? "w-8 border-white/60"
+                    : "w-2 border-white/25 bg-white/15 hover:border-white/50 hover:bg-white/35",
+                )}
+                style={
+                  selected
+                    ? {
+                        backgroundColor: accentTone,
+                        boxShadow: `0 0 14px color-mix(in srgb, ${accentTone} 75%, transparent)`,
+                      }
+                    : undefined
+                }
               />
-            );
-            return item.href ? (
-              <a
-                key={`${item.title}-${i}`}
-                href={item.href}
-                ref={(node) => {
-                  itemRefs.current[i] = node;
-                }}
-                className="flex-none snap-center"
-              >
-                {body}
-              </a>
-            ) : (
-              <div
-                key={`${item.title}-${i}`}
-                ref={(node) => {
-                  itemRefs.current[i] = node;
-                }}
-                className="flex-none snap-center"
-              >
-                {body}
-              </div>
             );
           })}
         </div>
-      </div>
+      )}
 
       {current && (
-        <div className="mx-auto mt-[clamp(1.75rem,3.5vw,2.75rem)] w-[var(--container)]">
+        <div className="relative z-10 mx-auto mt-[clamp(1.25rem,2.4vw,1.85rem)] w-[var(--container)]">
           <div className="glass-panel flex flex-wrap items-end justify-between gap-x-8 gap-y-6 px-[clamp(1.25rem,2.8vw,2.25rem)] py-[clamp(1.1rem,2.2vw,1.6rem)]">
             <div ref={captionRef} aria-live="polite" className="flex min-w-0 flex-col gap-1">
-              <h3 className="text-[length:var(--text-h3)] leading-[1.1] text-white [overflow-wrap:anywhere]">
+              <h3 className="neon-text-glow text-[length:var(--text-h3)] leading-[1.1] text-white [overflow-wrap:anywhere]">
                 {current.title}
               </h3>
               {current.subtitle && (
@@ -874,7 +598,7 @@ const LiquidGlassCarousel = ({
                   <button
                     type="button"
                     aria-label="Imagen anterior"
-                    onClick={() => (canvasOn ? goRef.current(-1) : goFallback(-1))}
+                    onClick={() => goRef.current(-1)}
                     className="btn-secondary min-w-[3rem]"
                   >
                     «
@@ -882,7 +606,7 @@ const LiquidGlassCarousel = ({
                   <button
                     type="button"
                     aria-label="Siguiente imagen"
-                    onClick={() => (canvasOn ? goRef.current(1) : goFallback(1))}
+                    onClick={() => goRef.current(1)}
                     className="btn-primary min-w-[3rem]"
                   >
                     »
