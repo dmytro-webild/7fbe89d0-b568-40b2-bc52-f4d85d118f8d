@@ -155,7 +155,7 @@ export default function HomePage() {
             {
               title: "Experiencia con porteros de talla mundial",
               role: "Como Jorge Campos y Ochoa",
-              imageSrc: "https://storage.googleapis.com/webild/users/user_3NzXlWDjuJWFRxKdQbyrXw9LhMH/uploaded-1798262138405-02k5qczy.jpg",
+              imageSrc: "https://storage.googleapis.com/webild/users/user_3NzXlWDjuJWFRxKdQbyrXw9LhMH/uploaded-1798262138405-02k5qczy.jpg?_wi=1",
               imageAlt: "Daniel Tala Millán junto a Jorge Campos y cuerpo técnico",
               imagePosition: "50% 22%"
             }
@@ -228,7 +228,7 @@ export default function HomePage() {
               subtitle: "Portería · Toluca FC"
             },
             {
-              imageSrc: "https://storage.googleapis.com/webild/users/user_3NzXlWDjuJWFRxKdQbyrXw9LhMH/uploaded-1798262138405-02k5qczy.jpg",
+              imageSrc: "https://storage.googleapis.com/webild/users/user_3NzXlWDjuJWFRxKdQbyrXw9LhMH/uploaded-1798262138405-02k5qczy.jpg?_wi=2",
               imageAlt: "Daniel Tala Millán junto a Jorge Campos y cuerpo técnico",
               imagePosition: "50% 22%",
               title: "Experiencia con porteros de talla mundial",
