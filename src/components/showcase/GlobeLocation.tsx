@@ -1,0 +1,687 @@
+"use client";
+
+import { useEffect, useId, useRef, useState } from "react";
+import * as THREE from "three";
+import { motion, useReducedMotion } from "motion/react";
+import { MapPin } from "lucide-react";
+import { clsx, type ClassValue } from "clsx";
+import { twMerge } from "tailwind-merge";
+import { mountShaderStage } from "@/components/kit/shaderStage";
+import { canUseWebGL } from "@/components/kit/webgl";
+import { useKitMotion } from "@/components/kit/kitMotion";
+import MaskedLineReveal from "@/components/animation/MaskedLineReveal";
+import NickhoRollLabel from "@/components/kit/NickhoRollLabel";
+import { resolveColor } from "./resolveColor";
+import landMask from "./geo/landMask.json";
+
+const cn = (...inputs: ClassValue[]) => twMerge(clsx(inputs));
+
+export type GlobeLocationRow = { label: string; value: string };
+
+export type GlobeLocationItem = {
+  lat: number;
+  lng: number;
+  label: string;
+  title: string;
+  lines?: string[];
+  rows?: GlobeLocationRow[];
+  href?: string;
+};
+
+type GlobeLocationProps = {
+  title?: string;
+  description?: string;
+  locations: GlobeLocationItem[];
+  linkLabel?: string;
+  secondaryLink?: { text: string; href: string };
+  ariaLabel?: string;
+  className?: string;
+};
+
+const GLOBE = 0.78;
+const RAD = Math.PI / 180;
+const CELL = 180 / landMask.length;
+const GOLDEN = Math.PI * (3 - Math.sqrt(5));
+const PULSE = 3.8;
+const FLY_MS = 1150;
+
+const easeInOutCubic = (t: number) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
+
+const wrapAngle = (delta: number) => {
+  let d = delta % (Math.PI * 2);
+  if (d > Math.PI) d -= Math.PI * 2;
+  if (d < -Math.PI) d += Math.PI * 2;
+  return d;
+};
+
+const directionsUrl = (l: GlobeLocationItem) => `https://www.google.com/maps/dir/?api=1&destination=${l.lat},${l.lng}`;
+
+const BALL_VERTEX = `
+uniform vec2 uAspect;
+varying vec2 vAt;
+void main() {
+  vAt = (position.xy * uAspect) / ${GLOBE.toFixed(3)};
+  gl_Position = vec4(position.xy, 0.0, 1.0);
+}`;
+
+const BALL_FRAGMENT = `
+uniform vec3 uSurface, uShade, uAccent;
+uniform float uRadius;
+varying vec2 vAt;
+void main() {
+  float r = length(vAt);
+  vec2 light = normalize(vec2(-0.48, 0.78));
+  float side = dot(vAt / max(r, 0.001), light) * 0.5 + 0.5;
+  float ball = clamp((1.0 - r) * uRadius + 0.5, 0.0, 1.0);
+  float z = sqrt(max(0.0, 1.0 - r * r));
+  vec3 normal = vec3(vAt, z);
+  float lit = dot(normal, normalize(vec3(light * 0.7, 0.85)));
+  vec3 color = mix(uShade, uSurface, smoothstep(-0.35, 0.82, lit));
+  float fresnel = pow(1.0 - z, 2.8);
+  color = mix(color, uAccent, fresnel * (0.28 + 0.5 * side));
+  color += vec3(1.0) * pow(max(0.0, lit), 18.0) * 0.08;
+  float rimLine = exp(-pow((r - 0.996) * 90.0, 2.0)) * 0.55;
+  float air = 1.0 - smoothstep(1.0, 1.24, r);
+  float halo = air * air * (0.12 + 0.32 * side);
+  float grain = (fract(sin(dot(gl_FragCoord.xy, vec2(12.9898, 78.233))) * 43758.5453) - 0.5) / 180.0;
+  float alpha = max(mix(halo, 1.0, ball), rimLine);
+  vec3 haloColor = mix(uAccent * 0.65, uAccent, side);
+  color = mix(haloColor, color, ball) + uAccent * rimLine * 0.65 + grain;
+  gl_FragColor = vec4(color * alpha, alpha);
+}`;
+
+const DOT_VERTEX = `
+attribute vec2 aMark;
+uniform mat3 uTurn;
+uniform vec2 uAspect;
+uniform float uRadius, uDot;
+varying vec3 vNormal;
+varying vec2 vMark;
+varying float vDot, vSize;
+void main() {
+  vNormal = uTurn * position;
+  vMark = aMark;
+  vDot = aMark.x > 0.0 ? uRadius * 0.022 * aMark.x : uDot;
+  vSize = 2.0 * (vDot * (aMark.x > 0.0 ? ${PULSE.toFixed(1)} : 1.0) + 1.0);
+  gl_PointSize = vSize;
+  gl_Position = vNormal.z > 0.0 ? vec4((vNormal.xy * ${GLOBE.toFixed(3)}) / uAspect, 0.0, 1.0) : vec4(2.0, 2.0, 2.0, 1.0);
+}`;
+
+const DOT_FRAGMENT = `
+uniform vec3 uInk, uMarker;
+uniform float uTime;
+varying vec3 vNormal;
+varying vec2 vMark;
+varying float vDot, vSize;
+float disc(vec2 at, float size) {
+  float wide = max(size, 0.6);
+  float thin = max(size * vNormal.z, 0.6);
+  float f = length(at / vec2(thin, wide));
+  float slope = max(length(at / vec2(thin * thin, wide * wide)) / max(f, 0.001), 1.0 / wide);
+  return clamp(0.5 - (f - 1.0) / slope, 0.0, 1.0) * (size * size * vNormal.z) / (wide * thin);
+}
+void main() {
+  vec2 p = (gl_PointCoord - 0.5) * vec2(vSize, -vSize);
+  vec2 dir = normalize(vNormal.xy + vec2(0.00001, 0.0));
+  vec2 at = vec2(dot(p, dir), dot(p, vec2(-dir.y, dir.x)));
+  float edge = smoothstep(0.0, 0.24, vNormal.z);
+  float alpha;
+  vec3 color;
+  if (vMark.x > 0.0) {
+    float wave = fract(uTime * 0.42 + vMark.y);
+    float ring = disc(at, vDot * mix(1.0, ${PULSE.toFixed(1)}, 1.0 - (1.0 - wave) * (1.0 - wave))) * (1.0 - wave) * 0.52;
+    color = uMarker;
+    alpha = max(disc(at, vDot * 0.9), ring) * edge;
+  } else {
+    float lit = dot(vNormal, normalize(vec3(-0.36, 0.6, 0.8)));
+    color = mix(uInk * 0.62, uInk, smoothstep(-0.2, 0.8, lit));
+    alpha = disc(at, vDot) * mix(0.32, 0.88, smoothstep(-0.2, 0.85, lit)) * edge;
+  }
+  if (alpha < 0.004) discard;
+  gl_FragColor = vec4(color * alpha, alpha);
+}`;
+
+const ARC_VERTEX = `
+attribute float aArcAlpha;
+uniform mat3 uTurn;
+uniform vec2 uAspect;
+varying float vDepth;
+varying float vArcAlpha;
+void main() {
+  vec3 rotated = uTurn * position;
+  vDepth = rotated.z;
+  vArcAlpha = aArcAlpha;
+  gl_Position = vec4((rotated.xy * ${GLOBE.toFixed(3)}) / uAspect, 0.0, 1.0);
+}`;
+
+const ARC_FRAGMENT = `
+uniform vec3 uAccent;
+varying float vDepth;
+varying float vArcAlpha;
+void main() {
+  float vis = smoothstep(-0.08, 0.22, vDepth);
+  float alpha = vis * vArcAlpha;
+  if (alpha < 0.01) discard;
+  gl_FragColor = vec4(uAccent * alpha, alpha);
+}`;
+
+const isLand = (lat: number, lng: number) => {
+  const row = Math.min(landMask.length - 1, Math.floor((90 - lat) / CELL));
+  const column = Math.floor((((lng + 180) % 360) + 360) % 360 / CELL);
+  return (parseInt(landMask[row][column >> 2], 16) & (8 >> (column & 3))) > 0;
+};
+
+const toPoint = (lat: number, lng: number): [number, number, number] => [
+  Math.cos(lat) * Math.sin(lng),
+  Math.sin(lat),
+  Math.cos(lat) * Math.cos(lng),
+];
+
+const buildDots = (total: number, locations: GlobeLocationItem[]) => {
+  const position: number[] = [];
+  const mark: number[] = [];
+  const spots = locations.map((loc) => ({ at: toPoint(loc.lat * RAD, loc.lng * RAD), reach: Math.cos(0.024) }));
+  const add = (lat: number, lng: number, size: number, phase: number) => {
+    const at = toPoint(lat, lng);
+    if (!size && spots.some((spot) => spot.at[0] * at[0] + spot.at[1] * at[1] + spot.at[2] * at[2] > spot.reach)) return;
+    position.push(...at);
+    mark.push(size, phase);
+  };
+  for (let i = 0; i < total; i++) {
+    const lat = Math.asin(1 - (2 * (i + 0.5)) / total);
+    const lng = (i * GOLDEN) % (Math.PI * 2);
+    if (isLand(lat / RAD, lng / RAD)) add(lat, lng, 0, 0);
+  }
+  locations.forEach((loc, i) => add(loc.lat * RAD, loc.lng * RAD, 1.0, (i * 0.37) % 1));
+  const geometry = new THREE.BufferGeometry();
+  geometry.setAttribute("position", new THREE.Float32BufferAttribute(position, 3));
+  geometry.setAttribute("aMark", new THREE.Float32BufferAttribute(mark, 2));
+  return geometry;
+};
+
+const buildArcs = (locations: GlobeLocationItem[], originIndex: number) => {
+  const positions: number[] = [];
+  const alphas: number[] = [];
+  const origin = locations[originIndex];
+  if (!origin || locations.length < 2) {
+    const empty = new THREE.BufferGeometry();
+    empty.setAttribute("position", new THREE.Float32BufferAttribute([], 3));
+    empty.setAttribute("aArcAlpha", new THREE.Float32BufferAttribute([], 1));
+    return empty;
+  }
+  const vStart = new THREE.Vector3(...toPoint(origin.lat * RAD, origin.lng * RAD));
+  const segments = 44;
+  locations.forEach((loc, idx) => {
+    if (idx === originIndex) return;
+    const vEnd = new THREE.Vector3(...toPoint(loc.lat * RAD, loc.lng * RAD));
+    const dist = vStart.distanceTo(vEnd);
+    const lift = 0.06 + dist * 0.16;
+    for (let s = 0; s < segments; s++) {
+      const t0 = s / segments;
+      const t1 = (s + 1) / segments;
+      const p0 = vStart.clone().lerp(vEnd, t0).normalize().multiplyScalar(1 + Math.sin(t0 * Math.PI) * lift);
+      const p1 = vStart.clone().lerp(vEnd, t1).normalize().multiplyScalar(1 + Math.sin(t1 * Math.PI) * lift);
+      positions.push(p0.x, p0.y, p0.z, p1.x, p1.y, p1.z);
+      alphas.push(0.28 + Math.sin(t0 * Math.PI) * 0.44, 0.28 + Math.sin(t1 * Math.PI) * 0.44);
+    }
+  });
+  const geometry = new THREE.BufferGeometry();
+  geometry.setAttribute("position", new THREE.Float32BufferAttribute(positions, 3));
+  geometry.setAttribute("aArcAlpha", new THREE.Float32BufferAttribute(alphas, 1));
+  return geometry;
+};
+
+const GlobeLocation = ({
+  title,
+  description,
+  locations,
+  linkLabel = "Cómo llegar",
+  secondaryLink,
+  ariaLabel = "Sedes internacionales",
+  className,
+}: GlobeLocationProps) => {
+  const uid = useId();
+  const reduce = useReducedMotion();
+  const kit = useKitMotion();
+  const wrapRef = useRef<HTMLElement>(null);
+  const stageRef = useRef<HTMLDivElement>(null);
+  const tabsRef = useRef<HTMLDivElement>(null);
+  const pinRefs = useRef<(HTMLButtonElement | null)[]>([]);
+  const activeRef = useRef(0);
+  const flyTriggerRef = useRef<((index: number) => void) | null>(null);
+  const [active, setActive] = useState(0);
+  const [shown, setShown] = useState(0);
+  const [webglOk] = useState(() => (typeof document === "undefined" ? true : canUseWebGL()));
+
+  const count = locations.length;
+  const key = JSON.stringify(locations.map((l) => [l.lat, l.lng, l.title]));
+
+  useEffect(() => {
+    activeRef.current = active;
+    flyTriggerRef.current?.(active);
+  }, [active]);
+
+  useEffect(() => {
+    const host = stageRef.current;
+    if (!host || !webglOk) return;
+    const places: GlobeLocationItem[] = JSON.parse(key);
+    if (!places.length) return;
+    const calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    const read = (value: string) => {
+      const [r, g, b] = resolveColor(host, value);
+      return new THREE.Color(r / 255, g / 255, b / 255);
+    };
+
+    const surface = read("color-mix(in srgb, var(--background) 82%, var(--card))");
+    const shade = read("color-mix(in srgb, var(--background) 96%, black)");
+    const ink = read("color-mix(in srgb, var(--foreground) 88%, var(--accent))");
+    const accent = read("var(--accent)");
+
+    const radius = { value: 1 };
+    const aspect = { value: new THREE.Vector2(1, 1) };
+    const turn = new THREE.Matrix3();
+
+    const ballUniforms = {
+      uAspect: aspect,
+      uRadius: radius,
+      uSurface: { value: surface },
+      uShade: { value: shade },
+      uAccent: { value: accent },
+    };
+    const dotUniforms = {
+      uAspect: aspect,
+      uRadius: radius,
+      uTurn: { value: turn },
+      uDot: { value: 1 },
+      uTime: { value: 0.4 },
+      uInk: { value: ink },
+      uMarker: { value: accent },
+    };
+    const arcUniforms = {
+      uAspect: aspect,
+      uTurn: { value: turn },
+      uAccent: { value: accent },
+    };
+
+    const total = Math.round(THREE.MathUtils.clamp((4 * Math.PI * (Math.max(host.clientWidth, 320) * 0.5 * GLOBE) ** 2) / 38, 16000, 36000));
+    const ballGeometry = new THREE.PlaneGeometry(2, 2);
+    const ballMaterial = new THREE.ShaderMaterial({
+      vertexShader: BALL_VERTEX,
+      fragmentShader: BALL_FRAGMENT,
+      uniforms: ballUniforms,
+      blending: THREE.NoBlending,
+      depthTest: false,
+      depthWrite: false,
+    });
+    const dotGeometry = buildDots(total, places);
+    const dotMaterial = new THREE.ShaderMaterial({
+      vertexShader: DOT_VERTEX,
+      fragmentShader: DOT_FRAGMENT,
+      uniforms: dotUniforms,
+      transparent: true,
+      premultipliedAlpha: true,
+      depthTest: false,
+      depthWrite: false,
+    });
+    let arcGeometry = buildArcs(places, activeRef.current);
+    const arcMaterial = new THREE.ShaderMaterial({
+      vertexShader: ARC_VERTEX,
+      fragmentShader: ARC_FRAGMENT,
+      uniforms: arcUniforms,
+      transparent: true,
+      premultipliedAlpha: true,
+      depthTest: false,
+      depthWrite: false,
+    });
+
+    const ball = new THREE.Mesh(ballGeometry, ballMaterial);
+    const dots = new THREE.Points(dotGeometry, dotMaterial);
+    const arcs = new THREE.LineSegments(arcGeometry, arcMaterial);
+    ball.frustumCulled = false;
+    dots.frustumCulled = false;
+    arcs.frustumCulled = false;
+    dots.renderOrder = 1;
+    arcs.renderOrder = 2;
+
+    const globe = new THREE.Group();
+    globe.add(ball, dots, arcs);
+
+    const placeVectors = places.map((loc) => new THREE.Vector3(...toPoint(loc.lat * RAD, loc.lng * RAD)));
+    const projected = new THREE.Vector3();
+    const tiltTurn = new THREE.Matrix4();
+    const spinTurn = new THREE.Matrix4();
+
+    const initialLoc = places[activeRef.current] ?? places[0];
+    let spin = -initialLoc.lng * RAD;
+    let tilt = initialLoc.lat * RAD;
+    let spinSpeed = 0;
+    let tiltSpeed = 0;
+
+    const fly = {
+      active: false,
+      start: 0,
+      fromSpin: spin,
+      fromTilt: tilt,
+      deltaSpin: 0,
+      deltaTilt: 0,
+    };
+
+    const triggerFly = (index: number) => {
+      const targetLoc = places[index];
+      if (!targetLoc) return;
+      const nextArcs = buildArcs(places, index);
+      arcGeometry.dispose();
+      arcGeometry = nextArcs;
+      arcs.geometry = arcGeometry;
+
+      const targetSpin = -targetLoc.lng * RAD;
+      const targetTilt = THREE.MathUtils.clamp(targetLoc.lat * RAD, -1.15, 1.15);
+      if (calm) {
+        fly.active = false;
+        spin = targetSpin;
+        tilt = targetTilt;
+        spinSpeed = 0;
+        tiltSpeed = 0;
+        return;
+      }
+      fly.active = true;
+      fly.start = performance.now();
+      fly.fromSpin = spin;
+      fly.fromTilt = tilt;
+      fly.deltaSpin = wrapAngle(targetSpin - spin);
+      fly.deltaTilt = targetTilt - tilt;
+      spinSpeed = 0;
+      tiltSpeed = 0;
+    };
+    flyTriggerRef.current = triggerFly;
+
+    // Slight introductory sweep on first mount if motion allowed
+    if (!calm) {
+      spin -= 0.55;
+      tilt = THREE.MathUtils.clamp(tilt - 0.14, -1.1, 1.1);
+      triggerFly(activeRef.current);
+    }
+
+    const drag = { id: -1, x: 0, y: 0, at: 0 };
+    const down = (event: PointerEvent) => {
+      if (drag.id >= 0 || event.button !== 0) return;
+      if ((event.target as HTMLElement | null)?.closest("button")) return;
+      Object.assign(drag, { id: event.pointerId, x: event.clientX, y: event.clientY, at: event.timeStamp });
+      host.setPointerCapture(event.pointerId);
+      fly.active = false;
+      spinSpeed = 0;
+      tiltSpeed = 0;
+    };
+    const move = (event: PointerEvent) => {
+      if (event.pointerId !== drag.id) return;
+      const reach = Math.max(1, Math.min(host.clientWidth, host.clientHeight) * 0.5 * GLOBE);
+      const x = (event.clientX - drag.x) / reach;
+      const y = (event.clientY - drag.y) / reach;
+      const gap = Math.max(0.004, (event.timeStamp - drag.at) / 1000);
+      spin += x;
+      tilt = THREE.MathUtils.clamp(tilt + y, -1.15, 1.15);
+      spinSpeed = THREE.MathUtils.lerp(spinSpeed, THREE.MathUtils.clamp(x / gap, -6, 6), 0.4);
+      tiltSpeed = THREE.MathUtils.lerp(tiltSpeed, THREE.MathUtils.clamp(y / gap, -4, 4), 0.4);
+      Object.assign(drag, { x: event.clientX, y: event.clientY, at: event.timeStamp });
+    };
+    const up = (event: PointerEvent) => {
+      if (event.pointerId !== drag.id) return;
+      drag.id = -1;
+      if (calm || event.timeStamp - drag.at > 80) {
+        spinSpeed = 0;
+        tiltSpeed = 0;
+      }
+    };
+
+    host.addEventListener("pointerdown", down);
+    host.addEventListener("pointermove", move);
+    host.addEventListener("pointerup", up);
+    host.addEventListener("pointercancel", up);
+
+    const maxRatio = Math.min(2, Math.max(1, 2200 / Math.max(1, host.clientWidth)));
+    const stop = mountShaderStage(host, globe, maxRatio, ({ delta, width, height, ratio }) => {
+      if (fly.active) {
+        const progress = Math.min(1, (performance.now() - fly.start) / FLY_MS);
+        const eased = easeInOutCubic(progress);
+        spin = fly.fromSpin + fly.deltaSpin * eased;
+        tilt = fly.fromTilt + fly.deltaTilt * eased;
+        if (progress >= 1) fly.active = false;
+      } else if (drag.id < 0) {
+        spin += spinSpeed * delta;
+        tilt = THREE.MathUtils.clamp(tilt + tiltSpeed * delta, -1.15, 1.15);
+        const dragDecay = Math.exp(-delta * 3.4);
+        spinSpeed *= dragDecay;
+        tiltSpeed *= dragDecay;
+      }
+
+      if (!calm) dotUniforms.uTime.value += delta;
+
+      const minDim = Math.max(1, Math.min(width, height));
+      aspect.value.set(width / minDim, height / minDim);
+      const rPx = minDim * 0.5 * GLOBE;
+      radius.value = rPx * ratio;
+      dotUniforms.uDot.value = radius.value * Math.sqrt((4 * Math.PI) / total) * 0.28;
+      turn.setFromMatrix4(tiltTurn.makeRotationX(tilt).multiply(spinTurn.makeRotationY(spin)));
+
+      placeVectors.forEach((vec, i) => {
+        const el = pinRefs.current[i];
+        if (!el) return;
+        projected.copy(vec).applyMatrix3(turn);
+        const visible = projected.z > 0.04;
+        const px = width * 0.5 + projected.x * rPx;
+        const py = height * 0.5 - projected.y * rPx;
+        el.style.transform = `translate3d(${px.toFixed(1)}px, ${py.toFixed(1)}px, 0) translate(-50%, -50%) scale(${visible ? (i === activeRef.current ? 1 : 0.92) : 0.5})`;
+        el.style.opacity = visible ? (projected.z > 0.2 ? "1" : String(Math.max(0, (projected.z - 0.04) / 0.16))) : "0";
+        el.style.pointerEvents = visible ? "auto" : "none";
+        el.style.zIndex = i === activeRef.current ? "25" : "20";
+      });
+    });
+
+    return () => {
+      flyTriggerRef.current = null;
+      stop?.();
+      host.removeEventListener("pointerdown", down);
+      host.removeEventListener("pointermove", move);
+      host.removeEventListener("pointerup", up);
+      host.removeEventListener("pointercancel", up);
+      ballGeometry.dispose();
+      ballMaterial.dispose();
+      dotGeometry.dispose();
+      dotMaterial.dispose();
+      arcGeometry.dispose();
+      arcMaterial.dispose();
+    };
+  }, [key, webglOk]);
+
+  useEffect(() => {
+    if (active === shown) return;
+    const t = window.setTimeout(() => setShown(active), 180);
+    return () => window.clearTimeout(t);
+  }, [active, shown]);
+
+  const onTabKey = (e: React.KeyboardEvent) => {
+    const step = e.key === "ArrowRight" ? 1 : e.key === "ArrowLeft" ? -1 : 0;
+    if (!step) return;
+    e.preventDefault();
+    const next = (active + step + count) % count;
+    setActive(next);
+    (tabsRef.current?.children[next] as HTMLElement | undefined)?.focus();
+  };
+
+  const current = locations[shown] ?? locations[0];
+  if (!current) return null;
+
+  return (
+    <section ref={wrapRef} aria-label={ariaLabel} className={cn("relative overflow-hidden py-[var(--section-space)] text-foreground", className)}>
+      <div className="mx-auto flex w-[var(--container)] flex-col gap-[clamp(2.5rem,5vw,4rem)]">
+        {(title || description) && (
+          <div className="mx-auto flex max-w-[46rem] flex-col items-center gap-[1rem] text-center">
+            {title && (
+              <MaskedLineReveal
+                tag="h2"
+                text={title}
+                from="110%"
+                duration={0.6}
+                stagger={0.04}
+                ease={[0.16, 1, 0.3, 1]}
+                className="text-balance text-center text-[length:var(--text-h1)] leading-[1.1] text-white [overflow-wrap:anywhere]"
+              />
+            )}
+            {description && (
+              <motion.p
+                initial={reduce ? false : { opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, margin: "0px 0px -10% 0px" }}
+                transition={{ duration: 0.7, ease: kit.ease, delay: 0.1 }}
+                className="max-w-[38rem] text-pretty text-[length:var(--text-body)] leading-[1.5] text-muted-foreground"
+              >
+                {description}
+              </motion.p>
+            )}
+          </div>
+        )}
+
+        <motion.div
+          initial={reduce ? false : { opacity: 0, y: kit.distance }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, margin: "0px 0px -10% 0px" }}
+          transition={{ duration: 0.8, ease: kit.ease }}
+          className="glass-panel flex w-full flex-col overflow-hidden text-foreground min-[992px]:grid min-[992px]:min-h-[min(82svh,44rem)] min-[992px]:grid-cols-[5fr_7fr]"
+        >
+          <div className="flex flex-col items-start gap-[clamp(1.75rem,3vw,2.5rem)] p-[clamp(1.5rem,3.4vw,3rem)]">
+            {count > 1 && (
+              <div
+                ref={tabsRef}
+                role="tablist"
+                aria-label={ariaLabel}
+                onKeyDown={onTabKey}
+                className="flex w-full flex-wrap gap-1.5 rounded-[var(--radius-card)] border border-white/15 bg-black/45 p-1.5 backdrop-blur-xl"
+              >
+                {locations.map((l, i) => (
+                  <button
+                    key={`${l.title}-${i}`}
+                    type="button"
+                    role="tab"
+                    id={`${uid}-tab-${i}`}
+                    aria-selected={i === active}
+                    aria-controls={`${uid}-panel`}
+                    tabIndex={i === active ? 0 : -1}
+                    onClick={() => setActive(i)}
+                    className="cursor-pointer rounded-full px-3 py-1.5 text-[length:var(--text-small)] font-medium leading-none text-muted-foreground transition-[background-color,color,box-shadow] duration-300 hover:text-white aria-selected:bg-accent aria-selected:text-accent-foreground aria-selected:shadow-[0_0_16px_rgba(57,255,20,0.65)]"
+                  >
+                    {l.title}
+                  </button>
+                ))}
+              </div>
+            )}
+
+            <div
+              id={`${uid}-panel`}
+              role={count > 1 ? "tabpanel" : undefined}
+              aria-labelledby={count > 1 ? `${uid}-tab-${active}` : undefined}
+              aria-live="polite"
+              className={cn(
+                "my-auto flex w-full flex-col items-start transition-opacity duration-200",
+                active === shown ? "opacity-100" : "opacity-0",
+              )}
+            >
+              <p className="inline-flex w-fit items-center rounded-full border border-accent/35 bg-accent/10 px-3 py-1 text-[length:var(--text-small)] leading-[1.2] text-accent backdrop-blur-md">
+                {current.label}
+              </p>
+              <h3 className="neon-text-glow mt-4 text-balance text-[length:var(--text-h3)] leading-[1.05] text-white [overflow-wrap:anywhere]">
+                {current.title}
+              </h3>
+              {!!current.lines?.length && (
+                <div className="mt-4 flex flex-col gap-1">
+                  {current.lines.map((line) => (
+                    <p key={line} className="text-pretty text-[length:var(--text-body)] leading-[1.5] text-muted-foreground">
+                      {line}
+                    </p>
+                  ))}
+                </div>
+              )}
+              {!!current.rows?.length && (
+                <dl className="mt-7 grid w-full grid-cols-[6rem_minmax(0,1fr)] gap-x-5 gap-y-3 border-t border-white/15 pt-6 text-[length:var(--text-small)]">
+                  {current.rows.map((r) => (
+                    <div key={r.label} className="contents">
+                      <dt className="text-muted-foreground">{r.label}</dt>
+                      <dd className="min-w-0 break-words text-white">{r.value}</dd>
+                    </div>
+                  ))}
+                </dl>
+              )}
+            </div>
+
+            <div className="flex w-full flex-wrap items-center gap-3 pt-2">
+              <a
+                href={current.href ?? directionsUrl(current)}
+                target="_blank"
+                rel="noreferrer"
+                className="btn-primary group"
+              >
+                <NickhoRollLabel text={linkLabel} />
+                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                  <path d="M7 17 17 7M8 7h9v9" />
+                </svg>
+              </a>
+              {secondaryLink && (
+                <a
+                  href={secondaryLink.href}
+                  {...(secondaryLink.href.startsWith("http") ? { target: "_blank", rel: "noreferrer" } : {})}
+                  className="btn-secondary group"
+                >
+                  <NickhoRollLabel text={secondaryLink.text} />
+                </a>
+              )}
+            </div>
+          </div>
+
+          <div className="relative aspect-square w-full overflow-hidden border-t border-white/15 bg-[radial-gradient(circle_at_50%_50%,rgba(57,255,20,0.18)_0%,rgba(57,255,20,0.04)_44%,rgba(0,0,0,0.45)_76%)] min-[992px]:aspect-auto min-[992px]:h-full min-[992px]:border-l min-[992px]:border-t-0">
+            <div
+              ref={stageRef}
+              role="img"
+              aria-label={ariaLabel}
+              className="relative size-full cursor-grab select-none touch-pan-y active:cursor-grabbing"
+            >
+              {!webglOk && (
+                <div className="absolute inset-0 flex items-center justify-center p-10">
+                  <div className="glass-orb relative size-[min(78%,24rem)] opacity-90" />
+                </div>
+              )}
+
+              {locations.map((loc, i) => {
+                const isSelected = i === active;
+                return (
+                  <button
+                    key={`${loc.title}-${i}`}
+                    ref={(node) => {
+                      pinRefs.current[i] = node;
+                    }}
+                    type="button"
+                    aria-label={loc.title}
+                    aria-pressed={isSelected}
+                    data-active={String(isSelected)}
+                    onClick={() => setActive(i)}
+                    className={cn(
+                      "absolute left-0 top-0 grid cursor-pointer place-items-center rounded-full border transition-[width,height,background-color,color,box-shadow,border-color,opacity] duration-300",
+                      isSelected
+                        ? "size-10 border-white/75 bg-accent text-accent-foreground shadow-[0_0_26px_rgba(57,255,20,0.95),0_0_0_6px_rgba(57,255,20,0.22)]"
+                        : "size-6 border-accent/65 bg-black/70 text-accent/90 shadow-[0_0_12px_rgba(57,255,20,0.45)] backdrop-blur-md hover:border-white/70 hover:bg-accent hover:text-accent-foreground",
+                    )}
+                    style={{ opacity: 0, pointerEvents: "none" }}
+                  >
+                    <MapPin aria-hidden="true" className={isSelected ? "size-4.5" : "size-3"} strokeWidth={2.2} />
+                  </button>
+                );
+              })}
+            </div>
+            <div className="pointer-events-none absolute inset-0 z-10 shadow-[inset_0_0_80px_rgba(0,0,0,0.55)]" aria-hidden="true" />
+          </div>
+        </motion.div>
+      </div>
+    </section>
+  );
+};
+
+export default GlobeLocation;
