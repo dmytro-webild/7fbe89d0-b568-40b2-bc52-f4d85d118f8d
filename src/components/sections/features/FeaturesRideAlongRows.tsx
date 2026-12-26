@@ -55,7 +55,11 @@ const FeaturesRideAlongRows = ({ title, items, viewText = "View", ariaLabel, cla
                   className="glass-card group text-white"
                 >
                   {item.href ? (
-                    <a href={item.href} className="block">
+                    <a
+                      href={item.href}
+                      {...(item.href.startsWith("http") ? { target: "_blank", rel: "noreferrer" } : {})}
+                      className="block"
+                    >
                       {body}
                     </a>
                   ) : (

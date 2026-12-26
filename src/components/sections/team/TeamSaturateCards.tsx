@@ -60,7 +60,7 @@ const Portrait = ({ item, index, columns, canHover }: PortraitProps) => {
           loading="lazy"
           decoding="async"
           className={cn(
-            "absolute inset-0 size-full object-cover transition-[filter,transform] duration-[500ms] ease-[cubic-bezier(0.33,1,0.68,1)]",
+            "absolute inset-0 size-full object-cover object-top transition-[filter,transform] duration-[500ms] ease-[cubic-bezier(0.33,1,0.68,1)]",
             lit ? "brightness-100 saturate-100" : "brightness-[0.92] saturate-0",
             canHover && "group-hover:scale-[1.03] group-hover:brightness-100 group-hover:saturate-100",
           )}

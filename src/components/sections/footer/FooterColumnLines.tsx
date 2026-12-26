@@ -67,7 +67,11 @@ const FooterColumnLines = ({ brand, logoSrc, columns, credit, legalLinks = [], a
                   <ul className="mt-[clamp(1.25rem,2.5vw,1.75rem)] flex flex-col gap-[clamp(0.75rem,1.4vw,1rem)]">
                     {column.links.map((link, j) => (
                       <li key={`${j}-${link.text}`}>
-                        <a href={link.href} className="group inline-flex max-w-full text-[length:var(--text-small)] leading-[1.4] text-muted-foreground transition-colors duration-300 hover:text-accent">
+                        <a
+                          href={link.href}
+                          {...(link.href.startsWith("http") ? { target: "_blank", rel: "noreferrer" } : {})}
+                          className="group inline-flex max-w-full text-[length:var(--text-small)] leading-[1.4] text-muted-foreground transition-colors duration-300 hover:text-accent"
+                        >
                           <NickhoRollLabel text={link.text} className="max-w-full" />
                         </a>
                       </li>
@@ -91,7 +95,12 @@ const FooterColumnLines = ({ brand, logoSrc, columns, credit, legalLinks = [], a
             {legalLinks.length > 0 && (
               <div className="flex flex-wrap gap-x-[1.5rem] gap-y-[0.5rem]">
                 {legalLinks.map((link, i) => (
-                  <a key={`${i}-${link.text}`} href={link.href} className="group inline-flex text-[length:var(--text-small)] leading-[1.4] text-muted-foreground transition-colors duration-300 hover:text-accent">
+                  <a
+                    key={`${i}-${link.text}`}
+                    href={link.href}
+                    {...(link.href.startsWith("http") ? { target: "_blank", rel: "noreferrer" } : {})}
+                    className="group inline-flex text-[length:var(--text-small)] leading-[1.4] text-muted-foreground transition-colors duration-300 hover:text-accent"
+                  >
                     <NickhoRollLabel text={link.text} />
                   </a>
                 ))}
