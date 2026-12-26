@@ -94,10 +94,10 @@ const DirectionalListHover = ({
         )}
 
         <div className="glass-panel overflow-hidden">
-          <div className={cn("hidden grid-cols-[1.2fr_1.4fr_auto] items-center gap-[1rem] border-b border-white/15 px-[clamp(1.25rem,3vw,2.5rem)] py-4 md:grid", hideHeaders && "hidden")}>
+          <div className={cn("hidden grid-cols-[1.2fr_1.4fr_15rem] items-center gap-[1rem] border-b border-white/15 px-[clamp(1.25rem,3vw,2.5rem)] py-4 md:grid", hideHeaders && "hidden")}>
             <p className="m-0 text-[length:var(--text-small)] font-bold uppercase tracking-[0.12em] text-accent">{headers[0]}</p>
             <p className="m-0 text-[length:var(--text-small)] font-bold uppercase tracking-[0.12em] text-accent">{headers[1]}</p>
-            <p className="m-0 min-w-[7rem] text-right text-[length:var(--text-small)] font-bold uppercase tracking-[0.12em] text-accent">{headers[2]}</p>
+            <p className="m-0 text-right text-[length:var(--text-small)] font-bold uppercase tracking-[0.12em] text-accent">{headers[2]}</p>
           </div>
           <ul className="flex flex-col">
             {items.map((item, i) => {
@@ -107,14 +107,14 @@ const DirectionalListHover = ({
                     aria-hidden="true"
                     className="pointer-events-none absolute inset-0 bg-accent shadow-[inset_0_0_24px_rgba(255,255,255,0.45)] will-change-transform [transform:translateY(-100%)] [transition:transform_0.45s_cubic-bezier(0.16,1,0.3,1)] motion-reduce:[transition:none]"
                   />
-                  <div className="relative z-[1] grid w-full grid-cols-1 items-center gap-2 md:grid-cols-[1.2fr_1.4fr_auto] md:gap-[1rem]">
+                  <div className="relative z-[1] grid w-full grid-cols-1 items-center gap-2 md:grid-cols-[1.2fr_1.4fr_15rem] md:gap-[1rem]">
                     <p className="m-0 font-[family-name:var(--font-heading)] text-[length:var(--text-h3)] uppercase leading-[1.1] text-white transition-colors duration-300 group-hover:text-black">
                       {item.stage}
                     </p>
                     <p className="m-0 text-[length:var(--text-body)] font-medium text-muted-foreground transition-colors duration-300 group-hover:text-black/90">
                       {item.club}
                     </p>
-                    <p className="m-0 inline-flex w-fit items-center rounded-full border border-accent/40 bg-accent/10 px-3 py-1 text-[length:var(--text-small)] font-bold uppercase tracking-[0.06em] text-accent tabular-nums transition-colors duration-300 group-hover:border-black/40 group-hover:bg-black/15 group-hover:text-black md:ml-auto md:min-w-[7rem] md:justify-center">
+                    <p className="m-0 inline-flex w-fit max-w-full items-center rounded-full border border-accent/40 bg-accent/10 px-3 py-1 text-[length:var(--text-small)] font-bold uppercase leading-snug tracking-[0.06em] text-accent tabular-nums transition-colors duration-300 group-hover:border-black/40 group-hover:bg-black/15 group-hover:text-black md:ml-auto md:min-w-[7rem] md:justify-center md:text-center">
                       {item.period}
                     </p>
                   </div>
