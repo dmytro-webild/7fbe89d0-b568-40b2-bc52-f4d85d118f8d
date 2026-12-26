@@ -1,13 +1,12 @@
 "use client";
 
-import { useEffect, useId, useRef, useState } from "react";
+import { useCallback, useEffect, useId, useRef, useState } from "react";
 import * as THREE from "three";
 import { motion, useReducedMotion } from "motion/react";
 import { MapPin } from "lucide-react";
 import { clsx, type ClassValue } from "clsx";
 import { twMerge } from "tailwind-merge";
-import { mountShaderStage } from "@/components/kit/shaderStage";
-import { canUseWebGL } from "@/components/kit/webgl";
+import { canUseWebGL, createRenderer, releaseRenderer } from "@/components/kit/webgl";
 import { useKitMotion } from "@/components/kit/kitMotion";
 import MaskedLineReveal from "@/components/animation/MaskedLineReveal";
 import NickhoRollLabel from "@/components/kit/NickhoRollLabel";
@@ -43,7 +42,9 @@ const RAD = Math.PI / 180;
 const CELL = 180 / landMask.length;
 const GOLDEN = Math.PI * (3 - Math.sqrt(5));
 const PULSE = 3.8;
-const FLY_MS = 1150;
+const FLY_MS = 1050;
+const FLY_MS_CALM = 600;
+const MAX_TILT = 1.15;
 
 const easeInOutCubic = (t: number) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
 
@@ -58,9 +59,10 @@ const directionsUrl = (l: GlobeLocationItem) => `https://www.google.com/maps/dir
 
 const BALL_VERTEX = `
 uniform vec2 uAspect;
+uniform float uScale;
 varying vec2 vAt;
 void main() {
-  vAt = (position.xy * uAspect) / ${GLOBE.toFixed(3)};
+  vAt = (position.xy * uAspect) / (${GLOBE.toFixed(3)} * uScale);
   gl_Position = vec4(position.xy, 0.0, 1.0);
 }`;
 
@@ -91,21 +93,42 @@ void main() {
   gl_FragColor = vec4(color * alpha, alpha);
 }`;
 
+const GRID_VERTEX = `
+uniform mat3 uTurn;
+uniform vec2 uAspect;
+uniform float uScale;
+varying float vDepth;
+void main() {
+  vec3 rotated = uTurn * position;
+  vDepth = rotated.z;
+  gl_Position = vec4((rotated.xy * ${GLOBE.toFixed(3)} * uScale) / uAspect, 0.0, 1.0);
+}`;
+
+const GRID_FRAGMENT = `
+uniform vec3 uAccent;
+varying float vDepth;
+void main() {
+  float vis = smoothstep(-0.05, 0.35, vDepth);
+  float alpha = vis * 0.16;
+  if (alpha < 0.004) discard;
+  gl_FragColor = vec4(uAccent * alpha, alpha);
+}`;
+
 const DOT_VERTEX = `
 attribute vec2 aMark;
 uniform mat3 uTurn;
 uniform vec2 uAspect;
-uniform float uRadius, uDot;
+uniform float uRadius, uDot, uScale;
 varying vec3 vNormal;
 varying vec2 vMark;
 varying float vDot, vSize;
 void main() {
   vNormal = uTurn * position;
   vMark = aMark;
-  vDot = aMark.x > 0.0 ? uRadius * 0.015 * aMark.x : uDot;
+  vDot = aMark.x > 0.0 ? uRadius * 0.016 * aMark.x : uDot;
   vSize = 2.0 * (vDot * (aMark.x > 0.0 ? ${PULSE.toFixed(1)} : 1.0) + 1.0);
   gl_PointSize = vSize;
-  gl_Position = vNormal.z > 0.0 ? vec4((vNormal.xy * ${GLOBE.toFixed(3)}) / uAspect, 0.0, 1.0) : vec4(2.0, 2.0, 2.0, 1.0);
+  gl_Position = vNormal.z > 0.0 ? vec4((vNormal.xy * ${GLOBE.toFixed(3)} * uScale) / uAspect, 0.0, 1.0) : vec4(2.0, 2.0, 2.0, 1.0);
 }`;
 
 const DOT_FRAGMENT = `
@@ -131,14 +154,14 @@ void main() {
   float alpha;
   vec3 color;
   if (vMark.x > 0.0) {
-    float wave = fract(uTime * 0.42 + vMark.y);
-    float ring = disc(at, vDot * mix(1.0, ${PULSE.toFixed(1)}, 1.0 - (1.0 - wave) * (1.0 - wave))) * (1.0 - wave) * 0.58;
+    float wave = fract(uTime * 0.48 + vMark.y);
+    float ring = disc(at, vDot * mix(1.0, ${PULSE.toFixed(1)}, 1.0 - (1.0 - wave) * (1.0 - wave))) * (1.0 - wave) * 0.62;
     color = uMarker;
-    alpha = max(disc(at, vDot * 0.9), ring) * edge;
+    alpha = max(disc(at, vDot * 0.92), ring) * edge;
   } else {
     float lit = dot(vNormal, normalize(vec3(-0.36, 0.6, 0.8)));
     color = mix(uInk * 0.62, uInk, smoothstep(-0.2, 0.8, lit));
-    alpha = disc(at, vDot) * mix(0.32, 0.88, smoothstep(-0.2, 0.85, lit)) * edge;
+    alpha = disc(at, vDot) * mix(0.32, 0.9, smoothstep(-0.2, 0.85, lit)) * edge;
   }
   if (alpha < 0.004) discard;
   gl_FragColor = vec4(color * alpha, alpha);
@@ -148,13 +171,14 @@ const ARC_VERTEX = `
 attribute float aArcAlpha;
 uniform mat3 uTurn;
 uniform vec2 uAspect;
+uniform float uScale;
 varying float vDepth;
 varying float vArcAlpha;
 void main() {
   vec3 rotated = uTurn * position;
   vDepth = rotated.z;
   vArcAlpha = aArcAlpha;
-  gl_Position = vec4((rotated.xy * ${GLOBE.toFixed(3)}) / uAspect, 0.0, 1.0);
+  gl_Position = vec4((rotated.xy * ${GLOBE.toFixed(3)} * uScale) / uAspect, 0.0, 1.0);
 }`;
 
 const ARC_FRAGMENT = `
@@ -180,6 +204,16 @@ const toPoint = (lat: number, lng: number): [number, number, number] => [
   Math.cos(lat) * Math.cos(lng),
 ];
 
+const buildLandPoints = (total: number) => {
+  const out: [number, number, number][] = [];
+  for (let i = 0; i < total; i++) {
+    const lat = Math.asin(1 - (2 * (i + 0.5)) / total);
+    const lng = (i * GOLDEN) % (Math.PI * 2);
+    if (isLand(lat / RAD, lng / RAD)) out.push(toPoint(lat, lng));
+  }
+  return out;
+};
+
 const buildDots = (total: number, locations: GlobeLocationItem[]) => {
   const position: number[] = [];
   const mark: number[] = [];
@@ -202,7 +236,39 @@ const buildDots = (total: number, locations: GlobeLocationItem[]) => {
   return geometry;
 };
 
-const buildArcs = (locations: GlobeLocationItem[], originIndex: number) => {
+const buildGraticule = () => {
+  const positions: number[] = [];
+  const step = 30;
+  const segs = 72;
+  for (let latDeg = -60; latDeg <= 60; latDeg += step) {
+    const lat = latDeg * RAD;
+    for (let s = 0; s < segs; s++) {
+      const lng0 = (s / segs) * Math.PI * 2;
+      const lng1 = ((s + 1) / segs) * Math.PI * 2;
+      positions.push(...toPoint(lat, lng0), ...toPoint(lat, lng1));
+    }
+  }
+  for (let lngDeg = 0; lngDeg < 180; lngDeg += step) {
+    const lng = lngDeg * RAD;
+    for (let s = 0; s < segs; s++) {
+      const a0 = (s / segs) * Math.PI * 2;
+      const a1 = ((s + 1) / segs) * Math.PI * 2;
+      positions.push(
+        Math.cos(a0) * Math.sin(lng),
+        Math.sin(a0),
+        Math.cos(a0) * Math.cos(lng),
+        Math.cos(a1) * Math.sin(lng),
+        Math.sin(a1),
+        Math.cos(a1) * Math.cos(lng),
+      );
+    }
+  }
+  const geometry = new THREE.BufferGeometry();
+  geometry.setAttribute("position", new THREE.Float32BufferAttribute(positions, 3));
+  return geometry;
+};
+
+const buildArcs = (locations: GlobeLocationItem[], originIndex: number, prevIndex: number) => {
   const positions: number[] = [];
   const alphas: number[] = [];
   const origin = locations[originIndex];
@@ -213,25 +279,32 @@ const buildArcs = (locations: GlobeLocationItem[], originIndex: number) => {
     return empty;
   }
   const vStart = new THREE.Vector3(...toPoint(origin.lat * RAD, origin.lng * RAD));
-  const segments = 44;
+  const segments = 48;
   locations.forEach((loc, idx) => {
     if (idx === originIndex) return;
     const vEnd = new THREE.Vector3(...toPoint(loc.lat * RAD, loc.lng * RAD));
     const dist = vStart.distanceTo(vEnd);
     const lift = 0.06 + dist * 0.16;
+    const isRoute = idx === prevIndex;
+    const baseA = isRoute ? 0.5 : 0.24;
+    const peakA = isRoute ? 0.5 : 0.42;
     for (let s = 0; s < segments; s++) {
       const t0 = s / segments;
       const t1 = (s + 1) / segments;
       const p0 = vStart.clone().lerp(vEnd, t0).normalize().multiplyScalar(1 + Math.sin(t0 * Math.PI) * lift);
       const p1 = vStart.clone().lerp(vEnd, t1).normalize().multiplyScalar(1 + Math.sin(t1 * Math.PI) * lift);
       positions.push(p0.x, p0.y, p0.z, p1.x, p1.y, p1.z);
-      alphas.push(0.28 + Math.sin(t0 * Math.PI) * 0.44, 0.28 + Math.sin(t1 * Math.PI) * 0.44);
+      alphas.push(baseA + Math.sin(t0 * Math.PI) * peakA, baseA + Math.sin(t1 * Math.PI) * peakA);
     }
   });
   const geometry = new THREE.BufferGeometry();
   geometry.setAttribute("position", new THREE.Float32BufferAttribute(positions, 3));
   geometry.setAttribute("aArcAlpha", new THREE.Float32BufferAttribute(alphas, 1));
   return geometry;
+};
+
+type GlobeController = {
+  flyTo: (index: number, immediate?: boolean) => void;
 };
 
 const GlobeLocation = ({
@@ -251,163 +324,152 @@ const GlobeLocation = ({
   const tabsRef = useRef<HTMLDivElement>(null);
   const pinRefs = useRef<(HTMLButtonElement | null)[]>([]);
   const activeRef = useRef(0);
-  const flyTriggerRef = useRef<((index: number) => void) | null>(null);
+  const prevRef = useRef(0);
+  const controllerRef = useRef<GlobeController | null>(null);
   const [active, setActive] = useState(0);
   const [shown, setShown] = useState(0);
-  const [webglOk] = useState(() => (typeof document === "undefined" ? true : canUseWebGL()));
+  const [mode, setMode] = useState<"webgl" | "canvas2d">(() =>
+    typeof document !== "undefined" && !canUseWebGL() ? "canvas2d" : "webgl",
+  );
 
   const count = locations.length;
   const key = JSON.stringify(locations.map((l) => [l.lat, l.lng, l.title]));
 
-  useEffect(() => {
-    activeRef.current = active;
-    flyTriggerRef.current?.(active);
-  }, [active]);
+  const selectLocation = useCallback((index: number) => {
+    const clamped = Math.max(0, Math.min(locations.length - 1, index));
+    if (clamped !== activeRef.current) {
+      prevRef.current = activeRef.current;
+      activeRef.current = clamped;
+      setActive(clamped);
+    }
+    controllerRef.current?.flyTo(clamped, false);
+  }, [locations.length]);
 
   useEffect(() => {
     const host = stageRef.current;
-    if (!host || !webglOk) return;
+    if (!host) return;
     const places: GlobeLocationItem[] = JSON.parse(key);
     if (!places.length) return;
     const calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-    const read = (value: string) => {
-      const [r, g, b] = resolveColor(host, value);
-      return new THREE.Color(r / 255, g / 255, b / 255);
-    };
-
-    const surface = read("color-mix(in srgb, var(--card) 78%, var(--accent) 22%)");
-    const shade = read("color-mix(in srgb, var(--background) 88%, var(--card) 12%)");
-    const ink = read("color-mix(in srgb, var(--foreground) 90%, var(--accent) 10%)");
-    const accent = read("var(--accent)");
-
-    const radius = { value: 1 };
-    const aspect = { value: new THREE.Vector2(1, 1) };
-    const turn = new THREE.Matrix3();
-
-    const ballUniforms = {
-      uAspect: aspect,
-      uRadius: radius,
-      uSurface: { value: surface },
-      uShade: { value: shade },
-      uAccent: { value: accent },
-    };
-    const dotUniforms = {
-      uAspect: aspect,
-      uRadius: radius,
-      uTurn: { value: turn },
-      uDot: { value: 1 },
-      uTime: { value: 0.4 },
-      uInk: { value: ink },
-      uMarker: { value: accent },
-    };
-    const arcUniforms = {
-      uAspect: aspect,
-      uTurn: { value: turn },
-      uAccent: { value: accent },
-    };
-
-    const total = Math.round(THREE.MathUtils.clamp((4 * Math.PI * (Math.max(host.clientWidth, 320) * 0.5 * GLOBE) ** 2) / 38, 16000, 36000));
-    const ballGeometry = new THREE.PlaneGeometry(2, 2);
-    const ballMaterial = new THREE.ShaderMaterial({
-      vertexShader: BALL_VERTEX,
-      fragmentShader: BALL_FRAGMENT,
-      uniforms: ballUniforms,
-      blending: THREE.NoBlending,
-      depthTest: false,
-      depthWrite: false,
-    });
-    const dotGeometry = buildDots(total, places);
-    const dotMaterial = new THREE.ShaderMaterial({
-      vertexShader: DOT_VERTEX,
-      fragmentShader: DOT_FRAGMENT,
-      uniforms: dotUniforms,
-      transparent: true,
-      premultipliedAlpha: true,
-      depthTest: false,
-      depthWrite: false,
-    });
-    let arcGeometry = buildArcs(places, activeRef.current);
-    const arcMaterial = new THREE.ShaderMaterial({
-      vertexShader: ARC_VERTEX,
-      fragmentShader: ARC_FRAGMENT,
-      uniforms: arcUniforms,
-      transparent: true,
-      premultipliedAlpha: true,
-      depthTest: false,
-      depthWrite: false,
-    });
-
-    const ball = new THREE.Mesh(ballGeometry, ballMaterial);
-    const dots = new THREE.Points(dotGeometry, dotMaterial);
-    const arcs = new THREE.LineSegments(arcGeometry, arcMaterial);
-    ball.frustumCulled = false;
-    dots.frustumCulled = false;
-    arcs.frustumCulled = false;
-    dots.renderOrder = 1;
-    arcs.renderOrder = 2;
-
-    const globe = new THREE.Group();
-    globe.add(ball, dots, arcs);
+    const readRgba = (value: string) => resolveColor(host, value);
+    const surfaceRgba = readRgba("color-mix(in srgb, var(--card) 78%, var(--accent) 22%)");
+    const shadeRgba = readRgba("color-mix(in srgb, var(--background) 88%, var(--card) 12%)");
+    const inkRgba = readRgba("color-mix(in srgb, var(--foreground) 90%, var(--accent) 10%)");
+    const accentRgba = readRgba("var(--accent)");
 
     const placeVectors = places.map((loc) => new THREE.Vector3(...toPoint(loc.lat * RAD, loc.lng * RAD)));
     const projected = new THREE.Vector3();
     const tiltTurn = new THREE.Matrix4();
     const spinTurn = new THREE.Matrix4();
+    const turn = new THREE.Matrix3();
 
-    const initialLoc = places[activeRef.current] ?? places[0];
-    let spin = -initialLoc.lng * RAD;
-    let tilt = initialLoc.lat * RAD;
+    const startLoc = places[activeRef.current] ?? places[0];
+    let spin = -startLoc.lng * RAD;
+    let tilt = THREE.MathUtils.clamp(startLoc.lat * RAD, -MAX_TILT, MAX_TILT);
     let spinSpeed = 0;
     let tiltSpeed = 0;
+    let scalePulse = 1;
+    let animTime = 0.4;
+    let width = Math.max(1, host.clientWidth);
+    let height = Math.max(1, host.clientHeight);
+    let inView = true;
+    let rafId = 0;
+    let last = performance.now();
+    let disposed = false;
 
     const fly = {
       active: false,
       start: 0,
+      duration: FLY_MS,
       fromSpin: spin,
       fromTilt: tilt,
       deltaSpin: 0,
       deltaTilt: 0,
+      arcDistance: 0,
     };
 
-    const triggerFly = (index: number) => {
+    const drag = { id: -1, x: 0, y: 0, at: 0 };
+
+    const updatePins = (rPx: number) => {
+      placeVectors.forEach((vec, i) => {
+        const el = pinRefs.current[i];
+        if (!el) return;
+        projected.copy(vec).applyMatrix3(turn);
+        const isSelected = i === activeRef.current;
+        const visible = projected.z > 0.02;
+        const px = width * 0.5 + projected.x * rPx;
+        const py = height * 0.5 - projected.y * rPx;
+        const scale = visible ? (isSelected ? 1 : 0.9) : 0.5;
+        el.style.transform = `translate3d(${px.toFixed(1)}px, ${py.toFixed(1)}px, 0) translate(-50%, -50%) scale(${scale})`;
+        el.style.opacity = visible ? (projected.z > 0.18 ? "1" : String(Math.max(0, (projected.z - 0.02) / 0.16))) : "0";
+        el.style.pointerEvents = visible ? "auto" : "none";
+        el.style.zIndex = isSelected ? "25" : "20";
+      });
+    };
+
+    const stepMotion = (now: number) => {
+      const delta = Math.min(0.05, Math.max(0.001, (now - last) / 1000));
+      last = now;
+
+      if (fly.active) {
+        const progress = Math.min(1, (now - fly.start) / fly.duration);
+        const eased = easeInOutCubic(progress);
+        spin = fly.fromSpin + fly.deltaSpin * eased;
+        tilt = THREE.MathUtils.clamp(fly.fromTilt + fly.deltaTilt * eased, -MAX_TILT, MAX_TILT);
+        const bump = Math.sin(progress * Math.PI);
+        scalePulse = 1 + bump * Math.min(0.06, 0.02 + fly.arcDistance * 0.03);
+        if (progress >= 1) {
+          fly.active = false;
+          scalePulse = 1;
+        }
+      } else {
+        scalePulse = 1;
+        if (drag.id < 0) {
+          spin += spinSpeed * delta;
+          tilt = THREE.MathUtils.clamp(tilt + tiltSpeed * delta, -MAX_TILT, MAX_TILT);
+          const decay = Math.exp(-delta * 3.4);
+          spinSpeed *= decay;
+          tiltSpeed *= decay;
+        }
+      }
+
+      if (!calm) animTime += delta;
+      turn.setFromMatrix4(tiltTurn.makeRotationX(tilt).multiply(spinTurn.makeRotationY(spin)));
+      return delta;
+    };
+
+    const beginFly = (index: number, immediate: boolean, onArcsChange?: (idx: number, prev: number) => void) => {
       const targetLoc = places[index];
       if (!targetLoc) return;
-      const nextArcs = buildArcs(places, index);
-      arcGeometry.dispose();
-      arcGeometry = nextArcs;
-      arcs.geometry = arcGeometry;
+      onArcsChange?.(index, prevRef.current);
 
       const targetSpin = -targetLoc.lng * RAD;
-      const targetTilt = THREE.MathUtils.clamp(targetLoc.lat * RAD, -1.15, 1.15);
-      if (calm) {
+      const targetTilt = THREE.MathUtils.clamp(targetLoc.lat * RAD, -MAX_TILT, MAX_TILT);
+      spinSpeed = 0;
+      tiltSpeed = 0;
+
+      if (immediate) {
         fly.active = false;
         spin = targetSpin;
         tilt = targetTilt;
-        spinSpeed = 0;
-        tiltSpeed = 0;
+        scalePulse = 1;
         return;
       }
+
+      const dSpin = wrapAngle(targetSpin - spin);
+      const dTilt = targetTilt - tilt;
       fly.active = true;
       fly.start = performance.now();
+      fly.duration = calm ? FLY_MS_CALM : FLY_MS;
       fly.fromSpin = spin;
       fly.fromTilt = tilt;
-      fly.deltaSpin = wrapAngle(targetSpin - spin);
-      fly.deltaTilt = targetTilt - tilt;
-      spinSpeed = 0;
-      tiltSpeed = 0;
+      fly.deltaSpin = dSpin;
+      fly.deltaTilt = dTilt;
+      fly.arcDistance = Math.hypot(dSpin, dTilt);
     };
-    flyTriggerRef.current = triggerFly;
 
-    // Slight introductory sweep on first mount if motion allowed
-    if (!calm) {
-      spin -= 0.55;
-      tilt = THREE.MathUtils.clamp(tilt - 0.14, -1.1, 1.1);
-      triggerFly(activeRef.current);
-    }
-
-    const drag = { id: -1, x: 0, y: 0, at: 0 };
-    const down = (event: PointerEvent) => {
+    const onDown = (event: PointerEvent) => {
       if (drag.id >= 0 || event.button !== 0) return;
       if ((event.target as HTMLElement | null)?.closest("button")) return;
       Object.assign(drag, { id: event.pointerId, x: event.clientX, y: event.clientY, at: event.timeStamp });
@@ -417,22 +479,24 @@ const GlobeLocation = ({
         // Ignore synthetic or canceled pointer capture attempts
       }
       fly.active = false;
+      scalePulse = 1;
       spinSpeed = 0;
       tiltSpeed = 0;
     };
-    const move = (event: PointerEvent) => {
+    const onMove = (event: PointerEvent) => {
       if (event.pointerId !== drag.id) return;
       const reach = Math.max(1, Math.min(host.clientWidth, host.clientHeight) * 0.5 * GLOBE);
-      const x = (event.clientX - drag.x) / reach;
-      const y = (event.clientY - drag.y) / reach;
+      const dx = (event.clientX - drag.x) / reach;
+      const dy = (event.clientY - drag.y) / reach;
       const gap = Math.max(0.004, (event.timeStamp - drag.at) / 1000);
-      spin += x;
-      tilt = THREE.MathUtils.clamp(tilt + y, -1.15, 1.15);
-      spinSpeed = THREE.MathUtils.lerp(spinSpeed, THREE.MathUtils.clamp(x / gap, -6, 6), 0.4);
-      tiltSpeed = THREE.MathUtils.lerp(tiltSpeed, THREE.MathUtils.clamp(y / gap, -4, 4), 0.4);
+      spin += dx;
+      tilt = THREE.MathUtils.clamp(tilt + dy, -MAX_TILT, MAX_TILT);
+      spinSpeed = THREE.MathUtils.lerp(spinSpeed, THREE.MathUtils.clamp(dx / gap, -6, 6), 0.4);
+      tiltSpeed = THREE.MathUtils.lerp(tiltSpeed, THREE.MathUtils.clamp(dy / gap, -4, 4), 0.4);
       Object.assign(drag, { x: event.clientX, y: event.clientY, at: event.timeStamp });
+      scheduleFrame();
     };
-    const up = (event: PointerEvent) => {
+    const onUp = (event: PointerEvent) => {
       if (event.pointerId !== drag.id) return;
       drag.id = -1;
       if (calm || event.timeStamp - drag.at > 80) {
@@ -440,72 +504,420 @@ const GlobeLocation = ({
         tiltSpeed = 0;
       }
     };
-    const lost = () => {
+    const onLost = () => {
       drag.id = -1;
     };
 
-    host.addEventListener("pointerdown", down);
-    host.addEventListener("pointermove", move);
-    host.addEventListener("pointerup", up);
-    host.addEventListener("pointercancel", up);
-    host.addEventListener("lostpointercapture", lost);
+    host.addEventListener("pointerdown", onDown);
+    host.addEventListener("pointermove", onMove);
+    host.addEventListener("pointerup", onUp);
+    host.addEventListener("pointercancel", onUp);
+    host.addEventListener("lostpointercapture", onLost);
 
-    const maxRatio = Math.min(2, Math.max(1, 2200 / Math.max(1, host.clientWidth)));
-    const stop = mountShaderStage(host, globe, maxRatio, ({ delta, width, height, ratio }) => {
-      if (width < 2 || height < 2) return;
-      if (fly.active) {
-        const progress = Math.min(1, (performance.now() - fly.start) / FLY_MS);
-        const eased = easeInOutCubic(progress);
-        spin = fly.fromSpin + fly.deltaSpin * eased;
-        tilt = fly.fromTilt + fly.deltaTilt * eased;
-        if (progress >= 1) fly.active = false;
-      } else if (drag.id < 0) {
-        spin += spinSpeed * delta;
-        tilt = THREE.MathUtils.clamp(tilt + tiltSpeed * delta, -1.15, 1.15);
-        const dragDecay = Math.exp(-delta * 3.4);
-        spinSpeed *= dragDecay;
-        tiltSpeed *= dragDecay;
+    let renderFrame = () => {};
+    let cleanupRenderer = () => {};
+    let onContextLost: ((e: Event) => void) | null = null;
+
+    const scheduleFrame = () => {
+      if (disposed || rafId) return;
+      last = performance.now();
+      rafId = requestAnimationFrame(loop);
+    };
+
+    const loop = (now: number) => {
+      rafId = 0;
+      if (disposed) return;
+      stepMotion(now);
+      renderFrame();
+      const needsMore = inView || fly.active || drag.id >= 0 || Math.hypot(spinSpeed, tiltSpeed) > 0.005;
+      if (needsMore) {
+        rafId = requestAnimationFrame(loop);
       }
+    };
 
-      if (!calm) dotUniforms.uTime.value += delta;
+    const renderer = mode === "webgl" ? createRenderer({ alpha: true, antialias: true, powerPreference: "high-performance" }) : null;
 
-      const minDim = Math.max(1, Math.min(width, height));
-      aspect.value.set(width / minDim, height / minDim);
-      const rPx = minDim * 0.5 * GLOBE;
-      radius.value = rPx * ratio;
-      dotUniforms.uDot.value = radius.value * Math.sqrt((4 * Math.PI) / total) * 0.28;
-      turn.setFromMatrix4(tiltTurn.makeRotationX(tilt).multiply(spinTurn.makeRotationY(spin)));
+    if (renderer) {
+      const canvas = renderer.domElement;
+      canvas.style.cssText = "position:absolute;inset:0;width:100%;height:100%;display:block";
+      host.appendChild(canvas);
 
-      placeVectors.forEach((vec, i) => {
-        const el = pinRefs.current[i];
-        if (!el) return;
-        projected.copy(vec).applyMatrix3(turn);
-        const visible = projected.z > 0.04;
-        const px = width * 0.5 + projected.x * rPx;
-        const py = height * 0.5 - projected.y * rPx;
-        el.style.transform = `translate3d(${px.toFixed(1)}px, ${py.toFixed(1)}px, 0) translate(-50%, -50%) scale(${visible ? (i === activeRef.current ? 1 : 0.92) : 0.5})`;
-        el.style.opacity = visible ? (projected.z > 0.2 ? "1" : String(Math.max(0, (projected.z - 0.04) / 0.16))) : "0";
-        el.style.pointerEvents = visible ? "auto" : "none";
-        el.style.zIndex = i === activeRef.current ? "25" : "20";
+      const maxRatio = Math.min(2, Math.max(1, 2200 / Math.max(1, host.clientWidth)));
+      const ratio = Math.min(window.devicePixelRatio || 1, maxRatio);
+
+      const scene = new THREE.Scene();
+      const camera = new THREE.Camera();
+
+      const surface = new THREE.Color(surfaceRgba[0] / 255, surfaceRgba[1] / 255, surfaceRgba[2] / 255);
+      const shade = new THREE.Color(shadeRgba[0] / 255, shadeRgba[1] / 255, shadeRgba[2] / 255);
+      const ink = new THREE.Color(inkRgba[0] / 255, inkRgba[1] / 255, inkRgba[2] / 255);
+      const accent = new THREE.Color(accentRgba[0] / 255, accentRgba[1] / 255, accentRgba[2] / 255);
+
+      const radius = { value: 1 };
+      const scaleUniform = { value: 1 };
+      const aspect = { value: new THREE.Vector2(1, 1) };
+
+      const ballUniforms = {
+        uAspect: aspect,
+        uScale: scaleUniform,
+        uRadius: radius,
+        uSurface: { value: surface },
+        uShade: { value: shade },
+        uAccent: { value: accent },
+      };
+      const gridUniforms = {
+        uAspect: aspect,
+        uScale: scaleUniform,
+        uTurn: { value: turn },
+        uAccent: { value: accent },
+      };
+      const dotUniforms = {
+        uAspect: aspect,
+        uScale: scaleUniform,
+        uRadius: radius,
+        uTurn: { value: turn },
+        uDot: { value: 1 },
+        uTime: { value: animTime },
+        uInk: { value: ink },
+        uMarker: { value: accent },
+      };
+      const arcUniforms = {
+        uAspect: aspect,
+        uScale: scaleUniform,
+        uTurn: { value: turn },
+        uAccent: { value: accent },
+      };
+
+      const total = Math.round(THREE.MathUtils.clamp((4 * Math.PI * (Math.max(host.clientWidth, 320) * 0.5 * GLOBE) ** 2) / 38, 16000, 34000));
+      const ballGeometry = new THREE.PlaneGeometry(2, 2);
+      const ballMaterial = new THREE.ShaderMaterial({
+        vertexShader: BALL_VERTEX,
+        fragmentShader: BALL_FRAGMENT,
+        uniforms: ballUniforms,
+        blending: THREE.NoBlending,
+        depthTest: false,
+        depthWrite: false,
       });
+      const gridGeometry = buildGraticule();
+      const gridMaterial = new THREE.ShaderMaterial({
+        vertexShader: GRID_VERTEX,
+        fragmentShader: GRID_FRAGMENT,
+        uniforms: gridUniforms,
+        transparent: true,
+        premultipliedAlpha: true,
+        depthTest: false,
+        depthWrite: false,
+      });
+      const dotGeometry = buildDots(total, places);
+      const dotMaterial = new THREE.ShaderMaterial({
+        vertexShader: DOT_VERTEX,
+        fragmentShader: DOT_FRAGMENT,
+        uniforms: dotUniforms,
+        transparent: true,
+        premultipliedAlpha: true,
+        depthTest: false,
+        depthWrite: false,
+      });
+      let arcGeometry = buildArcs(places, activeRef.current, prevRef.current);
+      const arcMaterial = new THREE.ShaderMaterial({
+        vertexShader: ARC_VERTEX,
+        fragmentShader: ARC_FRAGMENT,
+        uniforms: arcUniforms,
+        transparent: true,
+        premultipliedAlpha: true,
+        depthTest: false,
+        depthWrite: false,
+      });
+
+      const ball = new THREE.Mesh(ballGeometry, ballMaterial);
+      const grid = new THREE.LineSegments(gridGeometry, gridMaterial);
+      const dots = new THREE.Points(dotGeometry, dotMaterial);
+      const arcs = new THREE.LineSegments(arcGeometry, arcMaterial);
+      ball.frustumCulled = false;
+      grid.frustumCulled = false;
+      dots.frustumCulled = false;
+      arcs.frustumCulled = false;
+      grid.renderOrder = 1;
+      dots.renderOrder = 2;
+      arcs.renderOrder = 3;
+      scene.add(ball, grid, dots, arcs);
+
+      const resize = () => {
+        width = Math.max(1, host.clientWidth);
+        height = Math.max(1, host.clientHeight);
+        renderer.setPixelRatio(ratio);
+        renderer.setSize(width, height, false);
+        renderFrame();
+      };
+
+      renderFrame = () => {
+        if (width < 2 || height < 2) return;
+        const minDim = Math.max(1, Math.min(width, height));
+        aspect.value.set(width / minDim, height / minDim);
+        scaleUniform.value = scalePulse;
+        const rPx = minDim * 0.5 * GLOBE * scalePulse;
+        radius.value = rPx * ratio;
+        dotUniforms.uDot.value = radius.value * Math.sqrt((4 * Math.PI) / total) * 0.28;
+        dotUniforms.uTime.value = animTime;
+        renderer.render(scene, camera);
+        updatePins(rPx);
+      };
+
+      onContextLost = (event: Event) => {
+        event.preventDefault();
+        setMode("canvas2d");
+      };
+      canvas.addEventListener("webglcontextlost", onContextLost, false);
+
+      controllerRef.current = {
+        flyTo: (index: number, immediate = false) => {
+          beginFly(index, immediate, (idx, prev) => {
+            const nextArcs = buildArcs(places, idx, prev);
+            arcGeometry.dispose();
+            arcGeometry = nextArcs;
+            arcs.geometry = arcGeometry;
+          });
+          stepMotion(performance.now());
+          renderFrame();
+          scheduleFrame();
+        },
+      };
+
+      const sizes = new ResizeObserver(resize);
+      sizes.observe(host);
+      resize();
+
+      cleanupRenderer = () => {
+        sizes.disconnect();
+        if (onContextLost) canvas.removeEventListener("webglcontextlost", onContextLost);
+        ballGeometry.dispose();
+        ballMaterial.dispose();
+        gridGeometry.dispose();
+        gridMaterial.dispose();
+        dotGeometry.dispose();
+        dotMaterial.dispose();
+        arcGeometry.dispose();
+        arcMaterial.dispose();
+        releaseRenderer(renderer);
+        canvas.remove();
+      };
+    } else {
+      // Canvas 2D orthographic 3D globe fallback so the globe always renders and rotates smoothly
+      const canvas = document.createElement("canvas");
+      canvas.style.cssText = "position:absolute;inset:0;width:100%;height:100%;display:block";
+      host.appendChild(canvas);
+      const ctx = canvas.getContext("2d");
+      const landPoints = buildLandPoints(6500);
+      const vec = new THREE.Vector3();
+      const vEnd = new THREE.Vector3();
+      const vMid = new THREE.Vector3();
+
+      const accentHex = `rgb(${accentRgba[0]}, ${accentRgba[1]}, ${accentRgba[2]})`;
+      const surfaceHex = `rgb(${surfaceRgba[0]}, ${surfaceRgba[1]}, ${surfaceRgba[2]})`;
+      const shadeHex = `rgb(${shadeRgba[0]}, ${shadeRgba[1]}, ${shadeRgba[2]})`;
+      const inkHex = `${inkRgba[0]}, ${inkRgba[1]}, ${inkRgba[2]}`;
+      const accentRgb = `${accentRgba[0]}, ${accentRgba[1]}, ${accentRgba[2]}`;
+
+      const resize = () => {
+        width = Math.max(1, host.clientWidth);
+        height = Math.max(1, host.clientHeight);
+        const dpr = Math.min(2, window.devicePixelRatio || 1);
+        canvas.width = Math.round(width * dpr);
+        canvas.height = Math.round(height * dpr);
+        ctx?.setTransform(dpr, 0, 0, dpr, 0, 0);
+        renderFrame();
+      };
+
+      renderFrame = () => {
+        if (!ctx || width < 2 || height < 2) return;
+        ctx.clearRect(0, 0, width, height);
+        const cx = width * 0.5;
+        const cy = height * 0.5;
+        const rPx = Math.min(width, height) * 0.5 * GLOBE * scalePulse;
+
+        // Ambient halo
+        const halo = ctx.createRadialGradient(cx - rPx * 0.2, cy - rPx * 0.25, rPx * 0.55, cx, cy, rPx * 1.25);
+        halo.addColorStop(0, `rgba(${accentRgb}, 0.22)`);
+        halo.addColorStop(0.65, `rgba(${accentRgb}, 0.08)`);
+        halo.addColorStop(1, "rgba(0,0,0,0)");
+        ctx.fillStyle = halo;
+        ctx.beginPath();
+        ctx.arc(cx, cy, rPx * 1.25, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Sphere fill
+        const sphere = ctx.createRadialGradient(cx - rPx * 0.35, cy - rPx * 0.38, rPx * 0.1, cx, cy, rPx);
+        sphere.addColorStop(0, surfaceHex);
+        sphere.addColorStop(0.7, shadeHex);
+        sphere.addColorStop(1, `rgba(${accentRgb}, 0.32)`);
+        ctx.fillStyle = sphere;
+        ctx.beginPath();
+        ctx.arc(cx, cy, rPx, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Rim stroke
+        ctx.strokeStyle = `rgba(${accentRgb}, 0.55)`;
+        ctx.lineWidth = 1.4;
+        ctx.stroke();
+
+        // Graticule meridians and parallels
+        ctx.strokeStyle = `rgba(${accentRgb}, 0.16)`;
+        ctx.lineWidth = 0.8;
+        for (let latDeg = -60; latDeg <= 60; latDeg += 30) {
+          const lat = latDeg * RAD;
+          let drawing = false;
+          ctx.beginPath();
+          for (let s = 0; s <= 64; s++) {
+            const lng = (s / 64) * Math.PI * 2;
+            vec.set(...toPoint(lat, lng)).applyMatrix3(turn);
+            if (vec.z > 0) {
+              const px = cx + vec.x * rPx;
+              const py = cy - vec.y * rPx;
+              if (!drawing) {
+                ctx.moveTo(px, py);
+                drawing = true;
+              } else {
+                ctx.lineTo(px, py);
+              }
+            } else {
+              drawing = false;
+            }
+          }
+          ctx.stroke();
+        }
+        for (let lngDeg = 0; lngDeg < 180; lngDeg += 30) {
+          const lng = lngDeg * RAD;
+          let drawing = false;
+          ctx.beginPath();
+          for (let s = 0; s <= 64; s++) {
+            const a = (s / 64) * Math.PI * 2;
+            vec.set(Math.cos(a) * Math.sin(lng), Math.sin(a), Math.cos(a) * Math.cos(lng)).applyMatrix3(turn);
+            if (vec.z > 0) {
+              const px = cx + vec.x * rPx;
+              const py = cy - vec.y * rPx;
+              if (!drawing) {
+                ctx.moveTo(px, py);
+                drawing = true;
+              } else {
+                ctx.lineTo(px, py);
+              }
+            } else {
+              drawing = false;
+            }
+          }
+          ctx.stroke();
+        }
+
+        // Land dots
+        for (let i = 0; i < landPoints.length; i++) {
+          vec.set(landPoints[i][0], landPoints[i][1], landPoints[i][2]).applyMatrix3(turn);
+          if (vec.z <= 0.02) continue;
+          const alpha = 0.25 + vec.z * 0.65;
+          ctx.fillStyle = `rgba(${inkHex}, ${alpha.toFixed(2)})`;
+          ctx.fillRect(cx + vec.x * rPx - 1, cy - vec.y * rPx - 1, 2, 2);
+        }
+
+        // Arcs from active location
+        const origin = places[activeRef.current];
+        if (origin) {
+          const start = new THREE.Vector3(...toPoint(origin.lat * RAD, origin.lng * RAD));
+          places.forEach((loc, idx) => {
+            if (idx === activeRef.current) return;
+            vEnd.set(...toPoint(loc.lat * RAD, loc.lng * RAD));
+            const lift = 0.06 + start.distanceTo(vEnd) * 0.16;
+            const isRoute = idx === prevRef.current;
+            ctx.strokeStyle = isRoute ? `rgba(${accentRgb}, 0.85)` : `rgba(${accentRgb}, 0.42)`;
+            ctx.lineWidth = isRoute ? 1.8 : 1.1;
+            let drawing = false;
+            ctx.beginPath();
+            for (let s = 0; s <= 32; s++) {
+              const t = s / 32;
+              vMid.copy(start).lerp(vEnd, t).normalize().multiplyScalar(1 + Math.sin(t * Math.PI) * lift).applyMatrix3(turn);
+              if (vMid.z > -0.04) {
+                const px = cx + vMid.x * rPx;
+                const py = cy - vMid.y * rPx;
+                if (!drawing) {
+                  ctx.moveTo(px, py);
+                  drawing = true;
+                } else {
+                  ctx.lineTo(px, py);
+                }
+              } else {
+                drawing = false;
+              }
+            }
+            ctx.stroke();
+          });
+        }
+
+        // Pulsing rings on visible locations
+        places.forEach((_, idx) => {
+          vec.copy(placeVectors[idx]).applyMatrix3(turn);
+          if (vec.z <= 0.02) return;
+          const wave = (animTime * 0.48 + idx * 0.37) % 1;
+          const px = cx + vec.x * rPx;
+          const py = cy - vec.y * rPx;
+          ctx.strokeStyle = `rgba(${accentRgb}, ${(1 - wave) * 0.65})`;
+          ctx.lineWidth = 1.4;
+          ctx.beginPath();
+          ctx.arc(px, py, 5 + wave * 18, 0, Math.PI * 2);
+          ctx.stroke();
+          ctx.fillStyle = accentHex;
+          ctx.beginPath();
+          ctx.arc(px, py, idx === activeRef.current ? 4.5 : 3, 0, Math.PI * 2);
+          ctx.fill();
+        });
+
+        updatePins(rPx);
+      };
+
+      controllerRef.current = {
+        flyTo: (index: number, immediate = false) => {
+          beginFly(index, immediate);
+          stepMotion(performance.now());
+          renderFrame();
+          scheduleFrame();
+        },
+      };
+
+      const sizes = new ResizeObserver(resize);
+      sizes.observe(host);
+      resize();
+
+      cleanupRenderer = () => {
+        sizes.disconnect();
+        canvas.remove();
+      };
+    }
+
+    const observer = new IntersectionObserver(([entry]) => {
+      inView = entry.isIntersecting;
+      if (inView) scheduleFrame();
     });
+    observer.observe(host);
+
+    if (!calm) {
+      spin -= 0.55;
+      tilt = THREE.MathUtils.clamp(tilt - 0.14, -MAX_TILT, MAX_TILT);
+      controllerRef.current?.flyTo(activeRef.current, false);
+    } else {
+      controllerRef.current?.flyTo(activeRef.current, true);
+    }
+    scheduleFrame();
 
     return () => {
-      flyTriggerRef.current = null;
-      stop?.();
-      host.removeEventListener("pointerdown", down);
-      host.removeEventListener("pointermove", move);
-      host.removeEventListener("pointerup", up);
-      host.removeEventListener("pointercancel", up);
-      host.removeEventListener("lostpointercapture", lost);
-      ballGeometry.dispose();
-      ballMaterial.dispose();
-      dotGeometry.dispose();
-      dotMaterial.dispose();
-      arcGeometry.dispose();
-      arcMaterial.dispose();
+      disposed = true;
+      cancelAnimationFrame(rafId);
+      observer.disconnect();
+      controllerRef.current = null;
+      host.removeEventListener("pointerdown", onDown);
+      host.removeEventListener("pointermove", onMove);
+      host.removeEventListener("pointerup", onUp);
+      host.removeEventListener("pointercancel", onUp);
+      host.removeEventListener("lostpointercapture", onLost);
+      cleanupRenderer();
     };
-  }, [key, webglOk]);
+  }, [key, mode]);
 
   useEffect(() => {
     if (active === shown) return;
@@ -518,7 +930,7 @@ const GlobeLocation = ({
     if (!step) return;
     e.preventDefault();
     const next = (active + step + count) % count;
-    setActive(next);
+    selectLocation(next);
     (tabsRef.current?.children[next] as HTMLElement | undefined)?.focus();
   };
 
@@ -580,7 +992,7 @@ const GlobeLocation = ({
                     aria-selected={i === active}
                     aria-controls={`${uid}-panel`}
                     tabIndex={i === active ? 0 : -1}
-                    onClick={() => setActive(i)}
+                    onClick={() => selectLocation(i)}
                     className="cursor-pointer rounded-full px-3 py-1.5 text-[length:var(--text-small)] font-medium leading-none text-muted-foreground transition-[background-color,color,box-shadow] duration-300 hover:text-white aria-selected:bg-accent aria-selected:text-accent-foreground aria-selected:shadow-[0_0_16px_rgba(57,255,20,0.65)]"
                   >
                     {l.title}
@@ -650,19 +1062,13 @@ const GlobeLocation = ({
             </div>
           </div>
 
-          <div className="relative aspect-square w-full overflow-hidden border-t border-white/15 bg-[radial-gradient(circle_at_50%_50%,rgba(57,255,20,0.18)_0%,rgba(57,255,20,0.04)_44%,rgba(0,0,0,0.45)_76%)] min-[992px]:aspect-auto min-[992px]:h-full min-[992px]:border-l min-[992px]:border-t-0">
+          <div className="relative aspect-square min-h-[22rem] w-full overflow-hidden border-t border-white/15 bg-[radial-gradient(circle_at_50%_50%,rgba(57,255,20,0.18)_0%,rgba(57,255,20,0.04)_44%,rgba(0,0,0,0.45)_76%)] min-[992px]:aspect-auto min-[992px]:h-full min-[992px]:min-h-[min(82svh,44rem)] min-[992px]:border-l min-[992px]:border-t-0">
             <div
               ref={stageRef}
               role="img"
               aria-label={ariaLabel}
               className="relative size-full cursor-grab select-none touch-pan-y active:cursor-grabbing"
             >
-              {!webglOk && (
-                <div className="absolute inset-0 flex items-center justify-center p-10">
-                  <div className="glass-orb relative size-[min(78%,24rem)] opacity-90" />
-                </div>
-              )}
-
               {locations.map((loc, i) => {
                 const isSelected = i === active;
                 return (
@@ -675,7 +1081,7 @@ const GlobeLocation = ({
                     aria-label={loc.title}
                     aria-pressed={isSelected}
                     data-active={String(isSelected)}
-                    onClick={() => setActive(i)}
+                    onClick={() => selectLocation(i)}
                     className={cn(
                       "absolute left-0 top-0 grid cursor-pointer place-items-center rounded-full border transition-[width,height,background-color,color,box-shadow,border-color] duration-300",
                       isSelected
