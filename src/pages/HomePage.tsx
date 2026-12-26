@@ -151,6 +151,13 @@ export default function HomePage() {
               imageSrc: "https://storage.googleapis.com/webild/users/user_3NzXlWDjuJWFRxKdQbyrXw9LhMH/uploaded-1798261250732-n1ymdhod.jpg?_wi=1",
               imageAlt: "Daniel Tala Millán junto a un guardameta del Toluca FC frente a la portería",
               imagePosition: "50% 60%"
+            },
+            {
+              title: "Experiencia con porteros de talla mundial",
+              role: "Como Jorge Campos y Ochoa",
+              imageSrc: "https://storage.googleapis.com/webild/users/user_3NzXlWDjuJWFRxKdQbyrXw9LhMH/uploaded-1798262138405-02k5qczy.jpg",
+              imageAlt: "Daniel Tala Millán junto a Jorge Campos y cuerpo técnico",
+              imagePosition: "50% 22%"
             }
           ]}
         />
@@ -219,6 +226,13 @@ export default function HomePage() {
               imagePosition: "50% 60%",
               title: "Entrenador de Porteros Toluca FC",
               subtitle: "Portería · Toluca FC"
+            },
+            {
+              imageSrc: "https://storage.googleapis.com/webild/users/user_3NzXlWDjuJWFRxKdQbyrXw9LhMH/uploaded-1798262138405-02k5qczy.jpg",
+              imageAlt: "Daniel Tala Millán junto a Jorge Campos y cuerpo técnico",
+              imagePosition: "50% 22%",
+              title: "Experiencia con porteros de talla mundial",
+              subtitle: "Como Jorge Campos y Ochoa"
             }
           ]}
         />
