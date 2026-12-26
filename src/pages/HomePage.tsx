@@ -27,6 +27,11 @@ export default function HomePage() {
           imageAlt="Daniel Tala Millán sosteniendo la medalla de campeón de la Liga MX"
           primaryButton={{ text: "Trayectoria", href: "#trayectoria" }}
           secondaryButton={{ text: "Sedes", href: "#sedes" }}
+          trainingBanner={{
+            text: "Entrena conmigo 1 a 1",
+            ctaText: "Ir a sesiones",
+            href: "#entrena"
+          }}
           loader={false}
           ariaLabel="Daniel Tala Millán, portero profesional"
         />
