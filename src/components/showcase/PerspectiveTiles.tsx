@@ -34,7 +34,7 @@ const PerspectiveTiles = ({
   moveDuration = 1.6,
   pauseDuration = 0.85,
   tilt = 8,
-  ariaLabel = "Legado",
+  ariaLabel = "Referentes",
   className,
 }: PerspectiveTilesProps) => {
   const bleedRef = useRef<HTMLDivElement>(null);
