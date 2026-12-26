@@ -158,6 +158,13 @@ export default function HomePage() {
               imageSrc: "https://storage.googleapis.com/webild/users/user_3NzXlWDjuJWFRxKdQbyrXw9LhMH/uploaded-1798262138405-02k5qczy.jpg?_wi=1",
               imageAlt: "Daniel Tala Millán junto a Jorge Campos y cuerpo técnico",
               imagePosition: "50% 22%"
+            },
+            {
+              title: "Vivencias con la élite",
+              role: "Memo Ochoa",
+              imageSrc: "https://storage.googleapis.com/webild/users/user_3NzXlWDjuJWFRxKdQbyrXw9LhMH/uploaded-1798262305314-vjdz7kra.jpg",
+              imageAlt: "Daniel Tala Millán en entrenamiento junto a Memo Ochoa en Club América",
+              imagePosition: "50% 18%"
             }
           ]}
         />
@@ -233,6 +240,13 @@ export default function HomePage() {
               imagePosition: "50% 22%",
               title: "Experiencia con porteros de talla mundial",
               subtitle: "Como Jorge Campos y Ochoa"
+            },
+            {
+              imageSrc: "https://storage.googleapis.com/webild/users/user_3NzXlWDjuJWFRxKdQbyrXw9LhMH/uploaded-1798262305314-vjdz7kra.jpg",
+              imageAlt: "Daniel Tala Millán en entrenamiento junto a Memo Ochoa en Club América",
+              imagePosition: "50% 18%",
+              title: "Vivencias con la élite",
+              subtitle: "Memo Ochoa"
             }
           ]}
         />
