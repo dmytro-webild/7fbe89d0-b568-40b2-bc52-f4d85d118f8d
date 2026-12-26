@@ -24,45 +24,53 @@ export default function Layout() {
       </div>
       <header data-webild-section="Header">
         <NavbarYellowTile
-          brand="Elite Keepers"
+          brand="Tala Millán"
           navItems={[
             {
               name: "Inicio",
               href: "#home"
             },
             {
-              name: "Filosofía",
-              href: "#statement-highlight-quote-1"
+              name: "Biografía",
+              href: "#biografia"
             },
             {
-              name: "Servicios",
-              href: "#services"
+              name: "Trayectoria",
+              href: "#trayectoria"
             },
             {
-              name: "Entrenadores",
-              href: "#team-saturate-cards"
+              name: "Legado",
+              href: "#legado"
             },
             {
               name: "Galería",
               href: "#galeria"
             },
             {
-              name: "Preguntas",
-              href: "#faq-highlight-rows"
+              name: "Citas",
+              href: "#citas"
+            },
+            {
+              name: "Ficha",
+              href: "#preguntas"
             }
           ]}
           cta={{
-            text: "Únete Ahora »",
-            href: "#cta-checker-flag-1"
+            text: "Instagram »",
+            href: "#contacto"
           }}
           socials={[
             {
               text: "Instagram",
-              href: "#"
+              href: "https://www.instagram.com/talamillans/"
             },
             {
-              text: "YouTube",
-              href: "#"
+              text: "Millán Academy",
+              href: "https://millanacademy.com"
+            },
+            {
+              text: "AS México",
+              href: "https://mexico.as.com/futbol/futbol-mexicano/tala-millan-el-portero-tricampeon-con-america-que-dejo-el-futbol-para-convertirse-en-empresario-internacional-f202605-n/"
             }
           ]}
         />
@@ -72,51 +80,59 @@ export default function Layout() {
       </main>
       <footer data-webild-section="Footer" data-section="footer">
         <FooterColumnLines
-          brand="Elite Keepers"
+          brand="Daniel «Tala» Millán"
           columns={[
             {
-              title: "Academia",
+              title: "Sitio",
               links: [
                 {
                   text: "Inicio",
                   href: "#home"
                 },
                 {
-                  text: "Filosofía",
-                  href: "#statement-highlight-quote-1"
+                  text: "Biografía",
+                  href: "#biografia"
                 },
                 {
-                  text: "Servicios",
-                  href: "#services"
+                  text: "Trayectoria",
+                  href: "#trayectoria"
                 },
                 {
-                  text: "Entrenadores",
-                  href: "#team-saturate-cards"
+                  text: "Legado",
+                  href: "#legado"
                 },
                 {
                   text: "Galería",
                   href: "#galeria"
                 },
                 {
-                  text: "Contacto",
-                  href: "#cta-checker-flag-1"
+                  text: "En sus palabras",
+                  href: "#citas"
+                },
+                {
+                  text: "Ficha técnica",
+                  href: "#preguntas"
                 }
               ]
             },
             {
-              title: "Síguenos",
+              title: "Enlaces",
               links: [
                 {
-                  text: "Instagram",
-                  href: "#"
+                  text: "Instagram @talamillans",
+                  href: "https://www.instagram.com/talamillans/"
                 },
                 {
-                  text: "YouTube",
-                  href: "#"
+                  text: "Millán Academy",
+                  href: "https://millanacademy.com"
                 },
                 {
-                  text: "Twitter",
-                  href: "#"
+                  text: "Transfermarkt",
+                  href: "https://www.transfermarkt.mx/daniel-millan/profil/spieler/1132526"
+                },
+                {
+                  text: "Embajador Voit",
+                  href: "https://mx.voit.com/embajadores/daniel-millan"
                 }
               ]
             },
@@ -124,28 +140,32 @@ export default function Layout() {
               title: "Contacto",
               links: [
                 {
-                  text: "info@elitekeepers.com",
-                  href: "mailto:info@elitekeepers.com"
+                  text: "millanacademymx@gmail.com",
+                  href: "mailto:millanacademymx@gmail.com"
                 },
                 {
-                  text: "Call us",
-                  href: "#cta-checker-flag-1"
+                  text: "+52 722 240 4771",
+                  href: "tel:+527222404771"
+                },
+                {
+                  text: "Toluca, Edo. Méx.",
+                  href: "#contacto"
                 }
               ]
             }
           ]}
           credit={{
-            text: "© 2026 Elite Keepers. Todos los derechos reservados.",
+            text: "© 2026 Daniel «Tala» Millán · Perfil biográfico y deportivo.",
             href: "#home"
           }}
           legalLinks={[
             {
-              text: "Política de privacidad",
-              href: "#"
+              text: "@talamillans",
+              href: "https://www.instagram.com/talamillans/"
             },
             {
-              text: "Términos y condiciones",
-              href: "#"
+              text: "AS México",
+              href: "https://mexico.as.com/futbol/futbol-mexicano/tala-millan-el-portero-tricampeon-con-america-que-dejo-el-futbol-para-convertirse-en-empresario-internacional-f202605-n/"
             }
           ]}
         />

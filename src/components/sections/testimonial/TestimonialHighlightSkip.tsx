@@ -150,10 +150,10 @@ const TestimonialHighlightSkip = ({ title, items, interval = 7, ariaLabel, class
                     </p>
                   </div>
                   <div className="flex gap-2">
-                    <button type="button" aria-label="Previous testimonial" onClick={() => setActive((index) => (index - 1 + count) % count)} className="btn-secondary min-w-[3rem]">
+                    <button type="button" aria-label="Cita anterior" onClick={() => setActive((index) => (index - 1 + count) % count)} className="btn-secondary min-w-[3rem]">
                       «
                     </button>
-                    <button type="button" aria-label="Next testimonial" onClick={() => setActive((index) => (index + 1) % count)} className="btn-primary min-w-[3rem]">
+                    <button type="button" aria-label="Siguiente cita" onClick={() => setActive((index) => (index + 1) % count)} className="btn-primary min-w-[3rem]">
                       »
                     </button>
                   </div>

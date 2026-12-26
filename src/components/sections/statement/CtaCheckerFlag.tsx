@@ -90,11 +90,19 @@ const CtaCheckerFlag = ({ title, primaryCta, secondaryCta, ariaLabel, className 
             transition={{ duration: 0.8, ease: kit.ease, delay: 0.12 }}
             className="mt-[clamp(1.75rem,3vw,2.25rem)] flex w-full flex-col gap-3 sm:w-auto sm:flex-row sm:items-center sm:justify-center"
           >
-            <a href={primaryCta.href} className="btn-primary group">
+            <a
+              href={primaryCta.href}
+              {...(primaryCta.href.startsWith("http") ? { target: "_blank", rel: "noreferrer" } : {})}
+              className="btn-primary group"
+            >
               <NickhoRollLabel text={primaryCta.text} />
             </a>
             {secondaryCta && (
-              <a href={secondaryCta.href} className="btn-secondary group">
+              <a
+                href={secondaryCta.href}
+                {...(secondaryCta.href.startsWith("http") ? { target: "_blank", rel: "noreferrer" } : {})}
+                className="btn-secondary group"
+              >
                 <NickhoRollLabel text={secondaryCta.text} />
               </a>
             )}

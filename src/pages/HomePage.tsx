@@ -12,167 +12,186 @@ export default function HomePage() {
     <>
       <div id="home" data-webild-section="HeroStatsTakeover" data-webild-section-id="HeroStatsTakeover-1" data-section="home">
         <HeroStatsTakeover
-          title="Formando a los Porteros del Mañana"
-          description="Entrenamiento de élite con metodología europea para porteros que buscan dar el salto al fútbol profesional internacional."
+          title="Daniel «Tala» Millán"
+          description="Portero profesional mexicano, integrante de la etapa tricampeona del Club América, embajador Voit y cofundador de Millán Academy."
           stats={[
             {
-              value: "45+",
-              label: "Ligas Pro"
+              value: "23",
+              label: "Años"
             },
             {
-              value: "500+",
-              label: "Alumnos"
+              value: "1.83",
+              label: "Estatura (m)"
             },
             {
-              value: "12",
-              label: "Países"
+              value: "6",
+              label: "Sedes Globales"
             }
           ]}
-          imageSrc="https://img.b2bpic.net/free-photo/football-background-with-tactics-concept_23-2147832058.jpg"
-          imageAlt="soccer tactics board with magnets"
+          imageSrc="https://millanacademy.com/assets/img/gallery/hero-bg.jpg"
+          imageAlt="Daniel Tala Millán en acción defendiendo la portería"
           primaryButton={{
-            text: "Únete hoy",
-            href: "#cta-checker-flag-1"
+            text: "Ver trayectoria",
+            href: "#trayectoria"
           }}
           secondaryButton={{
-            text: "Ver programas",
-            href: "#services"
+            text: "Su biografía",
+            href: "#biografia"
           }}
         />
       </div>
 
-      <div id="statement-highlight-quote-1" data-webild-section="StatementHighlightQuote" data-webild-section-id="StatementHighlightQuote-1" data-section="statement-highlight-quote-1">
+      <div id="biografia" data-webild-section="StatementHighlightQuote" data-webild-section-id="StatementHighlightQuote-1" data-section="biografia">
         <StatementHighlightQuote
           parts={[
             {
-              text: "En Elite Keepers, creemos que un portero moderno es mucho más que reflejos; es "
+              text: "Nacido el 11 de octubre de 2003 en Toluca de Lerdo, Daniel Millán Santos creció en una dinastía de porteros. Tras salir de Toluca, llegó a Coapa con dos playeras para ser parte de la "
             },
             {
-              text: "inteligencia táctica, fuerza mental y liderazgo",
+              text: "etapa tricampeona del Club América",
               highlight: true
             },
             {
-              text: " bajo los tres palos. Nuestro método combina tecnología de punta con la "
+              text: " junto a Guillermo Ochoa, Luis Malagón y Rodolfo Cota. Hoy lidera un "
             },
             {
-              text: "experiencia de entrenadores que han formado a guardametas en las mejores ligas del mundo.",
+              text: "proyecto internacional en seis sedes y tres países",
               highlight: true
+            },
+            {
+              text: " como cofundador de Millán Academy."
             }
           ]}
           author={{
-            name: "Diego Sánchez",
-            role: "Director Técnico"
+            name: "Daniel «Tala» Millán Santos",
+            role: "Toluca de Lerdo, México · Portero (1,83 m)"
           }}
           photos={[
             {
-              imageSrc: "https://img.b2bpic.net/free-photo/soccer-players-action-professional-stadium_654080-1261.jpg?_wi=1",
-              imageAlt: "Soccer players in action on professional stadium"
+              imageSrc: "https://millanacademy.com/assets/img/gallery/daniel-perfil.jpg",
+              imageAlt: "Retrato de Daniel Tala Millán"
             },
             {
-              imageSrc: "https://img.b2bpic.net/free-photo/soccer-players-action-professional-stadium_654080-1255.jpg?_wi=1",
-              imageAlt: "Soccer players in action on professional stadium"
+              imageSrc: "https://millanacademy.com/assets/img/gallery/retrato-grande.jpg",
+              imageAlt: "Daniel Tala Millán con uniforme del Club América en el estadio"
             }
           ]}
         />
       </div>
 
-      <div id="services" data-webild-section="FeaturesRideAlongRows" data-webild-section-id="FeaturesRideAlongRows-1" data-section="services" data-scene>
+      <div id="trayectoria" data-webild-section="FeaturesRideAlongRows" data-webild-section-id="FeaturesRideAlongRows-1" data-section="trayectoria" data-scene>
         <FeaturesRideAlongRows
-          title="Servicios Especializados"
+          title="Trayectoria y Logros"
           items={[
             {
-              title: "Técnica Profesional",
-              description: "Dominio absoluto del juego aéreo, blocajes y posicionamiento.",
-              meta: "Alto Rendimiento",
-              href: "#services",
-              imageSrc: "https://img.b2bpic.net/free-photo/full-shot-women-playing-football_23-2150629653.jpg?_wi=1",
-              imageAlt: "Full shot women playing football"
+              title: "Inicios en el Arco",
+              description: "Comenzó a atajar desde los 4 años en Toluca de Lerdo, formado por su padre Óscar Millán, ex portero profesional de Potros UAEM.",
+              meta: "Desde los 4 años",
+              href: "#legado",
+              imageSrc: "https://millanacademy.com/assets/img/gallery/familia.jpg",
+              imageAlt: "Familia de porteros Millán"
             },
             {
-              title: "Preparación Física",
-              description: "Entrenamiento funcional enfocado en la explosividad y velocidad de reacción.",
-              meta: "Alto Rendimiento",
-              href: "#services",
-              imageSrc: "https://img.b2bpic.net/free-photo/football-player-training_23-2147813188.jpg?_wi=1",
-              imageAlt: "Football player training"
+              title: "Fuerzas Básicas Deportivo Toluca",
+              description: "Paso formativo por las categorías juveniles de los Diablos Rojos hasta Sub-17; ser cortado convirtió la frustración en combustible.",
+              meta: "Sub-17",
+              href: "#trayectoria",
+              imageSrc: "https://millanacademy.com/assets/img/gallery/concentracion.jpg",
+              imageAlt: "Daniel Millán concentrado previo a partido"
             },
             {
-              title: "Coaching Mental",
-              description: "Gestión de presión y resiliencia en situaciones de alto impacto.",
-              meta: "Formación Élite",
-              href: "#services",
-              imageSrc: "https://img.b2bpic.net/free-photo/football-trainer-teaching-his-pupils_23-2149708033.jpg?_wi=1",
-              imageAlt: "Football trainer teaching his pupils"
+              title: "Segunda y Tercera División",
+              description: "Etapa a préstamo en divisiones inferiores donde conoció de cerca la exigencia y la realidad económica del fútbol mexicano.",
+              meta: "Liga Premier",
+              href: "#trayectoria",
+              imageSrc: "https://millanacademy.com/assets/img/gallery/seleccion.jpg",
+              imageAlt: "Guardameta atrapando el balón en estadio lleno"
             },
             {
-              title: "Reacción y Agilidad",
-              description: "Ejercicios específicos para mejorar la respuesta ante remates cercanos.",
-              meta: "Formación Élite",
-              href: "#services",
-              imageSrc: "https://img.b2bpic.net/free-photo/football-player-doing-bicycle-kick_23-2147813172.jpg?_wi=1",
-              imageAlt: "Football player doing bicycle kick"
+              title: "Subcampeón Clausura 2023",
+              description: "Portero del Club América en categorías Sub-20 y Sub-23, conquistando el subcampeonato del Torneo Clausura 2023 Sub-20.",
+              meta: "Sub-20 · 2023",
+              href: "#galeria",
+              imageSrc: "https://millanacademy.com/assets/img/gallery/calentamiento.jpg",
+              imageAlt: "Porteros del Club América durante el calentamiento"
             },
             {
-              title: "Video Análisis",
-              description: "Sesiones tácticas para identificar errores y optimizar la toma de decisiones.",
-              meta: "Análisis Táctico",
-              href: "#services",
-              imageSrc: "https://img.b2bpic.net/free-photo/side-view-man-holding-tablet_23-2149743726.jpg",
-              imageAlt: "Side view man holding tablet"
+              title: "Etapa Tricampeona Club América",
+              description: "Tercer portero del plantel azulcrema; compartió vestidor con Guillermo Ochoa, Luis Malagón, Rodolfo Cota, Óscar Jiménez y Jorge Campos.",
+              meta: "Tricampeón",
+              href: "#galeria",
+              imageSrc: "https://millanacademy.com/assets/img/gallery/campeones.jpg",
+              imageAlt: "Celebración de la generación campeona del Club América"
             },
             {
-              title: "Simulación de Match",
-              description: "Entornos de entrenamiento reales para preparar el debut profesional.",
-              meta: "Nivel Pro",
-              href: "#services",
-              imageSrc: "https://img.b2bpic.net/free-photo/sporty-girl-scores-goal-into-goal-football-concept-girl-football-field_169016-67786.jpg?_wi=1",
-              imageAlt: "Sporty girl scores a goal into the goal football concept girl on the football field"
+              title: "Embajador Voit México",
+              description: "Destacado por Voit como uno de los guardametas jóvenes mexicanos con mayor carácter, reflejos y proyección dentro del fútbol nacional.",
+              meta: "Embajador Oficial",
+              href: "https://mx.voit.com/embajadores/daniel-millan",
+              imageSrc: "https://millanacademy.com/assets/img/gallery/equipo-porteros.jpg",
+              imageAlt: "Daniel Millán junto a porteros del Club América"
+            },
+            {
+              title: "Millán Academy Internacional",
+              description: "De impartir clases particulares a consolidar 6 sedes en Polanco, Metepec, Miami, Los Ángeles, Nueva York y París.",
+              meta: "3 Países · 6 Sedes",
+              href: "https://millanacademy.com",
+              imageSrc: "https://img.asmedia.epimg.net/resizer/v2/BO3QX4YEDBBW3L2USEGKD5ZDXI.jpeg?auth=1bd175efd8a46cd0ce68ae98e6d75e5bfd80cf0fd54a13c121531a09220c64dd&width=1472&height=828&focal=1001%2C302",
+              imageAlt: "Daniel Tala Millán en perfil de empresario internacional"
+            },
+            {
+              title: "Entrenador en Toluca y Visión Global",
+              description: "Tras dejar el profesionalismo en 2025, entrena porteros en Toluca mientras proyecta expandir su academia a Dubái (tercer continente).",
+              meta: "2025 – 2026",
+              href: "#contacto",
+              imageSrc: "https://millanacademy.com/assets/img/gallery/daniel-perfil.jpg",
+              imageAlt: "Retrato profesional de Daniel Tala Millán"
             }
           ]}
           viewText="Ver"
         />
       </div>
 
-      <div id="team-saturate-cards" data-webild-section="TeamSaturateCards" data-webild-section-id="TeamSaturateCards-1" data-section="team-saturate-cards">
+      <div id="legado" data-webild-section="TeamSaturateCards" data-webild-section-id="TeamSaturateCards-1" data-section="legado">
         <TeamSaturateCards
-          title="Entrenadores de Elite"
-          ariaLabel="Nuestro equipo de entrenadores"
+          title="Dinastía y Referentes"
+          ariaLabel="Familia de porteros y momentos clave de Daniel Tala Millán"
           items={[
             {
-              name: "Carlos Méndez",
-              role: "Director Técnico",
-              imageSrc: "https://img.b2bpic.net/free-photo/medium-shot-man-holding-ball_23-2149271024.jpg",
-              imageAlt: "Medium shot man holding ball"
+              name: "Daniel «Tala» Millán",
+              role: "Portero · Cofundador Millán Academy",
+              imageSrc: "https://millanacademy.com/assets/img/gallery/daniel-perfil.jpg",
+              imageAlt: "Retrato de Daniel Tala Millán"
             },
             {
-              name: "Elena Torres",
-              role: "Coach de Agilidad",
-              imageSrc: "https://img.b2bpic.net/free-photo/medium-shot-woman-goalkeeper_23-2148930258.jpg",
-              imageAlt: "Medium shot woman goalkeeper"
+              name: "Eduardo Millán",
+              role: "Hermano · Entrenador en Deportivo Toluca",
+              imageSrc: "https://millanacademy.com/assets/img/gallery/eduardo-perfil.jpg",
+              imageAlt: "Retrato de Eduardo Millán, hermano y entrenador de porteros"
             },
             {
-              name: "David Ruiz",
-              role: "Psicólogo Deportivo",
-              imageSrc: "https://img.b2bpic.net/free-photo/football-trainer-teaching-his-pupils_23-2149707973.jpg",
-              imageAlt: "Football trainer teaching his pupils"
+              name: "Óscar Millán y Familia",
+              role: "Padre ex Potros UAEM · Herencia en el arco",
+              imageSrc: "https://millanacademy.com/assets/img/gallery/familia.jpg",
+              imageAlt: "Dinastía familiar de porteros Millán"
             },
             {
-              name: "Ana Gómez",
-              role: "Analista de Video",
-              imageSrc: "https://img.b2bpic.net/free-photo/medium-shot-woman-posing-with-crossed-arms_23-2148930202.jpg",
-              imageAlt: "Medium shot woman posing with crossed arms"
+              name: "Plantel Tricampeón",
+              role: "Club América · Liga MX",
+              imageSrc: "https://millanacademy.com/assets/img/gallery/campeones.jpg",
+              imageAlt: "Generación tricampeona del Club América celebrando"
             },
             {
-              name: "Diego Sánchez",
-              role: "Entrenador de Porteros",
-              imageSrc: "https://img.b2bpic.net/free-photo/studio-portrait-handball-player_23-2151155955.jpg",
-              imageAlt: "Studio portrait  of handball player"
+              name: "Vestidor de Élite",
+              role: "Junto a Ochoa, Malagón, Cota y Jiménez",
+              imageSrc: "https://millanacademy.com/assets/img/gallery/equipo-porteros.jpg",
+              imageAlt: "Equipo de porteros del Club América"
             },
             {
-              name: "Carmen Morales",
-              role: "Preparadora Física",
-              imageSrc: "https://img.b2bpic.net/free-photo/young-woman-exercising-gym-medium-shot_23-2148795175.jpg",
-              imageAlt: "Young woman exercising at the gym medium shot"
+              name: "Visión Empresarial",
+              role: "Inspirado en Miguel Layún · AS México",
+              imageSrc: "https://img.asmedia.epimg.net/resizer/v2/BO3QX4YEDBBW3L2USEGKD5ZDXI.jpeg?auth=1bd175efd8a46cd0ce68ae98e6d75e5bfd80cf0fd54a13c121531a09220c64dd&width=1472&height=828&focal=1001%2C302",
+              imageAlt: "Daniel Tala Millán en entrevista sobre su transición empresarial"
             }
           ]}
         />
@@ -180,127 +199,127 @@ export default function HomePage() {
 
       <div id="galeria" data-webild-section="LiquidGlassCarousel" data-webild-section-id="LiquidGlassCarousel-1" data-section="galeria">
         <LiquidGlassCarousel
-          title="En Acción"
-          ariaLabel="Galería de entrenamientos de la academia Elite Keepers"
+          title="Momentos en Cancha"
+          ariaLabel="Galería de fotos de Daniel Tala Millán"
           items={[
             {
-              imageSrc: "https://img.b2bpic.net/free-photo/soccer-players-action-professional-stadium_654080-1261.jpg?_wi=2",
-              imageAlt: "Jugadores de fútbol en acción en un estadio profesional",
-              title: "Estadio Profesional",
-              subtitle: "Sesiones de partido real"
+              imageSrc: "https://millanacademy.com/assets/img/gallery/hero-bg.jpg",
+              imageAlt: "Daniel Tala Millán en posición de atajada con guantes",
+              title: "Bajo los Tres Palos",
+              subtitle: "Reflejos y presencia en el arco"
             },
             {
-              imageSrc: "https://img.b2bpic.net/free-photo/football-player-training_23-2147813188.jpg?_wi=2",
-              imageAlt: "Jugador de fútbol realizando entrenamiento físico en campo",
-              title: "Preparación Física",
-              subtitle: "Explosividad y velocidad de reacción"
+              imageSrc: "https://millanacademy.com/assets/img/gallery/campeones.jpg",
+              imageAlt: "Celebración de campeonato con el Club América",
+              title: "Generación Tricampeona",
+              subtitle: "Club América · Liga MX"
             },
             {
-              imageSrc: "https://img.b2bpic.net/free-photo/football-trainer-teaching-his-pupils_23-2149708033.jpg?_wi=2",
-              imageAlt: "Entrenador de fútbol guiando a sus alumnos durante una sesión",
-              title: "Dirección Técnica",
-              subtitle: "Corrección táctica en campo"
+              imageSrc: "https://millanacademy.com/assets/img/gallery/retrato-grande.jpg",
+              imageAlt: "Daniel Tala Millán caminando en cancha con uniforme azulcrema",
+              title: "Con el Escudo Azulcrema",
+              subtitle: "Estadio y competencia de alto nivel"
             },
             {
-              imageSrc: "https://img.b2bpic.net/free-photo/football-player-doing-bicycle-kick_23-2147813172.jpg?_wi=2",
-              imageAlt: "Acción aérea de remate en sesión de entrenamiento",
-              title: "Reacción y Agilidad",
-              subtitle: "Respuesta ante remates cercanos"
+              imageSrc: "https://millanacademy.com/assets/img/gallery/equipo-porteros.jpg",
+              imageAlt: "Grupo de porteros sonriendo durante entrenamiento en América",
+              title: "Vestidor de Gigantes",
+              subtitle: "Entrenando junto a referentes de México"
             },
             {
-              imageSrc: "https://img.b2bpic.net/free-photo/soccer-players-action-professional-stadium_654080-1255.jpg?_wi=2",
-              imageAlt: "Entrenamiento de alta competencia en estadio profesional",
-              title: "Alta Competencia",
-              subtitle: "Ritmo de juego internacional"
+              imageSrc: "https://millanacademy.com/assets/img/gallery/calentamiento.jpg",
+              imageAlt: "Calentamiento de porteros del Club América",
+              title: "Trabajo Diario en Coapa",
+              subtitle: "Técnica específica y disciplina"
             },
             {
-              imageSrc: "https://img.b2bpic.net/free-photo/full-shot-women-playing-football_23-2150629653.jpg?_wi=2",
-              imageAlt: "Jugadoras practicando técnica y posicionamiento en el campo",
-              title: "Técnica Profesional",
-              subtitle: "Juego aéreo y posicionamiento"
+              imageSrc: "https://millanacademy.com/assets/img/gallery/concentracion.jpg",
+              imageAlt: "Concentración del equipo en sesión de entrenamiento",
+              title: "Foco Total",
+              subtitle: "Preparación previa a la competencia"
             },
             {
-              imageSrc: "https://img.b2bpic.net/free-photo/sporty-girl-scores-goal-into-goal-football-concept-girl-football-field_169016-67786.jpg?_wi=2",
-              imageAlt: "Simulación de partido frente a portería en campo de fútbol",
-              title: "Simulación de Match",
-              subtitle: "Escenarios reales bajo presión"
+              imageSrc: "https://millanacademy.com/assets/img/gallery/seleccion.jpg",
+              imageAlt: "Portero dominando un balón aéreo frente a la afición",
+              title: "Dominio Aéreo",
+              subtitle: "Autoridad en el área con estadio lleno"
             }
           ]}
         />
       </div>
 
-      <div id="testimonial-highlight-skip" data-webild-section="TestimonialHighlightSkip" data-webild-section-id="TestimonialHighlightSkip-1" data-section="testimonial-highlight-skip">
+      <div id="citas" data-webild-section="TestimonialHighlightSkip" data-webild-section-id="TestimonialHighlightSkip-1" data-section="citas">
         <TestimonialHighlightSkip
-          title="Historias de éxito"
+          title="En sus palabras"
+          ariaLabel="Citas de Daniel Tala Millán publicadas en AS México"
           items={[
             {
-              quote: "Elite Keepers cambió mi carrera por completo, *la metodología* es otro nivel.",
-              name: "Javier P.",
-              role: "Portero Pro"
+              quote: "¿Cómo pasé de que me corrieran en Toluca a estar con *Memo Ochoa* en la misma cancha y el mismo vestidor?",
+              name: "Daniel «Tala» Millán",
+              role: "Sobre su llegada al Club América · AS México"
             },
             {
-              quote: "El enfoque en la *resiliencia mental* me ayudó a superar mis miedos.",
-              name: "Sofia L.",
-              role: "Seleccionada Nacional"
+              quote: "Me aventé de cara, no me pegó en la cara, pero fue un *atajadón* que me cambió la vida.",
+              name: "Daniel «Tala» Millán",
+              role: "Su prueba en Coapa · AS México"
             },
             {
-              quote: "Los mejores *entrenamientos técnicos* que he recibido nunca.",
-              name: "Mateo R.",
-              role: "Alumno"
+              quote: "Algo que me inspiró muchísimo fue *Miguel Layún*: siempre supe que tenía más cosas fuera de la cancha.",
+              name: "Daniel «Tala» Millán",
+              role: "Visión empresarial · AS México"
             },
             {
-              quote: "Gracias a los coaches estoy hoy en un *club de primera división*.",
-              name: "Lucia M.",
-              role: "Portera Elite"
-            },
-            {
-              quote: "Un ambiente increíble para aprender y *crecer como atleta*.",
-              name: "Diego F.",
-              role: "Alumno"
+              quote: "Exportar jugadores, ayudar a la gente y que personas de *todo el mundo* vengan y entrenen acá.",
+              name: "Daniel «Tala» Millán",
+              role: "Propósito de Millán Academy · AS México"
             }
           ]}
         />
       </div>
 
-      <div id="faq-highlight-rows" data-webild-section="FaqHighlightRows" data-webild-section-id="FaqHighlightRows-1" data-section="faq-highlight-rows">
+      <div id="preguntas" data-webild-section="FaqHighlightRows" data-webild-section-id="FaqHighlightRows-1" data-section="preguntas">
         <FaqHighlightRows
-          title="Dudas frecuentes"
+          title="Ficha y datos clave"
           items={[
             {
-              title: "¿A qué edad puedo inscribirme?",
-              description: "Recibimos porteros desde los 10 años hasta nivel profesional."
+              title: "¿Quién es Daniel «Tala» Millán?",
+              description: "Daniel Millán Santos, nacido el 11 de octubre de 2003 en Toluca de Lerdo, Estado de México. Portero profesional mexicano de 1,83 m, exintegrante de la etapa tricampeona del Club América, embajador Voit, entrenador de porteros en Toluca y cofundador de Millán Academy."
             },
             {
-              title: "¿Tienen programas internacionales?",
-              description: "Sí, organizamos stages intensivos con clubes aliados alrededor del mundo."
+              title: "¿En qué clubes y categorías jugó?",
+              description: "Inició en fuerzas básicas del Deportivo Toluca (hasta Sub-17), jugó a préstamo en Segunda y Tercera División, y llegó al Club América, donde militó en Sub-20 (subcampeón Clausura 2023), Sub-23 y entrenó con el primer equipo hasta el 1 de julio de 2025."
             },
             {
-              title: "¿Cómo son las sesiones?",
-              description: "Sesiones de alta intensidad combinando técnica específica y trabajo físico."
+              title: "¿Cuáles son sus principales logros?",
+              description: "Formó parte del plantel tricampeón del Club América como tercer portero, fue subcampeón del Torneo Clausura 2023 Sub-20, es embajador oficial de Voit México y ha levantado seis sedes internacionales de Millán Academy en tres países antes de cumplir los 23 años."
             },
             {
-              title: "¿Necesito equipo propio?",
-              description: "Te recomendamos traer tus guantes y ropa de entrenamiento habitual."
+              title: "¿Quiénes integran su familia futbolística?",
+              description: "Creció rodeado de guardametas profesionales: su padre Óscar Millán (ex Potros UAEM), su hermano Eduardo Millán (ex Deportivo Toluca, campeón con Potros UAEM y entrenador certificado en México y EE. UU.) y familiares como Juan Carlos, Erasmo y Héctor Millán."
             },
             {
-              title: "¿Cómo evaluamos el progreso?",
-              description: "Realizamos evaluaciones técnicas y físicas periódicas para registrar la evolución de cada arquero hacia el profesionalismo."
+              title: "¿Por qué decidió emprender fuera de la cancha?",
+              description: "Inspirado por la visión de negocios de Miguel Layún y tras experimentar la falta de estabilidad económica en Segunda División, apostó por construir independencia financiera. Rechazó incluso una oferta del Atlante en la Liga de Expansión MX para expandir su academia."
+            },
+            {
+              title: "¿Dónde está presente Millán Academy?",
+              description: "Cuenta con seis sedes internacionales en tres países: Polanco (Ciudad de México), Metepec (Estado de México), Miami, Los Ángeles, Nueva York y París, con planes de llegar a Dubái."
             }
           ]}
-          ariaLabel="Preguntas frecuentes sobre la academia Elite Keepers"
+          ariaLabel="Ficha técnica y preguntas frecuentes sobre Daniel Tala Millán"
         />
       </div>
 
-      <div id="cta-checker-flag-1" data-webild-section="CtaCheckerFlag" data-webild-section-id="CtaCheckerFlag-1" data-section="cta-checker-flag-1">
+      <div id="contacto" data-webild-section="CtaCheckerFlag" data-webild-section-id="CtaCheckerFlag-1" data-section="contacto">
         <CtaCheckerFlag
-          title="¿Listo para dar el salto al fútbol profesional?"
+          title="Sigue el camino de Daniel «Tala» Millán"
           primaryCta={{
-            text: "Contactar ahora",
-            href: "#cta-checker-flag-1"
+            text: "Instagram @talamillans",
+            href: "https://www.instagram.com/talamillans/"
           }}
           secondaryCta={{
-            text: "Más información",
-            href: "#services"
+            text: "Millán Academy",
+            href: "https://millanacademy.com"
           }}
         />
       </div>
