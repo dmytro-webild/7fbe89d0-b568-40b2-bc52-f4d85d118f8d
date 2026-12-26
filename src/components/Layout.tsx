@@ -26,6 +26,10 @@ export default function Layout() {
               href: "#team-saturate-cards"
             },
             {
+              name: "Galería",
+              href: "#galeria"
+            },
+            {
               name: "Preguntas",
               href: "#faq-highlight-rows"
             }
@@ -71,6 +75,10 @@ export default function Layout() {
                 {
                   text: "Entrenadores",
                   href: "#team-saturate-cards"
+                },
+                {
+                  text: "Galería",
+                  href: "#galeria"
                 },
                 {
                   text: "Contacto",

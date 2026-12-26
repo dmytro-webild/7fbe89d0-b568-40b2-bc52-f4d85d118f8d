@@ -2,6 +2,7 @@ import HeroStatsTakeover from "@/components/sections/hero/HeroStatsTakeover";
 import StatementHighlightQuote from "@/components/sections/statement/StatementHighlightQuote";
 import FeaturesRideAlongRows from "@/components/sections/features/FeaturesRideAlongRows";
 import TeamSaturateCards from "@/components/sections/team/TeamSaturateCards";
+import LiquidGlassCarousel from "@/components/library/osmo/sliders/LiquidGlassCarousel";
 import TestimonialHighlightSkip from "@/components/sections/testimonial/TestimonialHighlightSkip";
 import FaqHighlightRows from "@/components/sections/faq/FaqHighlightRows";
 import CtaCheckerFlag from "@/components/sections/statement/CtaCheckerFlag";
@@ -172,6 +173,57 @@ export default function HomePage() {
               role: "Preparadora Física",
               imageSrc: "https://img.b2bpic.net/free-photo/young-woman-exercising-gym-medium-shot_23-2148795175.jpg",
               imageAlt: "Young woman exercising at the gym medium shot"
+            }
+          ]}
+        />
+      </div>
+
+      <div id="galeria" data-webild-section="LiquidGlassCarousel" data-webild-section-id="LiquidGlassCarousel-1" data-section="galeria">
+        <LiquidGlassCarousel
+          title="En Acción"
+          ariaLabel="Galería de entrenamientos de la academia Elite Keepers"
+          items={[
+            {
+              imageSrc: "https://img.b2bpic.net/free-photo/soccer-players-action-professional-stadium_654080-1261.jpg",
+              imageAlt: "Jugadores de fútbol en acción en un estadio profesional",
+              title: "Estadio Profesional",
+              subtitle: "Sesiones de partido real"
+            },
+            {
+              imageSrc: "https://img.b2bpic.net/free-photo/football-player-training_23-2147813188.jpg",
+              imageAlt: "Jugador de fútbol realizando entrenamiento físico en campo",
+              title: "Preparación Física",
+              subtitle: "Explosividad y velocidad de reacción"
+            },
+            {
+              imageSrc: "https://img.b2bpic.net/free-photo/football-trainer-teaching-his-pupils_23-2149708033.jpg",
+              imageAlt: "Entrenador de fútbol guiando a sus alumnos durante una sesión",
+              title: "Dirección Técnica",
+              subtitle: "Corrección táctica en campo"
+            },
+            {
+              imageSrc: "https://img.b2bpic.net/free-photo/football-player-doing-bicycle-kick_23-2147813172.jpg",
+              imageAlt: "Acción aérea de remate en sesión de entrenamiento",
+              title: "Reacción y Agilidad",
+              subtitle: "Respuesta ante remates cercanos"
+            },
+            {
+              imageSrc: "https://img.b2bpic.net/free-photo/soccer-players-action-professional-stadium_654080-1255.jpg",
+              imageAlt: "Entrenamiento de alta competencia en estadio profesional",
+              title: "Alta Competencia",
+              subtitle: "Ritmo de juego internacional"
+            },
+            {
+              imageSrc: "https://img.b2bpic.net/free-photo/full-shot-women-playing-football_23-2150629653.jpg",
+              imageAlt: "Jugadoras practicando técnica y posicionamiento en el campo",
+              title: "Técnica Profesional",
+              subtitle: "Juego aéreo y posicionamiento"
+            },
+            {
+              imageSrc: "https://img.b2bpic.net/free-photo/sporty-girl-scores-goal-into-goal-football-concept-girl-football-field_169016-67786.jpg",
+              imageAlt: "Simulación de partido frente a portería en campo de fútbol",
+              title: "Simulación de Match",
+              subtitle: "Escenarios reales bajo presión"
             }
           ]}
         />
