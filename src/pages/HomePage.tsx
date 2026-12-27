@@ -61,27 +61,27 @@ export default function HomePage() {
           ]}
           photos={[
             {
-              imageSrc: "https://millanacademy.com/assets/img/gallery/daniel-perfil.jpg",
+              imageSrc: "https://millanacademy.com/assets/img/gallery/daniel-perfil.jpg?_wi=1",
               imageAlt: "Retrato de Daniel Tala Millán"
             },
             {
-              imageSrc: "https://millanacademy.com/assets/img/gallery/retrato-grande.jpg",
+              imageSrc: "https://millanacademy.com/assets/img/gallery/retrato-grande.jpg?_wi=1",
               imageAlt: "Daniel Tala Millán con uniforme del Club América"
             },
             {
-              imageSrc: "https://millanacademy.com/assets/img/gallery/campeones.jpg",
+              imageSrc: "https://millanacademy.com/assets/img/gallery/campeones.jpg?_wi=1",
               imageAlt: "Celebración de campeonato con el Club América"
             },
             {
-              imageSrc: "https://millanacademy.com/assets/img/gallery/hero-bg.jpg",
+              imageSrc: "https://millanacademy.com/assets/img/gallery/hero-bg.jpg?_wi=1",
               imageAlt: "Daniel Tala Millán defendiendo el arco"
             },
             {
-              imageSrc: "https://millanacademy.com/assets/img/gallery/seleccion.jpg",
+              imageSrc: "https://millanacademy.com/assets/img/gallery/seleccion.jpg?_wi=1",
               imageAlt: "Guardameta atrapando el balón en estadio"
             },
             {
-              imageSrc: "https://millanacademy.com/assets/img/gallery/calentamiento.jpg",
+              imageSrc: "https://millanacademy.com/assets/img/gallery/calentamiento.jpg?_wi=1",
               imageAlt: "Porteros del Club América en calentamiento"
             }
           ]}
@@ -220,19 +220,19 @@ export default function HomePage() {
             {
               title: "Daniel «Tala» Millán",
               role: "Portero · Fundador",
-              imageSrc: "https://millanacademy.com/assets/img/gallery/daniel-perfil.jpg",
+              imageSrc: "https://millanacademy.com/assets/img/gallery/daniel-perfil.jpg?_wi=2",
               imageAlt: "Retrato de Daniel Tala Millán"
             },
             {
               title: "Plantel Tricampeón",
               role: "Club América · Liga MX",
-              imageSrc: "https://millanacademy.com/assets/img/gallery/campeones.jpg",
+              imageSrc: "https://millanacademy.com/assets/img/gallery/campeones.jpg?_wi=2",
               imageAlt: "Generación tricampeona del Club América celebrando"
             },
             {
               title: "Vestidor de Élite",
               role: "Ochoa · Malagón · Cota · Jiménez",
-              imageSrc: "https://millanacademy.com/assets/img/gallery/equipo-porteros.jpg",
+              imageSrc: "https://millanacademy.com/assets/img/gallery/equipo-porteros.jpg?_wi=1",
               imageAlt: "Equipo de porteros del Club América"
             },
             {
@@ -250,28 +250,28 @@ export default function HomePage() {
             {
               title: "Entrenador de Porteros Toluca FC",
               role: "Toluca FC",
-              imageSrc: "https://storage.googleapis.com/webild/users/user_3NzXlWDjuJWFRxKdQbyrXw9LhMH/uploaded-1798261250730-rheco21l.jpg",
+              imageSrc: "https://storage.googleapis.com/webild/users/user_3NzXlWDjuJWFRxKdQbyrXw9LhMH/uploaded-1798261250730-rheco21l.jpg?_wi=1",
               imageAlt: "Daniel Tala Millán en cancha como entrenador de porteros del Toluca FC",
               imagePosition: "50% 28%"
             },
             {
               title: "Entrenador de Porteros Toluca FC",
               role: "Toluca FC · Cancha",
-              imageSrc: "https://storage.googleapis.com/webild/users/user_3NzXlWDjuJWFRxKdQbyrXw9LhMH/uploaded-1798261250732-n1ymdhod.jpg",
+              imageSrc: "https://storage.googleapis.com/webild/users/user_3NzXlWDjuJWFRxKdQbyrXw9LhMH/uploaded-1798261250732-n1ymdhod.jpg?_wi=1",
               imageAlt: "Daniel Tala Millán junto a un guardameta del Toluca FC frente a la portería",
               imagePosition: "50% 60%"
             },
             {
               title: "Experiencia con porteros de talla mundial",
               role: "Como Jorge Campos y Ochoa",
-              imageSrc: "https://storage.googleapis.com/webild/users/user_3NzXlWDjuJWFRxKdQbyrXw9LhMH/uploaded-1798262138405-02k5qczy.jpg",
+              imageSrc: "https://storage.googleapis.com/webild/users/user_3NzXlWDjuJWFRxKdQbyrXw9LhMH/uploaded-1798262138405-02k5qczy.jpg?_wi=1",
               imageAlt: "Daniel Tala Millán junto a Jorge Campos y cuerpo técnico",
               imagePosition: "50% 22%"
             },
             {
               title: "Vivencias con la élite",
               role: "Memo Ochoa",
-              imageSrc: "https://storage.googleapis.com/webild/users/user_3NzXlWDjuJWFRxKdQbyrXw9LhMH/uploaded-1798262305314-vjdz7kra.jpg",
+              imageSrc: "https://storage.googleapis.com/webild/users/user_3NzXlWDjuJWFRxKdQbyrXw9LhMH/uploaded-1798262305314-vjdz7kra.jpg?_wi=1",
               imageAlt: "Daniel Tala Millán en entrenamiento junto a Memo Ochoa en Club América",
               imagePosition: "50% 18%"
             }
@@ -285,33 +285,33 @@ export default function HomePage() {
           ariaLabel="Galería en tres dimensiones de Daniel Tala Millán"
           items={[
             {
-              imageSrc: "https://millanacademy.com/assets/img/gallery/hero-bg.jpg",
+              imageSrc: "https://millanacademy.com/assets/img/gallery/hero-bg.jpg?_wi=2",
               imageAlt: "Daniel Tala Millán en posición de atajada con guantes",
               imagePosition: "50% 45%",
               title: "Bajo los tres palos",
               subtitle: "Reflejos · Portería"
             },
             {
-              imageSrc: "https://millanacademy.com/assets/img/gallery/campeones.jpg",
+              imageSrc: "https://millanacademy.com/assets/img/gallery/campeones.jpg?_wi=3",
               imageAlt: "Celebración de campeonato con el Club América",
               title: "Generación Tricampeona",
               subtitle: "Club América · Liga MX"
             },
             {
-              imageSrc: "https://millanacademy.com/assets/img/gallery/retrato-grande.jpg",
+              imageSrc: "https://millanacademy.com/assets/img/gallery/retrato-grande.jpg?_wi=2",
               imageAlt: "Daniel Tala Millán caminando en cancha con uniforme azulcrema",
               imagePosition: "50% 45%",
               title: "Escudo Azulcrema",
               subtitle: "Estadio · Primera división"
             },
             {
-              imageSrc: "https://millanacademy.com/assets/img/gallery/equipo-porteros.jpg",
+              imageSrc: "https://millanacademy.com/assets/img/gallery/equipo-porteros.jpg?_wi=2",
               imageAlt: "Grupo de porteros durante entrenamiento en América",
               title: "Vestidor de gigantes",
               subtitle: "Coapa · CDMX"
             },
             {
-              imageSrc: "https://millanacademy.com/assets/img/gallery/calentamiento.jpg",
+              imageSrc: "https://millanacademy.com/assets/img/gallery/calentamiento.jpg?_wi=2",
               imageAlt: "Calentamiento de porteros del Club América",
               imagePosition: "50% 88%",
               title: "Trabajo en Coapa",
@@ -324,34 +324,34 @@ export default function HomePage() {
               subtitle: "Previo a partido"
             },
             {
-              imageSrc: "https://millanacademy.com/assets/img/gallery/seleccion.jpg",
+              imageSrc: "https://millanacademy.com/assets/img/gallery/seleccion.jpg?_wi=2",
               imageAlt: "Portero dominando un balón aéreo frente a la afición",
               title: "Dominio aéreo",
               subtitle: "Área · Presencia"
             },
             {
-              imageSrc: "https://storage.googleapis.com/webild/users/user_3NzXlWDjuJWFRxKdQbyrXw9LhMH/uploaded-1798261250730-rheco21l.jpg",
+              imageSrc: "https://storage.googleapis.com/webild/users/user_3NzXlWDjuJWFRxKdQbyrXw9LhMH/uploaded-1798261250730-rheco21l.jpg?_wi=2",
               imageAlt: "Daniel Tala Millán en cancha como entrenador de porteros del Toluca FC",
               imagePosition: "50% 28%",
               title: "Entrenador de Porteros Toluca FC",
               subtitle: "Trabajo en cancha · Toluca FC"
             },
             {
-              imageSrc: "https://storage.googleapis.com/webild/users/user_3NzXlWDjuJWFRxKdQbyrXw9LhMH/uploaded-1798261250732-n1ymdhod.jpg",
+              imageSrc: "https://storage.googleapis.com/webild/users/user_3NzXlWDjuJWFRxKdQbyrXw9LhMH/uploaded-1798261250732-n1ymdhod.jpg?_wi=2",
               imageAlt: "Daniel Tala Millán junto a un guardameta del Toluca FC frente a la portería",
               imagePosition: "50% 60%",
               title: "Entrenador de Porteros Toluca FC",
               subtitle: "Portería · Toluca FC"
             },
             {
-              imageSrc: "https://storage.googleapis.com/webild/users/user_3NzXlWDjuJWFRxKdQbyrXw9LhMH/uploaded-1798262138405-02k5qczy.jpg",
+              imageSrc: "https://storage.googleapis.com/webild/users/user_3NzXlWDjuJWFRxKdQbyrXw9LhMH/uploaded-1798262138405-02k5qczy.jpg?_wi=2",
               imageAlt: "Daniel Tala Millán junto a Jorge Campos y cuerpo técnico",
               imagePosition: "50% 22%",
               title: "Experiencia con porteros de talla mundial",
               subtitle: "Como Jorge Campos y Ochoa"
             },
             {
-              imageSrc: "https://storage.googleapis.com/webild/users/user_3NzXlWDjuJWFRxKdQbyrXw9LhMH/uploaded-1798262305314-vjdz7kra.jpg",
+              imageSrc: "https://storage.googleapis.com/webild/users/user_3NzXlWDjuJWFRxKdQbyrXw9LhMH/uploaded-1798262305314-vjdz7kra.jpg?_wi=2",
               imageAlt: "Daniel Tala Millán en entrenamiento junto a Memo Ochoa en Club América",
               imagePosition: "50% 18%",
               title: "Vivencias con la élite",
@@ -457,27 +457,27 @@ export default function HomePage() {
           }}
           images={[
             {
-              imageSrc: "https://millanacademy.com/assets/img/gallery/daniel-perfil.jpg",
+              imageSrc: "https://millanacademy.com/assets/img/gallery/daniel-perfil.jpg?_wi=3",
               imageAlt: "Daniel Tala Millán"
             },
             {
-              imageSrc: "https://millanacademy.com/assets/img/gallery/campeones.jpg",
+              imageSrc: "https://millanacademy.com/assets/img/gallery/campeones.jpg?_wi=4",
               imageAlt: "Club América Tricampeón"
             },
             {
-              imageSrc: "https://millanacademy.com/assets/img/gallery/hero-bg.jpg",
+              imageSrc: "https://millanacademy.com/assets/img/gallery/hero-bg.jpg?_wi=3",
               imageAlt: "Daniel Millán en portería"
             },
             {
-              imageSrc: "https://millanacademy.com/assets/img/gallery/retrato-grande.jpg",
+              imageSrc: "https://millanacademy.com/assets/img/gallery/retrato-grande.jpg?_wi=3",
               imageAlt: "Retrato con uniforme azulcrema"
             },
             {
-              imageSrc: "https://millanacademy.com/assets/img/gallery/equipo-porteros.jpg",
+              imageSrc: "https://millanacademy.com/assets/img/gallery/equipo-porteros.jpg?_wi=3",
               imageAlt: "Porteros del Club América"
             },
             {
-              imageSrc: "https://millanacademy.com/assets/img/gallery/seleccion.jpg",
+              imageSrc: "https://millanacademy.com/assets/img/gallery/seleccion.jpg?_wi=3",
               imageAlt: "Dominio aéreo"
             }
           ]}
